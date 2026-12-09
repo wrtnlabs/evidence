@@ -229,7 +229,10 @@ export namespace EvidenceDetachedEvidence {
  * Converts a config-relative H1 path to a rooted claim's root spelling.
  *
  * Markdown, CSV, and TSV claims address units from their root, while H1 owners
- * are written relative to the configuration file.
+ * are written relative to the configuration file. Either rooted reading may
+ * name the selected file, because its path may contain `#`. The whole reading
+ * is tried first; its root spelling still ends in the segment, so resolution
+ * also sees the segment reading and reports a file-and-segment collision.
  */
 function ownerTarget(
   configFile: string,
@@ -238,18 +241,14 @@ function ownerTarget(
   target: string,
 ): string {
   if (!EvidenceRootedTarget.is(claim.type)) return target;
-  try {
-    const parsed = EvidenceRootedTarget.parse(claim.type, target);
+  for (const reading of EvidenceRootedTarget.readings(claim.type, target)) {
     const absolute: string = EvidenceFileTarget.normalize(
-      path.resolve(path.dirname(configFile), parsed.file),
+      path.resolve(path.dirname(configFile), reading.file),
     );
     const relative: string | undefined = rootPaths.get(absolute);
-    if (relative !== undefined) {
-      const hash: number = target.indexOf("#");
-      return relative + (hash < 0 ? "" : target.slice(hash));
-    }
-  } catch {
-    return target;
+    const segment: string | undefined = reading.segments[0];
+    if (relative !== undefined)
+      return relative + (segment === undefined ? "" : `#${segment}`);
   }
   return target;
 }

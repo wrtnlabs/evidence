@@ -500,6 +500,8 @@ The H1 identifies the original code, Markdown, or row unit, so its statements co
 | SQL and DBML | File-qualified: `schema.sql#app.item.id`; `evidence list` prints relation segments |
 | Swagger | `POST:/sales`, uppercase method and exact path |
 
+Markdown, CSV, and TSV paths keep `%` and `#` literal. An anchor or row key never contains `#`, so it follows the last `#`: `docs/c#-guide.md#setup` names the `setup` heading of `docs/c#-guide.md`. A whole target that names a selected file cites that file, so `docs/c#-guide.md` cites the file unit; a target that names both a file unit and a segment is `ambiguous`.
+
 Markdown heading annotations belong to their own heading units; HTML-comment tags belong to the surrounding file or heading. Prisma tags go in `///` on models and fields. Swagger tags go in each operation's `description`. CSV and TSV tags, reviews included, go in the row's `evidenceColumn` cell. Aliases such as barrels add addresses without adding obligations.
 
 | Outcome | Meaning |

@@ -18,6 +18,7 @@ import { EvidenceMarkdownTarget } from "../adapters/markdown/EvidenceMarkdownTar
 import { EvidenceRootedTarget } from "../internal/EvidenceRootedTarget";
 import type { IEvidenceCheckAnalysis } from "../structures/IEvidenceCheckAnalysis";
 import type { IEvidenceDeclaration } from "../structures/IEvidenceDeclaration";
+import type { IEvidenceAddress } from "../structures/IEvidenceAddress";
 import type { IEvidenceDiagnostic } from "../structures/IEvidenceDiagnostic";
 import type { IEvidenceGraphBoundary } from "../structures/IEvidenceGraphBoundary";
 import type { IEvidenceGraphExportEdge } from "../structures/IEvidenceGraphExportEdge";
@@ -847,10 +848,11 @@ export namespace EvidenceQueryProgrammer {
    * it.
    *
    * Prisma and Swagger have unmistakable target forms; file targets consult the
-   * installed registry. A `METHOD:/path` spelling stays with Swagger unless a
-   * rooted population selects the exact file it names, as a URL-keyed ledger
-   * row does. When inference finds no type, every population remains eligible
-   * so the resolver can return its own actionable diagnostics.
+   * installed registry, and Markdown, CSV, and TSV extensions are read from the
+   * file their own grammar parses. A `METHOD:/path` spelling stays with Swagger
+   * unless a rooted population selects the exact file it names, as a URL-keyed
+   * ledger row does. When inference finds no type, every population remains
+   * eligible so the resolver can return its own actionable diagnostics.
    */
   function applicablePopulations(
     populations: EvidenceQueryPopulationContext[],
@@ -877,7 +879,8 @@ export namespace EvidenceQueryProgrammer {
       "tsv",
     ];
     for (const type of rooted)
-      if (EvidenceRootedTarget.conventional(type, file)) types.add(type);
+      if (EvidenceRootedTarget.conventional(type, rootedFile(type, target)))
+        types.add(type);
     for (const language of [
       ...EvidenceLanguageRegistry.list(),
       ...EvidenceLanguageRegistry.databases(),
@@ -897,6 +900,7 @@ export namespace EvidenceQueryProgrammer {
   /**
    * Tests whether a rooted population selects the exact file a target names.
    *
+   * Either rooted reading may name it, because the path itself may contain `#`.
    * Only consulted for Swagger-shaped spellings, so ordinary queries never pay
    * for the source scan.
    */
@@ -906,19 +910,37 @@ export namespace EvidenceQueryProgrammer {
   ): boolean {
     const type: EvidenceArtifactType = population.scope.type;
     if (!EvidenceRootedTarget.is(type)) return false;
-    let file: string;
-    try {
-      file = EvidenceRootedTarget.parse(type, target).file;
-    } catch {
-      return false;
-    }
+    const files: Set<string> = new Set(
+      EvidenceRootedTarget.readings(type, target).map(
+        (reading: IEvidenceAddress): string => reading.file,
+      ),
+    );
     return population.inventory.sources.some((source) =>
       source.addresses.some(
         (address) =>
           address.selected !== false &&
-          EvidenceMarkdownTarget.normalize(address.relative) === file,
+          files.has(EvidenceMarkdownTarget.normalize(address.relative)),
       ),
     );
+  }
+
+  /**
+   * Extracts the literal file a rooted grammar parses from a target.
+   *
+   * Markdown, CSV, and TSV paths are never percent-decoded and end at the last
+   * `#`, so they cannot share the programming file extraction. A spelling the
+   * grammar rejects falls back to that extraction, so its artifact is still
+   * inferred and its resolver reports the repair.
+   */
+  function rootedFile(
+    type: "markdown" | EvidenceDelimitedType,
+    target: string,
+  ): string {
+    try {
+      return EvidenceRootedTarget.parse(type, target).file;
+    } catch {
+      return targetFile(target);
+    }
   }
 
   /**

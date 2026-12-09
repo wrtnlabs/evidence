@@ -89,7 +89,9 @@ export namespace EvidenceTargetApplicability {
  * spelling.
  *
  * Selection compares these scores to narrow an ambiguous target only when the
- * available source evidence is decisive.
+ * available source evidence is decisive. Any rooted reading may be exact, but
+ * the weak extension signal uses the parsed reading so an unselected path
+ * containing `#` does not draw a target away from its segment's file.
  */
 function affinity(
   target: string,
@@ -100,14 +102,20 @@ function affinity(
   const type = reference.plan.population.type;
   if (type === "prisma" || type === "swagger") return 0;
   if (EvidenceRootedTarget.is(type)) {
+    const selected: ReadonlySet<string> = indexes.rooted(reference.inventory);
+    if (
+      EvidenceRootedTarget.readings(type, target).some(
+        (reading: IEvidenceAddress): boolean => selected.has(reading.file),
+      )
+    )
+      return 3;
     let file: string;
     try {
       file = EvidenceRootedTarget.parse(type, target).file;
     } catch {
       return 0;
     }
-    const exact: boolean = indexes.rooted(reference.inventory).has(file);
-    return exact ? 3 : EvidenceRootedTarget.conventional(type, file) ? 2 : 1;
+    return EvidenceRootedTarget.conventional(type, file) ? 2 : 1;
   }
 
   const parsed = parseFileTargets(target, host);
@@ -124,8 +132,8 @@ function affinity(
 /**
  * Tests whether a rooted reference selects the exact file a target names.
  *
- * Only an exact selected path counts, so an unknown path still follows the
- * ordinary grammar routing.
+ * Only an exact selected path counts, through either rooted reading, so an
+ * unknown path still follows the ordinary grammar routing.
  */
 function rootedExact(
   target: string,
@@ -134,13 +142,10 @@ function rootedExact(
 ): boolean {
   const type = reference.plan.population.type;
   if (!EvidenceRootedTarget.is(type)) return false;
-  try {
-    return indexes
-      .rooted(reference.inventory)
-      .has(EvidenceRootedTarget.parse(type, target).file);
-  } catch {
-    return false;
-  }
+  const selected: ReadonlySet<string> = indexes.rooted(reference.inventory);
+  return EvidenceRootedTarget.readings(type, target).some(
+    (reading: IEvidenceAddress): boolean => selected.has(reading.file),
+  );
 }
 
 /**

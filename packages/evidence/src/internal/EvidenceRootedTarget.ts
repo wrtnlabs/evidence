@@ -10,11 +10,13 @@ import type { EvidenceDelimitedType } from "../typings/EvidenceDelimitedType";
  *
  * Markdown, CSV, and TSV targets name a path relative to the reference root,
  * optionally followed by `#` and one literal segment: a heading anchor or a row
- * key. Resolution, affinity scoring, query rendering, and detached H1 owners
- * use this one boundary so the three artifacts follow the same path rules while
- * keeping their own segment checks.
+ * key. Neither segment can contain `#`, so a path may: the segment follows the
+ * last `#`, and the whole target is also read as a file path, so every address
+ * a rooted adapter publishes can be cited back. Resolution, affinity scoring,
+ * query rendering, and detached H1 owners use this one boundary so the three
+ * artifacts follow the same path rules while keeping their own segment checks.
  *
- * @evidence contracts/common.md#principled-implementation Root-relative path plus one literal segment is the common grammar; each artifact keeps its own parser for the segment rules.
+ * @evidence contracts/common.md#principled-implementation Root-relative path plus one literal segment is the common grammar; each artifact keeps its own parser for the segment rules, and readings adds the whole-path file reading that a path containing '#' needs.
  * @evidence contracts/common.md#clear-and-simple-design Consumers branch once on is() and delegate parsing, labels and extension signals here instead of repeating per-artifact cases.
  * @evidence contracts/common.md#prohibited-implementation-shortcuts Only artifacts whose adapters publish root-relative addresses are rooted; programming targets keep file-relative resolution.
  * @evidence contracts/common.md#meaningful-documentation The namespace comment explains the shared grammar and its consumers; every export is documented.
@@ -58,6 +60,41 @@ export namespace EvidenceRootedTarget {
     return type === "markdown"
       ? EvidenceMarkdownTarget.parse(target)
       : EvidenceDelimitedTarget.parse(target);
+  }
+
+  /**
+   * Lists every address a target can spell, the whole-path file reading first.
+   *
+   * Without the selected population, `docs/c#guide.md` may be the file unit of
+   * that path or the `guide.md` anchor of `docs/c`. Both readings are returned,
+   * so a caller keeps the ones whose file is selected and reports ambiguity
+   * when both name units. The segment reading is omitted when `parse` rejects
+   * it, as for `notes#` or `#intro.md`; callers that find no selected reading
+   * call `parse` for its repair. A target without `#` has only the file
+   * reading.
+   *
+   * @evidence contracts/common.md#principled-implementation The whole target is one root-relative file reading and the artifact parser supplies the segment reading, because a file path may contain '#' while no anchor or row key can.
+   * @evidence contracts/common.md#clear-and-simple-design Path normalization and segment rules are delegated to the artifact parsers; selection stays with the callers.
+   * @evidence contracts/common.md#prohibited-implementation-shortcuts No reading is preferred here, so a target naming both a file unit and a segment stays ambiguous instead of picking one.
+   * @evidence contracts/common.md#meaningful-documentation The comment explains both readings, their order, the omitted malformed reading, and who reports repairs.
+   * @evidence contracts/performance.md#efficient-algorithms Linear in target length: one normalization and at most one parse.
+   * @evidenceExclude contracts/performance.md#reuse-equivalent-work Each target is read once per resolution or scoring step.
+   * @evidenceExclude contracts/performance.md#bound-retention-and-release-resources The function keeps no state after returning; its result is owned by the caller.
+   */
+  export function readings(
+    type: "markdown" | EvidenceDelimitedType,
+    target: string,
+  ): IEvidenceAddress[] {
+    const file: string = EvidenceMarkdownTarget.normalize(target);
+    const output: IEvidenceAddress[] =
+      file === "" ? [] : [{ file, segments: [] }];
+    if (!target.includes("#")) return output;
+    try {
+      output.push(parse(type, target));
+    } catch {
+      return output;
+    }
+    return output;
   }
 
   /**
