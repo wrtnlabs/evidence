@@ -187,14 +187,16 @@ export class EvidenceTargetResolverIndex {
    * The host must match the statement because diagnostics and relative origins
    * belong to that attachment. Specialized Markdown, CSV, TSV, Prisma, and
    * Swagger target forms are parsed only for a uniquely identified artifact
-   * type. Ordinary file targets are attempted for each declared host origin,
-   * then deduplicated before index lookup and filesystem classification.
+   * type. A Markdown, CSV, or TSV target keeps each of its readings whose file
+   * is selected, because its path may contain `#`. Ordinary file targets are
+   * attempted for each declared host origin, then deduplicated before index
+   * lookup and filesystem classification.
    *
    * Incomplete inventories win before an empty or missing-member result. A scan
    * that omitted declarations cannot prove coverage merely because the
    * remaining selected population has no match.
    *
-   * @evidence contracts/common.md#principled-implementation After host checks, the artifact grammar parses the target, completeness is checked before any negative result, selected candidates are looked up through every public spelling, and only then are files probed to tell missing from out-of-population.
+   * @evidence contracts/common.md#principled-implementation After host checks, the artifact grammar parses the target, rooted targets keep every selected reading so a path containing '#' resolves while a file-and-segment collision stays ambiguous, completeness is checked before any negative result, selected candidates are looked up through every public spelling, and only then are files probed to tell missing from out-of-population.
    * @evidence contracts/common.md#clear-and-simple-design Candidate reduction, failure construction and file probing are private helpers.
    * @evidence contracts/common.md#prohibited-implementation-shortcuts Incomplete inventories and inaccessible files yield incomplete, never missing, so a failed scan cannot shrink the population.
    * @evidence contracts/common.md#meaningful-documentation The comment explains specialized grammars, origin handling and completeness precedence; inline comments mark each phase.
@@ -230,12 +232,24 @@ export class EvidenceTargetResolverIndex {
     const addresses: IEvidenceAddress[] = [];
     try {
       if (EvidenceRootedTarget.is(type)) {
-        const target = EvidenceRootedTarget.parse(type, statement.target);
-        for (const file of this.rootedFiles.get(target.file) ?? [])
-          addresses.push({ file, segments: target.segments });
+        // A path may contain '#', so every reading whose file is selected stays
+        // a candidate; a file unit and a segment both found are ambiguous.
+        const readings: IEvidenceAddress[] = EvidenceRootedTarget.readings(
+          type,
+          statement.target,
+        );
+        for (const reading of readings)
+          for (const file of this.rootedFiles.get(reading.file) ?? [])
+            addresses.push({ file, segments: reading.segments });
         if (addresses.length === 0) {
+          // No selected file: a spelling the artifact rejects keeps its repair.
+          EvidenceRootedTarget.parse(type, statement.target);
           if (!this.inventory.complete) return this.incomplete(statement, []);
           const label: string = EvidenceRootedTarget.label(type);
+          const files: string = readings
+            .map((reading: IEvidenceAddress): string => reading.file)
+            .reverse()
+            .join("' or '");
           return this.failure(
             "missing-file",
             [],
@@ -244,7 +258,7 @@ export class EvidenceTargetResolverIndex {
             this.diagnostic(
               statement,
               "target-missing-file",
-              `${label} target file '${target.file}' is not among the selected reference files.`,
+              `${label} target file '${files}' is not among the selected reference files.`,
               `Correct the root-relative ${label} path or include that file in the reference.`,
             ),
           );
