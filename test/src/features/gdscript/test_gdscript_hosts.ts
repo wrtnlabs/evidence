@@ -189,12 +189,24 @@ export async function test_gdscript_hosts(): Promise<void> {
     dedent`
       ## BOM script header.
       ## @evidence docs/spec.md#bom Covers BOM script class.
+      extends Node
       class_name BomScript
 
       enum Mode {
       	## @evidence docs/spec.md#fast Covers enumerator host.
       	FAST = 0,
       }
+
+      ## @evidence docs/spec.md#setget Covers property with inline set/get.
+      var health: int = 100:
+      	set(value):
+      		health = max(0, value)
+      	get:
+      		return health
+
+      ## @evidence docs/spec.md#abstract Covers abstract method.
+      @abstract
+      func tick(delta: float) -> void
 
       ## [codeblocks]
       ## [gdscript]
@@ -209,7 +221,7 @@ export async function test_gdscript_hosts(): Promise<void> {
       ## @evidence docs/spec.md#after-bbcode Real tag after BBCode.
       ## [codeblock]
       ## @evidence docs/spec.md#unclosed Inert unclosed BBCode tag.
-      func run() -> void:
+      func run(...args: Array) -> void:
       	pass
     `;
   const edgeInventory: IEvidenceInventory = await adapter.analyze(
@@ -220,7 +232,13 @@ export async function test_gdscript_hosts(): Promise<void> {
     edgeInventory.declarations
       .map((item: IEvidenceDeclaration): string => item.target)
       .sort((left: string, right: string): number => left.localeCompare(right)),
-    ["docs/spec.md#after-bbcode", "docs/spec.md#bom", "docs/spec.md#fast"],
+    [
+      "docs/spec.md#abstract",
+      "docs/spec.md#after-bbcode",
+      "docs/spec.md#bom",
+      "docs/spec.md#fast",
+      "docs/spec.md#setget",
+    ],
   );
   TestValidator.equals(
     "edge GDScript inventory has no diagnostics",

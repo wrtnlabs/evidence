@@ -316,6 +316,7 @@ export namespace EvidenceLanguageRegistry {
           "conditional preprocessing outside whole-file include guards",
           "macro expansion",
           "preprocessor directives that alter declarations",
+          "type-position array declarators such as uniform float[4] x (upstream airblast-dev/tree-sitter-gdshader boundary)",
         ],
       },
     },

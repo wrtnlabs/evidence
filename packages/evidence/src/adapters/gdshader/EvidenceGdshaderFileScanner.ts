@@ -240,6 +240,15 @@ export class EvidenceGdshaderFileScanner {
           item,
         );
         return;
+      case "expression_statement":
+        if (item.text.trim() === ";") return;
+        this.problem(
+          "gdshader-declaration-form",
+          `Unsupported top-level GDShader construct '${item.type}'.`,
+          "Use an explicit GDShader struct, function, uniform, or const declaration.",
+          item,
+        );
+        return;
       default:
         this.problem(
           "gdshader-declaration-form",

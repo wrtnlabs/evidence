@@ -75,6 +75,11 @@ export async function test_gdshader_boundaries(): Promise<void> {
       "gdshader-declaration-conflict",
     ],
     ["shader_type canvas_item;\nvoid broken( {\n", "gdshader-parse-incomplete"],
+    [
+      "shader_type canvas_item;\nuniform float[4] arr;\n",
+      "gdshader-parse-incomplete",
+    ],
+    ["shader_type canvas_item;\nMACRO_CALL();\n", "gdshader-declaration-form"],
   ]);
 
   for (const [content, code] of cases) {
@@ -99,6 +104,7 @@ export async function test_gdshader_boundaries(): Promise<void> {
         #define COMMON_H
         #include "res://shaders/math.gdshaderinc"
         #define PI_APPROX 3.14
+        ;
         uniform float scale = 1.0;
         #endif
       `,

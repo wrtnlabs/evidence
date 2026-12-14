@@ -337,12 +337,13 @@ export class EvidenceGdscriptFileScanner {
   }
 
   /**
-   * Collects contiguous sibling `@annotation` nodes immediately preceding a
-   * declaration with no intervening blank line.
+   * Collects contiguous sibling `@annotation` nodes (and an adjacent leading
+   * `extends` statement for `class_name`) immediately preceding a declaration
+   * with no intervening blank line.
    *
-   * Script-level annotations (`@tool`, `@icon`, `@static_unload`) attach only
-   * to `class_name`, and inspector section headers (`@export_group`, etc.)
-   * never attach to individual declarations.
+   * Script-level annotations (`@tool`, `@icon`, `@static_unload`) and leading
+   * `extends` attach only to `class_name`, and inspector section headers
+   * (`@export_group`, etc.) never attach to individual declarations.
    */
   private leadingAnnotations(
     node: EvidenceNode,
@@ -352,13 +353,17 @@ export class EvidenceGdscriptFileScanner {
     let current: EvidenceNode = node;
     for (
       let previous: EvidenceNode | null = current.previousNamedSibling;
-      previous !== null && previous.type === "annotation";
+      previous !== null &&
+      (previous.type === "annotation" ||
+        (isScriptClass && previous.type === "extends_statement"));
       previous = current.previousNamedSibling
     ) {
       if (!this.adjacent(previous.endIndex, current.startIndex)) break;
-      const annotationName: string = this.annotationName(previous);
-      if (SECTION_ANNOTATIONS.has(annotationName)) break;
-      if (!isScriptClass && SCRIPT_ANNOTATIONS.has(annotationName)) break;
+      if (previous.type === "annotation") {
+        const annotationName: string = this.annotationName(previous);
+        if (SECTION_ANNOTATIONS.has(annotationName)) break;
+        if (!isScriptClass && SCRIPT_ANNOTATIONS.has(annotationName)) break;
+      }
       collected.unshift(previous);
       current = previous;
     }
