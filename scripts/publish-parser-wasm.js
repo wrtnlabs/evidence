@@ -30,10 +30,10 @@ async function main() {
     path.join(directory, path.basename(grammar.wasm.file)),
   );
   const {
-    TreeSitterAssets,
+    EvidenceTreeSitterAssets,
   } = require("../packages/evidence/lib/internal/EvidenceTreeSitterAssets");
   const destination = await mkdtemp(path.join(temporary, "published-parser-"));
-  const preflight = new TreeSitterAssets({
+  const preflight = new EvidenceTreeSitterAssets({
     cacheDirectory: destination,
     fetch: async () => new Response(source),
     attempts: 1,
@@ -84,11 +84,11 @@ async function main() {
     );
 
   const cache = await mkdtemp(path.join(temporary, "downloaded-parser-"));
-  const assets = new TreeSitterAssets({ cacheDirectory: cache });
+  const assets = new EvidenceTreeSitterAssets({ cacheDirectory: cache });
   const bytes = await assets.bytes(grammar);
   if (!Buffer.from(bytes).equals(source))
     throw new Error("Published parser differs from the verified build.");
-  const offline = new TreeSitterAssets({
+  const offline = new EvidenceTreeSitterAssets({
     cacheDirectory: cache,
     fetch: async () => {
       throw new Error("offline");

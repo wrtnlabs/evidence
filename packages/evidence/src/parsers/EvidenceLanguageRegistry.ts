@@ -273,6 +273,54 @@ export namespace EvidenceLanguageRegistry {
 
   const LANGUAGES: IEvidenceLanguage[] = [
     {
+      type: "gdscript",
+      name: "GDScript",
+      grammars: [{ id: "gdscript", extensions: [".gd"], filenames: [] }],
+      adapter: {
+        entry: "EvidenceGdscriptAdapter",
+        symbols: ["type", "function", "property"],
+        publicSurface:
+          "Explicit non-underscore GDScript script classes, inner classes, enums, functions, variables, constants, and signals within each selected file.",
+        addressing:
+          "File-qualified lexical owner paths; top-level members belong to class_name when declared, or directly to the file otherwise.",
+        comments: ["adjacent ## GDScript documentation comments"],
+        unsupported: [
+          "autoload and global class_name cross-file lookup",
+          "scene tree and node-path bindings",
+          "preload and load runtime evaluation",
+          "inherited members",
+          "dynamic property and method lookup",
+        ],
+      },
+    },
+    {
+      type: "gdshader",
+      name: "GDShader",
+      grammars: [
+        {
+          id: "gdshader",
+          extensions: [".gdshader", ".gdshaderinc"],
+          filenames: [],
+        },
+      ],
+      adapter: {
+        entry: "EvidenceGdshaderAdapter",
+        symbols: ["type", "function", "property"],
+        publicSurface:
+          "Explicit top-level GDShader structs, struct fields, functions, uniforms, and constants within each selected file, accepting whole-file include guards.",
+        addressing:
+          "File-qualified top-level names and struct fields; overloaded functions with the same name share one unit.",
+        comments: ["attached /** */ and /// shader documentation"],
+        unsupported: [
+          "include traversal",
+          "conditional preprocessing outside whole-file include guards",
+          "macro expansion",
+          "preprocessor directives that alter declarations",
+          "type-position array declarators such as uniform float[4] x (upstream airblast-dev/tree-sitter-gdshader boundary)",
+        ],
+      },
+    },
+    {
       type: "objc",
       name: "Objective-C",
       grammars: [{ id: "objc", extensions: [".m", ".h"], filenames: [] }],

@@ -55,6 +55,27 @@ export async function test_parser_selection(): Promise<void> {
     EvidenceLanguageRegistry.select("matlab", "contract.m").id,
     "matlab",
   );
+  TestValidator.equals(
+    "GDScript source",
+    EvidenceLanguageRegistry.select("gdscript", "player.gd").id,
+    "gdscript",
+  );
+  TestValidator.equals(
+    "GDShader source",
+    EvidenceLanguageRegistry.select("gdshader", "flash.gdshader").id,
+    "gdshader",
+  );
+  TestValidator.equals(
+    "GDShader include source",
+    EvidenceLanguageRegistry.select("gdshader", "common.gdshaderinc").id,
+    "gdshader",
+  );
+  await EvidenceTestParserError.expect("unsupported-extension", () =>
+    EvidenceLanguageRegistry.select("gdscript", "player.GD"),
+  );
+  await EvidenceTestParserError.expect("unsupported-extension", () =>
+    EvidenceLanguageRegistry.select("gdshader", "flash.glsl"),
+  );
   await EvidenceTestParserError.expect("unsupported-extension", () =>
     EvidenceLanguageRegistry.select("python", "contract.ts"),
   );

@@ -448,5 +448,41 @@
       "sha256": "099c44248f8cf353123211318680e93465587c005a4b3730ce8cb5334de043d6",
       "size": 1101
     }
+  },
+  {
+    "id": "gdscript",
+    "repository": "https://github.com/PrestonKnopp/tree-sitter-gdscript",
+    "version": "grammar-gdscript-1cb5bdf4526eeea53629b8a56d6aa26e42a10b86cdaa2864d9c34487715521ce",
+    "commit": "872e2e96905892c954da4101c74b884d0155f4d8",
+    "wasm": {
+      "file": "gdscript/tree-sitter-gdscript.wasm",
+      "url": "https://github.com/wrtnlabs/evidence/releases/download/grammar-gdscript-1cb5bdf4526eeea53629b8a56d6aa26e42a10b86cdaa2864d9c34487715521ce/tree-sitter-gdscript.wasm",
+      "sha256": "1cb5bdf4526eeea53629b8a56d6aa26e42a10b86cdaa2864d9c34487715521ce",
+      "size": 340060
+    },
+    "license": {
+      "file": "gdscript/LICENSE",
+      "url": "https://raw.githubusercontent.com/PrestonKnopp/tree-sitter-gdscript/872e2e96905892c954da4101c74b884d0155f4d8/LICENSE",
+      "sha256": "d724405ce238a22c0d35769c5a36b386ad5958192efe8bbb304fb2896254575f",
+      "size": 1080
+    }
+  },
+  {
+    "id": "gdshader",
+    "repository": "https://github.com/airblast-dev/tree-sitter-gdshader",
+    "version": "grammar-gdshader-20c92d5c33de66039d8b3f19fdd4b920e1cb2d09c447e9440259ccaec76b6a9d",
+    "commit": "68268631c8b6dc093985f1246b099f81b30ea7d1",
+    "wasm": {
+      "file": "gdshader/tree-sitter-gdshader.wasm",
+      "url": "https://github.com/wrtnlabs/evidence/releases/download/grammar-gdshader-20c92d5c33de66039d8b3f19fdd4b920e1cb2d09c447e9440259ccaec76b6a9d/tree-sitter-gdshader.wasm",
+      "sha256": "20c92d5c33de66039d8b3f19fdd4b920e1cb2d09c447e9440259ccaec76b6a9d",
+      "size": 108168
+    },
+    "license": {
+      "file": "gdshader/LICENSE",
+      "url": "https://raw.githubusercontent.com/airblast-dev/tree-sitter-gdshader/68268631c8b6dc093985f1246b099f81b30ea7d1/LICENSE.md",
+      "sha256": "f8030448dcba6e50b46f8723eba2194a8aae030f984860071e16821b11148084",
+      "size": 1069
+    }
   }
 ]

@@ -13,6 +13,8 @@ export * from "./csharp/EvidenceCSharpAdapter";
 export * from "./dart/EvidenceDartAdapter";
 export * from "./dbml/EvidenceDbmlAdapter";
 export * from "./delimited/EvidenceDelimitedAdapter";
+export * from "./gdscript/EvidenceGdscriptAdapter";
+export * from "./gdshader/EvidenceGdshaderAdapter";
 export * from "./go/EvidenceGoAdapter";
 export * from "./java/EvidenceJavaAdapter";
 export * from "./javascript/EvidenceJavaScriptAdapter";

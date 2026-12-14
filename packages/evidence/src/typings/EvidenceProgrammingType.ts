@@ -19,6 +19,8 @@ export type EvidenceProgrammingType =
   | "cpp"
   | "csharp"
   | "dart"
+  | "gdscript"
+  | "gdshader"
   | "go"
   | "java"
   | "javascript"

@@ -106,6 +106,32 @@
         "query": "(identifier) @name",
         "capture": "evidence_probe"
       }
+    },
+    {
+      "id": "gdscript",
+      "repository": "https://github.com/PrestonKnopp/tree-sitter-gdscript",
+      "commit": "872e2e96905892c954da4101c74b884d0155f4d8",
+      "directory": ".",
+      "license": "LICENSE",
+      "abi": 15,
+      "smoke": {
+        "source": "func evidence_run() -> int:\n\treturn 1\n",
+        "query": "(function_definition name: (name) @name)",
+        "capture": "evidence_run"
+      }
+    },
+    {
+      "id": "gdshader",
+      "repository": "https://github.com/airblast-dev/tree-sitter-gdshader",
+      "commit": "68268631c8b6dc093985f1246b099f81b30ea7d1",
+      "directory": ".",
+      "license": "LICENSE.md",
+      "abi": 15,
+      "smoke": {
+        "source": "shader_type canvas_item;\nvoid evidence_shade() {}\n",
+        "query": "(function_definition declarator: (identifier) @name)",
+        "capture": "evidence_shade"
+      }
     }
   ]
 }

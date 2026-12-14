@@ -551,6 +551,8 @@ Static foreign re-exports contribute no locally owned declarations and need no d
 | `matlab` | `.m` | `classdef` types, primary functions, public members, `@Class` folders | Percent help |
 | `objc` | `.m`, `.h` | Interfaces, protocols, categories, methods, properties, `@public` ivars | Doxygen, `///`, `//!` |
 | `zig` | `.zig` | `pub` declarations, exposed container fields, direct aliases | Adjacent `///` |
+| `gdscript` | `.gd` | Non-underscore script classes, inner classes, enums, functions, variables, constants, signals | Adjacent `##` |
+| `gdshader` | `.gdshader`, `.gdshaderinc` | Top-level structs, fields, functions, uniforms, constants; include guards accepted | Attached `/** */` or `///` |
 
 Every adapter maps its language onto `type`, `function`, and `property`, keeps undocumented public declarations in the population, and ignores tags inside code examples, strings, and ordinary comments.
 
@@ -582,6 +584,8 @@ Runtime mixin types such as Ruby modules, singleton types such as Kotlin and Sca
 - **MATLAB.** `+pkg/@Widget/Widget.m#pkg.Widget.run`; percent help after signatures or before members. `eval`, `dynamicprops`, and missing class folders are incomplete.
 - **Objective-C.** `Widget["-send:to:"]`, `["Widget(Extras)"]["-extra"]`, `["protocol(Widget)"]["-run"]`; configure `type: "objc"` explicitly. Non-guard preprocessing and Objective-C++ are incomplete.
 - **Zig.** `contract.zig#Contract.run`; quoted identifiers are literal segments. Literal named-package imports forward foreign owners without enrolling dependency declarations. Local `usingnamespace`, comptime namespaces, and build options are incomplete.
+- **GDScript.** `player.gd#Player.move` when `class_name Player` is declared, or `utils.gd#clamp_hp` in unnamed scripts; underscore-prefixed declarations and lifecycle callbacks stay private. Autoloads, cross-file `class_name` lookup, scene-tree bindings, `preload`/`load` evaluation, and inherited members are outside the surface; duplicate `class_name` statements and class-level executable code are incomplete.
+- **GDShader.** `flash.gdshader#Surface.albedo`, `flash.gdshader#flash_color`, `flash.gdshader#fragment`; overloaded functions share one unit and `varying` stays stage-internal. Whole-file `#ifndef` include guards are accepted; includes are not traversed, and conditional preprocessing outside a guard, `#undef`, `#pragma`, and non-function identity conflicts are incomplete.
 
 </details>
 

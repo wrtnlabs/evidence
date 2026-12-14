@@ -29,6 +29,22 @@ import type { IEvidenceParserFixture } from "../../internal/IEvidenceParserFixtu
 export async function test_parser_grammars(): Promise<void> {
   const fixtures: IEvidenceParserFixture[] = [
     {
+      type: "gdscript",
+      grammar: "gdscript",
+      file: "contract.gd",
+      name: "run",
+      content: "func run() -> int:\n\treturn 1\n",
+      query: "(function_definition name: (name) @name)",
+    },
+    {
+      type: "gdshader",
+      grammar: "gdshader",
+      file: "contract.gdshader",
+      name: "fragment",
+      content: "shader_type canvas_item;\nvoid fragment() {}\n",
+      query: "(function_definition declarator: (identifier) @name)",
+    },
+    {
       type: "objc",
       grammar: "objc",
       file: "Contract.h",

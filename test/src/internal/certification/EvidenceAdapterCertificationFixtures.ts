@@ -3,6 +3,8 @@ import {
   EvidenceCAdapter,
   EvidenceCSharpAdapter,
   EvidenceCppAdapter,
+  EvidenceGdscriptAdapter,
+  EvidenceGdshaderAdapter,
   EvidenceGoAdapter,
   EvidenceJavaAdapter,
   EvidenceJavaScriptAdapter,
@@ -48,6 +50,8 @@ export namespace EvidenceAdapterCertificationFixtures {
       objc(),
       EvidenceLuaCertificationFixture.create(),
       dart(),
+      gdscript(),
+      gdshader(),
       zig(),
       scala(),
       matlab(),
@@ -58,6 +62,208 @@ export namespace EvidenceAdapterCertificationFixtures {
       cpp(),
       ruby(),
     ];
+  }
+
+  function gdscript(): IEvidenceAdapterCertification {
+    const file = "src/contract.gd";
+    return {
+      type: "gdscript",
+      adapter: new EvidenceGdscriptAdapter(),
+      sources: [
+        {
+          file,
+          content: dedent`
+            ## 계약 😀
+            ## @evidence docs/requirements.md#type Implements the certified type.
+            class_name Contract extends Node
+
+            ## 실행
+            ## @evidence docs/requirements.md#function Implements the certified function.
+            func run() -> int:
+            	return 1
+
+            ## 값
+            ## @evidence docs/requirements.md#property Implements the certified property.
+            @export
+            var value: int = 1
+
+            var _hidden: int = 0
+
+            ## @internal Retired public contract.
+            var legacy: int = 1
+          `,
+        },
+      ],
+      units: [
+        unit(file, "type", ["Contract"]),
+        unit(file, "function", ["Contract", "run"], ["Contract"]),
+        unit(file, "property", ["Contract", "value"], ["Contract"]),
+        unit(
+          file,
+          "property",
+          ["Contract", "legacy"],
+          ["Contract"],
+          [],
+          ["internal"],
+        ),
+      ],
+      hosts: hosts(
+        key("type", ["Contract"]),
+        key("function", ["Contract", "run"]),
+        key("property", ["Contract", "value"]),
+      ),
+      requirements: requirements(
+        key("type", ["Contract"]),
+        key("function", ["Contract", "run"]),
+        key("property", ["Contract", "value"]),
+      ),
+      excludedUnits: [key("property", ["Contract", "_hidden"])],
+      annotationRanges: 4,
+      incomplete: {
+        sources: [
+          {
+            file: "src/incomplete.gd",
+            content: dedent`
+              class_name First
+              class_name Second
+            `,
+          },
+        ],
+        diagnosticCodes: ["gdscript-duplicate-class-name"],
+      },
+      malformed: {
+        sources: [
+          {
+            file: "src/malformed.gd",
+            content: "func broken(:\n\tpass\n",
+          },
+        ],
+        diagnosticCodes: ["gdscript-parse-incomplete"],
+      },
+      falsePositive: {
+        source: {
+          file: "src/false_positive.gd",
+          content: dedent`
+            class_name FalsePositive
+
+            ## @evidence docs/requirements.md#attached Attached documentation.
+            func run() -> String:
+            	# @evidence docs/requirements.md#comment Ordinary comments are inert.
+            	return "@evidence docs/requirements.md#literal Literal text is inert."
+          `,
+        },
+        attachedTarget: "docs/requirements.md#attached",
+        unsupportedAnnotations: 1,
+      },
+      mutation: mutation(
+        key("function", ["Contract", "run"]),
+        "return 1",
+        "return 2",
+      ),
+    };
+  }
+
+  function gdshader(): IEvidenceAdapterCertification {
+    const file = "src/contract.gdshader";
+    return {
+      type: "gdshader",
+      adapter: new EvidenceGdshaderAdapter(),
+      sources: [
+        {
+          file,
+          content: dedent`
+            shader_type canvas_item;
+
+            /**
+             * 계약 😀
+             * @evidence docs/requirements.md#type Implements the certified type.
+             */
+            struct Contract {
+                /**
+                 * 값
+                 * @evidence docs/requirements.md#property Implements the certified property.
+                 */
+                float value;
+            };
+
+            /**
+             * 실행
+             * @evidence docs/requirements.md#function Implements the certified function.
+             */
+            float run(float x) {
+                return x + 1.0;
+            }
+
+            varying float hidden;
+
+            /** @internal Retired public contract. */
+            uniform float legacy = 1.0;
+          `,
+        },
+      ],
+      units: [
+        unit(file, "type", ["Contract"]),
+        unit(file, "property", ["Contract", "value"], ["Contract"]),
+        unit(file, "function", ["run"]),
+        unit(file, "property", ["legacy"], undefined, [], ["internal"]),
+      ],
+      hosts: hosts(
+        key("type", ["Contract"]),
+        key("property", ["Contract", "value"]),
+        key("function", ["run"]),
+      ),
+      requirements: requirements(
+        key("type", ["Contract"]),
+        key("function", ["run"]),
+        key("property", ["Contract", "value"]),
+      ),
+      excludedUnits: [key("property", ["hidden"])],
+      annotationRanges: 4,
+      incomplete: {
+        sources: [
+          {
+            file: "src/incomplete.gdshader",
+            content: dedent`
+              shader_type canvas_item;
+              #ifdef DEBUG
+              uniform float debug_value;
+              #endif
+            `,
+          },
+        ],
+        diagnosticCodes: ["gdshader-preprocessor-conditional"],
+      },
+      malformed: {
+        sources: [
+          {
+            file: "src/malformed.gdshader",
+            content: "shader_type canvas_item;\nvoid broken( {\n",
+          },
+        ],
+        diagnosticCodes: ["gdshader-parse-incomplete"],
+      },
+      falsePositive: {
+        source: {
+          file: "src/false_positive.gdshader",
+          content: dedent`
+            shader_type canvas_item;
+
+            /** @evidence docs/requirements.md#attached Attached documentation. */
+            void fragment() {
+                // @evidence docs/requirements.md#comment Ordinary comments are inert.
+                COLOR = vec4(1.0);
+            }
+          `,
+        },
+        attachedTarget: "docs/requirements.md#attached",
+        unsupportedAnnotations: 1,
+      },
+      mutation: mutation(
+        key("function", ["run"]),
+        "return x + 1.0;",
+        "return x + 2.0;",
+      ),
+    };
   }
 
   function objc(): IEvidenceAdapterCertification {
