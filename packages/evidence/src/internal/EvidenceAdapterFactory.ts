@@ -6,6 +6,8 @@ import { EvidenceCppAdapter } from "../adapters/cpp/EvidenceCppAdapter";
 import { EvidenceCSharpAdapter } from "../adapters/csharp/EvidenceCSharpAdapter";
 import { EvidenceDbmlAdapter } from "../adapters/dbml/EvidenceDbmlAdapter";
 import { EvidenceDelimitedAdapter } from "../adapters/delimited/EvidenceDelimitedAdapter";
+import { EvidenceGdscriptAdapter } from "../adapters/gdscript/EvidenceGdscriptAdapter";
+import { EvidenceGdshaderAdapter } from "../adapters/gdshader/EvidenceGdshaderAdapter";
 import { EvidenceGoAdapter } from "../adapters/go/EvidenceGoAdapter";
 import { EvidenceJavaAdapter } from "../adapters/java/EvidenceJavaAdapter";
 import { EvidenceJavaScriptAdapter } from "../adapters/javascript/EvidenceJavaScriptAdapter";
@@ -83,6 +85,8 @@ export namespace EvidenceAdapterFactory {
     if (type === "cpp") return new EvidenceCppAdapter();
     if (type === "csharp") return new EvidenceCSharpAdapter();
     if (type === "dbml") return new EvidenceDbmlAdapter();
+    if (type === "gdscript") return new EvidenceGdscriptAdapter();
+    if (type === "gdshader") return new EvidenceGdshaderAdapter();
     if (type === "go") return new EvidenceGoAdapter();
     if (type === "java") return new EvidenceJavaAdapter();
     if (type === "javascript") return new EvidenceJavaScriptAdapter();
