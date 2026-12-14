@@ -418,7 +418,27 @@ export class EvidenceGdshaderFileScanner {
       return undefined;
     if (!this.adjacent(documentation.range.end.offset, node.startIndex))
       return undefined;
+    if (!this.isLineLeading(documentation.range.start.offset)) return undefined;
     return documentation;
+  }
+
+  /** Returns true when only spaces or tabs precede `offset` on its source line. */
+  private isLineLeading(offset: number): boolean {
+    const lineStart: number = this.source.content.lastIndexOf("\n", offset - 1);
+    const prefix: string = this.source.content.slice(lineStart + 1, offset);
+    return /^[ \t\uFEFF]*$/u.test(prefix);
+  }
+
+  /**
+   * Computes the one-based indentation column of `offset`, ignoring a leading
+   * UTF-8 BOM on line 1.
+   */
+  private indentationColumn(offset: number): number {
+    const lineStart: number =
+      this.source.content.lastIndexOf("\n", offset - 1) + 1;
+    const bom: number =
+      lineStart === 0 && this.source.content.startsWith("\uFEFF") ? 1 : 0;
+    return offset - lineStart - bom + 1;
   }
 
   /**
@@ -446,7 +466,8 @@ export class EvidenceGdshaderFileScanner {
           next !== null &&
           next.type === "comment" &&
           this.commentFamily(next) === family &&
-          next.startPosition.column === first.startPosition.column &&
+          this.indentationColumn(next.startIndex) ===
+            this.indentationColumn(first.startIndex) &&
           this.adjacent(last.endIndex, next.startIndex)
         ) {
           sequence.push(next);

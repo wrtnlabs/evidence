@@ -31,7 +31,7 @@ import { EvidenceTestSourceSnapshot } from "../../internal/EvidenceTestSourceSna
  *
  * @evidence contracts/testing.md#behavioral-verification Runs EvidenceGdscriptAdapter on doc comments, examples, withdrawals, fingerprint edits, and unsupported carriers, asserting every observable output.
  * @evidence contracts/testing.md#independent-expectations Coordinates are computed directly from source text; fingerprint stability and invalidation are asserted relationally across edits.
- * @evidence contracts/testing.md#distinguishing-cases Covers BBCode/Markdown/HTML masking, CRLF and astral UTF-16 offsets, withdrawal inheritance, annotation-included fingerprints, and all unsupported host positions.
+ * @evidence contracts/testing.md#distinguishing-cases Covers BBCode/Markdown/HTML masking (including codeblocks, malformed close, and unclosed BBCode), CRLF/BOM/astral UTF-16 offsets, enumerator docs, withdrawal inheritance, annotation-included fingerprints, trailing comment non-attachment, and all unsupported host positions.
  * @evidence contracts/testing.md#execution-ownership The exported test_gdscript_hosts is discovered by DynamicExecutor under test/src/features and runs in-process without spawning a CLI or installing packages.
  */
 export async function test_gdscript_hosts(): Promise<void> {
@@ -166,6 +166,8 @@ export async function test_gdscript_hosts(): Promise<void> {
   for (const content of [
     "## @evidence docs/spec.md#private Private member.\nvar _hidden: int = 1\n",
     "func run() -> void:\n\t## @evidence docs/spec.md#local Body comment.\n\tvar local: int = 1\n",
+    "var a: int = 1 ## @evidence docs/spec.md#trailing Trailing doc comment.\nvar b: int = 2\n",
+    '## @evidence docs/spec.md#section Section header comment.\n@export_group("Stats")\nvar speed: int = 1\n',
   ]) {
     const unsupported: IEvidenceInventory = await adapter.analyze(
       EvidenceTestSourceSnapshot.create("src/unsupported.gd", content),
@@ -181,4 +183,48 @@ export async function test_gdscript_hosts(): Promise<void> {
       ["unsupported-annotation-host"],
     );
   }
+
+  const edgeSource: string =
+    "\uFEFF" +
+    dedent`
+      ## BOM script header.
+      ## @evidence docs/spec.md#bom Covers BOM script class.
+      class_name BomScript
+
+      enum Mode {
+      	## @evidence docs/spec.md#fast Covers enumerator host.
+      	FAST = 0,
+      }
+
+      ## [codeblocks]
+      ## [gdscript]
+      ## @evidence docs/spec.md#codeblocks Inert codeblocks example.
+      ## [/gdscript]
+      ## [/codeblocks]
+      ## [codeblock lang=gdscript]
+      ## @evidence docs/spec.md#malformed-close First inert tag.
+      ## [/codeblock invalid="1"]
+      ## @evidence docs/spec.md#malformed-close-2 Second inert tag.
+      ## [/codeblock]
+      ## @evidence docs/spec.md#after-bbcode Real tag after BBCode.
+      ## [codeblock]
+      ## @evidence docs/spec.md#unclosed Inert unclosed BBCode tag.
+      func run() -> void:
+      	pass
+    `;
+  const edgeInventory: IEvidenceInventory = await adapter.analyze(
+    EvidenceTestSourceSnapshot.create("src/edge.gd", edgeSource),
+  );
+  TestValidator.equals(
+    "BOM, enumerator doc, and BBCode boundary targets",
+    edgeInventory.declarations
+      .map((item: IEvidenceDeclaration): string => item.target)
+      .sort((left: string, right: string): number => left.localeCompare(right)),
+    ["docs/spec.md#after-bbcode", "docs/spec.md#bom", "docs/spec.md#fast"],
+  );
+  TestValidator.equals(
+    "edge GDScript inventory has no diagnostics",
+    edgeInventory.diagnostics,
+    [],
+  );
 }

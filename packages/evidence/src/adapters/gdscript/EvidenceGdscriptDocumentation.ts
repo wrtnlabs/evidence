@@ -69,17 +69,17 @@ export namespace EvidenceGdscriptDocumentation {
     let opening: number | undefined;
     let closingTag: string | undefined;
     for (const match of input.matchAll(
-      /\[(\/?)(codeblocks|codeblock|code)(?:\s+[^\]]*)?\]/giu,
+      /\[(?:(codeblocks|codeblock|code)(?:\s+[^\]]*)?|\/(codeblocks|codeblock|code))\]/giu,
     )) {
       const index: number = match.index;
-      const isClosing: boolean = match[1] === "/";
-      const tag: string = (match[2] ?? "").toLowerCase();
+      const openTag: string | undefined = match[1]?.toLowerCase();
+      const closeTag: string | undefined = match[2]?.toLowerCase();
       if (opening === undefined) {
-        if (!isClosing && markdown[index] !== true) {
+        if (openTag !== undefined && markdown[index] !== true) {
           opening = index;
-          closingTag = tag;
+          closingTag = openTag;
         }
-      } else if (isClosing && tag === closingTag) {
+      } else if (closeTag !== undefined && closeTag === closingTag) {
         hide(characters, opening, index + match[0].length);
         opening = undefined;
         closingTag = undefined;

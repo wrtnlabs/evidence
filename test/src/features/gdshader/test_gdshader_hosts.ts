@@ -28,7 +28,7 @@ import { EvidenceTestSourceSnapshot } from "../../internal/EvidenceTestSourceSna
  *
  * @evidence contracts/testing.md#behavioral-verification Runs EvidenceGdshaderAdapter on doc comments, examples, withdrawals, fingerprints, and unsupported carriers and asserts observable outputs.
  * @evidence contracts/testing.md#independent-expectations Coordinates are computed from the source string; fingerprint invariance and invalidation are asserted relationally across edits.
- * @evidence contracts/testing.md#distinguishing-cases Covers /** *\/ and /// carriers, HTML and Markdown examples, CRLF/astral offsets, struct withdrawal cascade, and all unsupported comment placements.
+ * @evidence contracts/testing.md#distinguishing-cases Covers /** *\/ and /// carriers, HTML and Markdown examples, CRLF/BOM/astral offsets, struct and overload withdrawal cascade, trailing comment non-attachment, and all unsupported comment placements.
  * @evidence contracts/testing.md#execution-ownership The exported test_gdshader_hosts is discovered by DynamicExecutor under test/src/features and runs in-process without spawning a CLI or installing packages.
  */
 export async function test_gdshader_hosts(): Promise<void> {
@@ -172,6 +172,8 @@ export async function test_gdshader_hosts(): Promise<void> {
     "shader_type canvas_item;\n/* @evidence docs/spec.md#block Ordinary block comment. */\nvoid fragment() {}\n",
     "shader_type canvas_item;\n/** @evidence docs/spec.md#varying Varying is internal. */\nvarying float v;\n",
     "shader_type canvas_item;\nvoid fragment() {\n    /** @evidence docs/spec.md#local Body doc. */\n    float local = 1.0;\n}\n",
+    "shader_type canvas_item;\nuniform float a = 1.0; /// @evidence docs/spec.md#trailing Trailing line doc.\nuniform float b = 2.0;\n",
+    "shader_type canvas_item;\nuniform float a = 1.0; /** @evidence docs/spec.md#trailing-block Trailing block doc. */\nuniform float b = 2.0;\n",
   ]) {
     const unsupported: IEvidenceInventory = await adapter.analyze(
       EvidenceTestSourceSnapshot.create(
@@ -190,4 +192,40 @@ export async function test_gdshader_hosts(): Promise<void> {
       ["unsupported-annotation-host"],
     );
   }
+
+  const edgeSource: string =
+    "\uFEFF" +
+    dedent`
+      /// BOM uniform header.
+      /// @evidence docs/spec.md#bom Covers BOM uniform.
+      uniform float bom_val = 1.0;
+
+      /** @internal Withdraws overloaded helper family. */
+      float legacy_mix(float x) { return x; }
+      vec2 legacy_mix(vec2 x) { return x; }
+    `;
+  const edgeInventory: IEvidenceInventory = await adapter.analyze(
+    EvidenceTestSourceSnapshot.create("shaders/edge.gdshader", edgeSource),
+  );
+  TestValidator.equals(
+    "BOM GDShader doc target",
+    edgeInventory.declarations.map(
+      (item: IEvidenceDeclaration): string => item.target,
+    ),
+    ["docs/spec.md#bom"],
+  );
+  TestValidator.equals(
+    "edge GDShader inventory has no diagnostics",
+    edgeInventory.diagnostics,
+    [],
+  );
+  const edgeGraph: EvidenceInventory = new EvidenceInventory([edgeInventory]);
+  TestValidator.equals(
+    "withdrawal on one overload hides overload family",
+    edgeGraph.resolve(
+      { file: "/project/shaders/edge.gdshader", segments: ["legacy_mix"] },
+      edgeInventory.units.map((unit: IEvidenceUnit): string => unit.id),
+    ).status,
+    "hidden",
+  );
 }
