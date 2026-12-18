@@ -1,5 +1,6 @@
 import path from "node:path";
 
+import { EvidenceSourcePath } from "./EvidenceSourcePath";
 import { EvidenceRootedTarget } from "./EvidenceRootedTarget";
 import { EvidenceAnalysisIndexes } from "./EvidenceAnalysisIndexes";
 import type { EvidenceTargetResolverIndex } from "./EvidenceTargetResolverIndex";
@@ -40,11 +41,12 @@ export namespace EvidenceDetachedEvidence {
    * Resolves H1 addresses and selects the statements of one Markdown inventory
    * that belong to one original claim.
    *
-   * Acknowledgements, exclusions and both review kinds bind alike; the graph
-   * then applies the same policies it applies to native statements. The source
-   * inventory is not edited. Errors stay with the detached source location and
-   * make its result incomplete, so graph evaluation cannot pass over a partial
-   * or misbound set of statements.
+   * Programming H1 paths can use the claim root or config directory. Distinct
+   * matches are ambiguous. Acknowledgements, exclusions and both review kinds
+   * bind alike; the graph then applies the same policies it applies to native
+   * statements. The source inventory is not edited. Errors stay with the
+   * detached source location and make its result incomplete, so graph
+   * evaluation cannot pass over a partial or misbound set of statements.
    *
    * @evidence contracts/common.md#principled-implementation Every H1 is resolved against selected original units, and every detached acknowledgement, exclusion or review follows its actual Markdown ancestor to that resolved owner.
    * @evidence contracts/common.md#clear-and-simple-design One pass builds owner and host maps; target lookup stays in EvidenceTargetResolver.
@@ -107,6 +109,16 @@ export namespace EvidenceDetachedEvidence {
           if (address.selected !== false && !rootPaths.has(absolute))
             rootPaths.set(absolute, address.relative);
         }
+    // File targets resolve from the parent of each origin. Keep both bases
+    // so the resolver can reject distinct owners instead of choosing one.
+    const origins: string[] = [configFile];
+    if (claim.root !== undefined && !EvidenceRootedTarget.is(claim.type))
+      origins.push(
+        path.join(
+          EvidenceSourcePath.root(configFile, claim.root),
+          path.basename(configFile),
+        ),
+      );
     const ownedFiles: Set<string> = new Set<string>(
       inventory.units
         .filter((unit): boolean => unit.symbol === "h1")
@@ -146,7 +158,7 @@ export namespace EvidenceDetachedEvidence {
         id: unit.id,
         file: configFile,
         range: site.range,
-        origins: [configFile],
+        origins,
         unitIds: [],
         attachment: "attached",
       };
