@@ -432,7 +432,7 @@ In Markdown, write the same headings and body without the comment wrapper. Every
 
 ### 5.2. Evidence in separate files
 
-Set `evidenceFiles` on a claim to keep evidence statements in separate Markdown documents. Its globs resolve from the physical `evidence.config.ts` directory, independently of the claim's `root`. Each document needs an H1 with the file-qualified address of a selected claim unit, also relative to the config directory. Put H2, H3, or H4 `@evidence` or `@evidenceExclude` headings beneath that H1; the following text is the reason.
+Set `evidenceFiles` on a claim to keep evidence statements in separate Markdown documents. Its globs resolve from the physical `evidence.config.ts` directory, independently of the claim's `root`. Each document needs an H1 with the file-qualified address of a selected claim unit. For programming claims, write the path relative to the claim's `root` or the config directory. With `root: "src"`, both `# execute.ts#execute` and `# src/execute.ts#execute` can name the same function. If the two bases yield distinct units, the address is ambiguous. For other claims, use the config directory. Put H2, H3, or H4 `@evidence` or `@evidenceExclude` headings beneath that H1; the following text is the reason.
 
 ```ts
 // evidence.config.ts

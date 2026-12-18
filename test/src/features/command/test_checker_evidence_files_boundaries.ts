@@ -10,18 +10,21 @@ import { EvidenceTestFileSystem } from "../../internal/EvidenceTestFileSystem";
 /**
  * Rejects detached evidence that cannot be assigned to an original claim unit.
  *
- * 1. Confirm a valid H1 and H2 evidence heading covers one requirement.
- * 2. Change the H1 to an absent source and then remove it; require incomplete
+ * 1. Require an ambiguous owner when one H1 names distinct functions from the
+ *    config directory and claim root.
+ * 2. Remove the nested source and cover the remaining function through both
+ *    path bases.
+ * 3. Change the H1 to an absent source and then remove it; require incomplete
  *    results with owner and unowned-statement diagnostics respectively.
- * 3. Put an exclusion heading and its exclusion-review comment before the first H1
+ * 4. Put an exclusion heading and its exclusion-review comment before the first H1
  *    and require one unowned-statement error for each, even though a valid
  *    owner section follows.
- * 4. Empty a selected document and require its missing-H1 diagnostic, then remove
+ * 5. Empty a selected document and require its missing-H1 diagnostic, then remove
  *    every matching evidence file and require an incomplete result.
  *
  * @evidence contracts/testing.md#behavioral-verification Runs the checker after each detached-source mutation and asserts coverage, incomplete status, diagnostic category, count and source location, including a selected empty document.
- * @evidence contracts/testing.md#independent-expectations The fixture declares exactly one selected function, so the absent H1 address and ownerless statements cannot be its evidence, and the README requires every detached statement to sit beneath an H1.
- * @evidence contracts/testing.md#distinguishing-cases Valid, unresolved-owner, absent-owner, leading exclusion and exclusion review beside a later valid owner, empty-document, and empty-glob states distinguish structural binding failures from normal missing coverage; accepted detached exclusions belong to test_checker_evidence_files_exclusions.
+ * @evidence contracts/testing.md#independent-expectations Only the collision case has two selected functions with the same accessor. Otherwise there is one, so the absent H1 address and ownerless statements cannot be its evidence, and the README requires every detached statement to sit beneath an H1.
+ * @evidence contracts/testing.md#distinguishing-cases Both path bases, a collision, unresolved-owner, absent-owner, leading exclusion and exclusion review beside a later valid owner, empty-document, and empty-glob states distinguish structural binding failures from normal missing coverage; accepted detached exclusions belong to test_checker_evidence_files_exclusions.
  * @evidence contracts/testing.md#execution-ownership DynamicExecutor discovers this exported test; it invokes maintained checker logic directly and cleans its fixture tree.
  */
 export async function test_checker_evidence_files_boundaries(): Promise<void> {
@@ -51,7 +54,8 @@ export async function test_checker_evidence_files_boundaries(): Promise<void> {
             index: 0,
             population: {
               type: "typescript",
-              files: ["src/**/*.ts"],
+              root: "src",
+              files: ["**/*.ts"],
               symbol: "function",
               evidenceFiles: ["evidence/**/*.md"],
               reference: {
@@ -77,8 +81,36 @@ export async function test_checker_evidence_files_boundaries(): Promise<void> {
           },
         ],
       };
+      await EvidenceTestFileSystem.save(directory, {
+        "src/src/execute.ts":
+          "export function execute(): number { return 2; }\n",
+      });
+      TestValidator.predicate(
+        "ambiguous owner across roots",
+        (await EvidenceChecker.evaluate(plan)).report.diagnostics.some(
+          (diagnostic) =>
+            diagnostic.code === "evidence-files-owner" &&
+            diagnostic.message.includes("(ambiguous)"),
+        ),
+      );
+      await EvidenceTestFileSystem.erase(join(directory, "src/src"));
       const valid = await EvidenceChecker.evaluate(plan);
       TestValidator.equals("valid detached exit", valid.report.exitCode, 0);
+
+      await EvidenceTestFileSystem.save(directory, {
+        "evidence/execute.md": dedent`
+          # execute.ts#execute
+
+          ## @evidence rules.md#rule
+
+          Implements the rule.
+        `,
+      });
+      TestValidator.equals(
+        "claim-root owner",
+        (await EvidenceChecker.evaluate(plan)).report.exitCode,
+        0,
+      );
 
       await EvidenceTestFileSystem.save(directory, {
         "evidence/execute.md": dedent`
