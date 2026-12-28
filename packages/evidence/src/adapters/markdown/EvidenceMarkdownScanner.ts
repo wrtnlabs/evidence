@@ -899,6 +899,19 @@ export class EvidenceMarkdownScanner {
         host,
         documentation,
       );
+      // The shared parser trims lines and hides examples. Check the original
+      // final line too, ignoring blank lines and separate review comments.
+      for (const declaration of parsed.declarations) {
+        if (typeof declaration.satisfied !== "boolean") continue;
+        let last: number = boundary - 1;
+        while (last > index && this.maskedLine(last).trim() === "") --last;
+        if (
+          this.fenced[last] === true ||
+          this.rendered[last] === true ||
+          this.line(last) !== `- satisfied: ${declaration.satisfied}`
+        )
+          declaration.satisfied = null;
+      }
       EvidenceArrays.append(this.inventory.declarations, parsed.declarations);
       EvidenceArrays.append(this.inventory.reviews, parsed.reviews);
       EvidenceArrays.append(this.inventory.diagnostics, parsed.diagnostics);

@@ -64,4 +64,7 @@ export interface IEvidenceGraphPolicy {
    * They validate coverage statements but never supply coverage themselves.
    */
   requireReview: boolean;
+
+  /** Whether each positive answer must explicitly report satisfaction. */
+  requireSatisfied: boolean;
 }

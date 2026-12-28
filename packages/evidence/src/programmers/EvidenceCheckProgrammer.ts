@@ -614,6 +614,9 @@ export namespace EvidenceCheckProgrammer {
       ...(population.requireReview === undefined
         ? {}
         : { requireReview: population.requireReview }),
+      ...(population.requireSatisfied === undefined
+        ? {}
+        : { requireSatisfied: population.requireSatisfied }),
       ...(population.type === "markdown" && population.checklist !== undefined
         ? { checklist: population.checklist }
         : {}),

@@ -1297,6 +1297,7 @@ export namespace EvidenceQueryProgrammer {
       singleEvidencePerSymbol: reference.singleEvidencePerSymbol === true,
       checklist: reference.checklist === true,
       requireReview: reference.requireReview === true,
+      requireSatisfied: reference.requireSatisfied === true,
     };
   }
 

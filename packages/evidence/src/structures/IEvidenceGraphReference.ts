@@ -116,4 +116,11 @@ export interface IEvidenceGraphReference {
    * scope.
    */
   requireReview?: boolean;
+
+  /**
+   * Reports positive acknowledgements without an explicit true status.
+   *
+   * Defaults to false. The finding leaves the acknowledgement edge intact.
+   */
+  requireSatisfied?: boolean;
 }

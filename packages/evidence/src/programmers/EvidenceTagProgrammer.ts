@@ -4,6 +4,7 @@ import { EvidenceDocumentationExamples } from "../parsers/EvidenceDocumentationE
 import { EvidenceDocumentationHeading } from "../parsers/EvidenceDocumentationHeading";
 import type { IEvidenceDocumentationHeading } from "../parsers/IEvidenceDocumentationHeading";
 import type { IEvidenceDocumentationFence } from "../parsers/IEvidenceDocumentationFence";
+import type { IEvidenceDeclaration } from "../structures/IEvidenceDeclaration";
 import type { IEvidenceSourceLocation } from "../structures/IEvidenceSourceLocation";
 import type { IEvidenceTagParseResult } from "../structures/IEvidenceTagParseResult";
 
@@ -89,7 +90,17 @@ export namespace EvidenceTagProgrammer {
         continue;
       }
       if (context.fence !== "") continue;
-      if (code[start] === true) continue;
+      // A leading inline identifier can introduce a real explanation. Only
+      // skip the line when it contains no prose outside the code spans.
+      if (code[start] === true) {
+        let prose: number = start;
+        while (
+          prose < end &&
+          (code[prose] === true || /\s/u.test(input[prose] ?? ""))
+        )
+          ++prose;
+        if (prose === end) continue;
+      }
       const heading: IEvidenceDocumentationHeading | undefined =
         EvidenceDocumentationHeading.parse(line);
       const supported: boolean =
@@ -347,7 +358,19 @@ export namespace EvidenceTagProgrammer {
         location: where,
         ...(fingerprint === undefined ? {} : { fingerprint }),
       });
-    } else if (body.remainder === "")
+      return;
+    }
+    const declaration: IEvidenceDeclaration = {
+      id,
+      hostId: context.host.id,
+      kind: tag.kind === "evidenceExclude" ? "evidenceExclude" : "evidence",
+      target: body.target,
+      reason: body.remainder,
+      location: where,
+    };
+    if (declaration.kind === "evidence")
+      readSatisfaction(declaration, tag.headingLevel !== undefined);
+    if (declaration.reason === "")
       problem(
         context,
         "missing-evidence-reason",
@@ -355,14 +378,43 @@ export namespace EvidenceTagProgrammer {
         "Explain how the host supplies the cited evidence or why the target does not apply.",
         where,
       );
-    else
-      context.result.declarations.push({
-        id,
-        hostId: context.host.id,
-        kind: tag.kind === "evidenceExclude" ? "evidenceExclude" : "evidence",
-        target: body.target,
-        reason: body.remainder,
-        location: where,
-      });
+    else context.result.declarations.push(declaration);
+  }
+
+  /**
+   * Separates a terminal status from the explanation before checking for empty
+   * prose. Each reference decides whether a missing or invalid status matters.
+   */
+  function readSatisfaction(
+    declaration: IEvidenceDeclaration,
+    section: boolean,
+  ): void {
+    const reason: string = declaration.reason;
+    const markers: RegExp =
+      /\([ \t]*satisfied[ \t]*[:=]|^[-*+_ \t]*satisfied[*_ \t]*[:=]/gimu;
+    const hasSpans: boolean = reason.includes("`");
+    let code: readonly boolean[] | undefined;
+    for (const match of reason.matchAll(markers)) {
+      if (hasSpans) {
+        code ??= EvidenceDocumentationExamples.markdownCode(reason);
+        if (code[match.index] === true) continue;
+      }
+      // Matching the entire suffix from the first marker also rejects
+      // duplicates, including a false answer followed by a true one.
+      const suffix: string = reason.slice(match.index);
+      const value: RegExpExecArray | null = section
+        ? /^- satisfied: (true|false)$/u.exec(suffix)
+        : /^\(satisfied: (true|false)\)$/u.exec(suffix);
+      if (
+        value === null ||
+        (match.index > 0 && !/\s/u.test(reason[match.index - 1] ?? ""))
+      )
+        declaration.satisfied = null;
+      else {
+        declaration.satisfied = value[1] === "true";
+        declaration.reason = reason.slice(0, match.index).trimEnd();
+      }
+      return;
+    }
   }
 }

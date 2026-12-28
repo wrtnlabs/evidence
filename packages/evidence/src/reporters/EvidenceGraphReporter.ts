@@ -192,6 +192,7 @@ function boundaryLabel(boundary: IEvidenceGraphBoundary): string {
     boundary.policy.singleEvidencePerSymbol ? "single" : undefined,
     boundary.policy.checklist ? "checklist" : undefined,
     boundary.policy.requireReview ? "review" : undefined,
+    boundary.policy.requireSatisfied ? "require-satisfied" : undefined,
   ].filter((value) => value !== undefined);
   const status = !boundary.active
     ? "inactive"
@@ -219,12 +220,13 @@ function nodeLabel(node: EvidenceGraphNode): string {
 }
 
 /**
- * Labels an acknowledgement edge with its tag kind and fingerprint.
+ * Labels an acknowledgement with its kind, fingerprint and recorded status.
  *
  * Fingerprints connect rendered edges to their persistent review identifiers.
  */
 function edgeLabel(edge: IEvidenceGraphExportEdge): string {
-  return `@${edge.kind} #${edge.fingerprint}`;
+  const status: boolean | null | undefined = edge.declaration.satisfied;
+  return `@${edge.kind} #${edge.fingerprint}${status === undefined ? "" : ` (satisfied: ${status ?? "invalid"})`}`;
 }
 
 /**

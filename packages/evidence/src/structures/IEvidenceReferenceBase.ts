@@ -15,6 +15,7 @@ import type { EvidenceSeverity } from "../typings/EvidenceSeverity";
  * 2. `uniqueEvidence` limits positive semantic hosts for each selected unit.
  * 3. `singleEvidencePerSymbol` requires one selected target per claim host.
  * 4. `requireReview` validates a paired review against current target content.
+ * 5. `requireSatisfied` requires each positive answer to report satisfaction.
  *
  * Defaults are permissive. A strict reference and a permissive reference can
  * judge the same annotation differently without changing the shared inventory.
@@ -132,4 +133,15 @@ export interface IEvidenceReferenceBase<
    * @default false
    */
   requireReview?: boolean;
+
+  /**
+   * Require an explicit true status on every positive acknowledgement.
+   *
+   * Missing, malformed and false statuses each produce a finding at this
+   * reference's severity. An explained answer still counts toward coverage.
+   * Exclusions and reviews need no status.
+   *
+   * @default false
+   */
+  requireSatisfied?: boolean;
 }
