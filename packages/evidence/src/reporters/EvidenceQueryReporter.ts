@@ -183,7 +183,8 @@ function inspectionLines(inspection: IEvidenceInspection): string[] {
       `  Policies: exclusion=${obligation.policy.noEvidenceExclude ? "forbidden" : "allowed"}, unique=${obligation.policy.uniqueEvidence}, single=${obligation.policy.singleEvidencePerSymbol}, checklist=${obligation.policy.checklist}, review=${obligation.policy.requireReview}, requireSatisfied=${obligation.policy.requireSatisfied}`,
     );
   for (const acknowledgement of inspection.acknowledgements) {
-    const status: boolean | null | undefined = acknowledgement.declaration.satisfied;
+    const status: boolean | null | undefined =
+      acknowledgement.declaration.satisfied;
     lines.push(
       `  Incoming: @${acknowledgement.declaration.kind} from ${acknowledgement.declaration.location.file} in host ${acknowledgement.host.file}:${acknowledgement.host.range.start.line}:${acknowledgement.host.range.start.column} #${acknowledgement.fingerprint}${status === undefined ? "" : ` (satisfied: ${status ?? "invalid"})`}`,
     );

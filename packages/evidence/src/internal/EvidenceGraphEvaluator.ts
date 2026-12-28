@@ -639,7 +639,10 @@ export class EvidenceGraphEvaluator {
       if (checklist && declaration.kind === "evidence") unitIds = [target.id];
       // A reported gap answers the item. Keep the edge for coverage, review
       // pairing and conflicts even when this reference requires satisfaction.
-      if (reference.requireSatisfied === true && declaration.kind === "evidence")
+      if (
+        reference.requireSatisfied === true &&
+        declaration.kind === "evidence"
+      )
         this.checkSatisfaction(context, declaration);
       this.conflicts(
         declaration,
@@ -731,7 +734,9 @@ export class EvidenceGraphEvaluator {
     }
     this.diagnostics.push(
       this.problem(
-        status === null ? "graph-malformed-satisfaction" : "graph-missing-satisfaction",
+        status === null
+          ? "graph-malformed-satisfaction"
+          : "graph-missing-satisfaction",
         context.reference.severity,
         status === null
           ? `Evidence for '${target}' has a malformed, repeated or misplaced satisfaction marker.`

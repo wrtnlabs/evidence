@@ -90,7 +90,17 @@ export namespace EvidenceTagProgrammer {
         continue;
       }
       if (context.fence !== "") continue;
-      if (code[start] === true) continue;
+      // A leading inline identifier can introduce a real explanation. Only
+      // skip the line when it contains no prose outside the code spans.
+      if (code[start] === true) {
+        let prose: number = start;
+        while (
+          prose < end &&
+          (code[prose] === true || /\s/u.test(input[prose] ?? ""))
+        )
+          ++prose;
+        if (prose === end) continue;
+      }
       const heading: IEvidenceDocumentationHeading | undefined =
         EvidenceDocumentationHeading.parse(line);
       const supported: boolean =
@@ -380,7 +390,8 @@ export namespace EvidenceTagProgrammer {
     section: boolean,
   ): void {
     const reason: string = declaration.reason;
-    const markers: RegExp = /\([ \t]*satisfied[ \t]*[:=]|^[-*+_ \t]*satisfied[*_ \t]*[:=]/gimu;
+    const markers: RegExp =
+      /\([ \t]*satisfied[ \t]*[:=]|^[-*+_ \t]*satisfied[*_ \t]*[:=]/gimu;
     const hasSpans: boolean = reason.includes("`");
     let code: readonly boolean[] | undefined;
     for (const match of reason.matchAll(markers)) {
@@ -394,7 +405,11 @@ export namespace EvidenceTagProgrammer {
       const value: RegExpExecArray | null = section
         ? /^- satisfied: (true|false)$/u.exec(suffix)
         : /^\(satisfied: (true|false)\)$/u.exec(suffix);
-      if (value === null || (match.index > 0 && !/\s/u.test(reason[match.index - 1] ?? ""))) declaration.satisfied = null;
+      if (
+        value === null ||
+        (match.index > 0 && !/\s/u.test(reason[match.index - 1] ?? ""))
+      )
+        declaration.satisfied = null;
       else {
         declaration.satisfied = value[1] === "true";
         declaration.reason = reason.slice(0, match.index).trimEnd();
