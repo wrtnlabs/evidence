@@ -5,7 +5,7 @@ import type { IEvidenceTargetStatement } from "./IEvidenceTargetStatement";
  * A parsed positive or exclusion acknowledgement awaiting reference-specific
  * resolution.
  *
- * The tag parser records the target, reason, host, and source location.
+ * The tag parser records the target, reason, status, host, and source location.
  * Resolution identifies the cited scope, then each reference judges host
  * eligibility, exclusion permission, and coverage of its selected descendants.
  * Merely parsing a statement does not create a valid coverage edge.
@@ -14,7 +14,7 @@ import type { IEvidenceTargetStatement } from "./IEvidenceTargetStatement";
  * than substitute for them. Multiple statements may still belong to one
  * semantic host for cardinality purposes.
  *
- * @evidence contracts/common.md#principled-implementation Extending the target statement with id, kind and reason records a parsed acknowledgement before reference-specific resolution decides coverage.
+ * @evidence contracts/common.md#principled-implementation The ID, kind, reason and optional satisfaction record the authored answer before each reference judges it. A malformed status remains distinguishable from an omitted one.
  * @evidence contracts/common.md#clear-and-simple-design Reviews use a separate shape so validation never substitutes for acknowledgement.
  * @evidence contracts/common.md#prohibited-implementation-shortcuts Parsing alone creates no coverage edge; every reference judges eligibility independently.
  * @evidence contracts/common.md#meaningful-documentation The comment explains the resolution sequence and the review separation; each field documents its role.
@@ -48,4 +48,12 @@ export interface IEvidenceDeclaration extends IEvidenceTargetStatement {
    * explanation.
    */
   reason: string;
+
+  /**
+   * The author's assessment of a positive acknowledgement.
+   *
+   * An omitted field means no marker was supplied. Null denotes a malformed,
+   * repeated or misplaced marker. A valid marker is separate from the reason.
+   */
+  satisfied?: boolean | null;
 }

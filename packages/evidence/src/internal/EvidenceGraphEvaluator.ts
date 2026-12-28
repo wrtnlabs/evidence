@@ -637,6 +637,10 @@ export class EvidenceGraphEvaluator {
         continue;
       }
       if (checklist && declaration.kind === "evidence") unitIds = [target.id];
+      // A reported gap answers the item. Keep the edge for coverage, review
+      // pairing and conflicts even when this reference requires satisfaction.
+      if (reference.requireSatisfied === true && declaration.kind === "evidence")
+        this.checkSatisfaction(context, declaration);
       this.conflicts(
         declaration,
         target.id,
@@ -698,6 +702,45 @@ export class EvidenceGraphEvaluator {
       coveredUnitIds,
       missingUnits.map((unit) => unit.id),
       edges,
+    );
+  }
+
+  /** Reports the author's assessment once per eligible statement and reference. */
+  private checkSatisfaction(
+    context: IEvidenceGraphReferenceContext,
+    declaration: IEvidenceDeclaration,
+  ): void {
+    const status: boolean | null | undefined = declaration.satisfied;
+    if (status === true) return;
+    const target: string = declaration.target;
+    if (status === false) {
+      const reason: string = declaration.reason;
+      const excerpt: string = reason.slice(0, 160).replace(/\s+/gu, " ");
+      this.diagnostics.push(
+        this.problem(
+          "graph-unsatisfied",
+          context.reference.severity,
+          `Evidence for '${target}' reports an unmet requirement. ${excerpt}${reason.length > 160 ? "..." : ""}`,
+          "Address the gap and verify the requirement before changing the status to true.",
+          context.claim.index,
+          context.index,
+          declaration,
+        ),
+      );
+      return;
+    }
+    this.diagnostics.push(
+      this.problem(
+        status === null ? "graph-malformed-satisfaction" : "graph-missing-satisfaction",
+        context.reference.severity,
+        status === null
+          ? `Evidence for '${target}' has a malformed, repeated or misplaced satisfaction marker.`
+          : `Evidence for '${target}' has no satisfaction marker.`,
+        "End the reason with exactly one '(satisfied: true)' or '(satisfied: false)'. In a heading section, use a final line of '- satisfied: true' or '- satisfied: false'.",
+        context.claim.index,
+        context.index,
+        declaration,
+      ),
     );
   }
 

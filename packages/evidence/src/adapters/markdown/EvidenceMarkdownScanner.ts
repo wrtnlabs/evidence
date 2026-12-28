@@ -844,6 +844,7 @@ export class EvidenceMarkdownScanner {
         continue;
       this.annotationHeadings.add(index);
       let boundary: number = index + 1;
+        let last: number = index;
       while (boundary < headings.length) {
         const next: IEvidenceMarkdownHeading | undefined = headings[boundary];
         if (
@@ -852,6 +853,7 @@ export class EvidenceMarkdownScanner {
             EvidenceMarkdownSyntax.annotation(next.title) !== undefined)
         )
           break;
+          if (this.maskedLine(boundary).trim() !== "") last = boundary;
         ++boundary;
       }
       const unitId: string | undefined = this.hostUnits[index];
@@ -899,6 +901,16 @@ export class EvidenceMarkdownScanner {
         host,
         documentation,
       );
+        // The shared parser trims lines and hides examples. A visible Markdown
+        // status must still occupy the final authored line, exactly as written.
+        for (const declaration of parsed.declarations)
+          if (
+            typeof declaration.satisfied === "boolean" &&
+            (this.fenced[last] === true ||
+              this.rendered[last] === true ||
+              this.line(last) !== `- satisfied: ${declaration.satisfied}`)
+          )
+            declaration.satisfied = null;
       EvidenceArrays.append(this.inventory.declarations, parsed.declarations);
       EvidenceArrays.append(this.inventory.reviews, parsed.reviews);
       EvidenceArrays.append(this.inventory.diagnostics, parsed.diagnostics);

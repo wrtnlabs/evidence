@@ -180,12 +180,14 @@ function inspectionLines(inspection: IEvidenceInspection): string[] {
   for (const obligation of inspection.obligations)
     lines.push(
       `  Obligation: claim[${obligation.claim}] -> reference[${obligation.reference}] ${obligation.policy.severity}, ${obligation.selection}, ${obligation.covered ? "covered" : obligation.missing ? "missing" : "aggregate"}`,
-      `  Policies: exclusion=${obligation.policy.noEvidenceExclude ? "forbidden" : "allowed"}, unique=${obligation.policy.uniqueEvidence}, single=${obligation.policy.singleEvidencePerSymbol}, checklist=${obligation.policy.checklist}, review=${obligation.policy.requireReview}`,
+      `  Policies: exclusion=${obligation.policy.noEvidenceExclude ? "forbidden" : "allowed"}, unique=${obligation.policy.uniqueEvidence}, single=${obligation.policy.singleEvidencePerSymbol}, checklist=${obligation.policy.checklist}, review=${obligation.policy.requireReview}, requireSatisfied=${obligation.policy.requireSatisfied}`,
     );
-  for (const acknowledgement of inspection.acknowledgements)
+  for (const acknowledgement of inspection.acknowledgements) {
+    const status: boolean | null | undefined = acknowledgement.declaration.satisfied;
     lines.push(
-      `  Incoming: @${acknowledgement.declaration.kind} from ${acknowledgement.declaration.location.file} in host ${acknowledgement.host.file}:${acknowledgement.host.range.start.line}:${acknowledgement.host.range.start.column} #${acknowledgement.fingerprint}`,
+      `  Incoming: @${acknowledgement.declaration.kind} from ${acknowledgement.declaration.location.file} in host ${acknowledgement.host.file}:${acknowledgement.host.range.start.line}:${acknowledgement.host.range.start.column} #${acknowledgement.fingerprint}${status === undefined ? "" : ` (satisfied: ${status ?? "invalid"})`}`,
     );
+  }
   for (const review of inspection.reviews)
     lines.push(
       `  Review: @${review.review.reviews === "evidence" ? "evidenceReview" : "evidenceExcludeReview"} ${review.review.fingerprint === undefined ? "without fingerprint" : `#${review.review.fingerprint}`} in host ${review.host.file}:${review.host.range.start.line}:${review.host.range.start.column} (${review.status})`,

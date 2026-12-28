@@ -382,6 +382,7 @@ Commands resolve configuration within the effective `--cwd` directory, preferrin
 | `uniqueEvidence` | `boolean` | `false` | At most one positive host per unit. |
 | `singleEvidencePerSymbol` | `boolean` | `false` | Every host cites exactly one unit. |
 | `requireReview` | `boolean` | `false` | Every acknowledgement needs a current review. |
+| `requireSatisfied` | `boolean` | `false` | Every positive acknowledgement must explicitly report `satisfied: true`. |
 | `checklist` | `boolean` | `false` | Markdown only. Every host answers every selected heading. |
 
 ### 4.3. Symbols
@@ -429,6 +430,39 @@ For longer explanations, use an H2, H3, or H4 heading with the tag and target, f
 ```
 
 In Markdown, write the same headings and body without the comment wrapper. Every tagged heading starts a new annotation, including nested headings. Its explanation ends at the next tag or an ordinary same-level or higher heading; untagged deeper headings remain part of the explanation. Targets must appear on the tagged heading and explanations must be nonempty. Code examples create no annotations. Exclusions, reviews, and `@link` accept the same heading form.
+
+#### Recording satisfaction
+
+Set `requireSatisfied: true` on a reference in `evidence.config.ts` to check each positive answer independently. Use `true` only after verifying the whole requirement. For an unmet or unverified requirement, explain the gap and what would resolve it, then record `false`.
+
+End an inline tag with `(satisfied: true)` or `(satisfied: false)`. This works in code documentation, Markdown HTML comments and other inline carriers.
+
+```ts
+/** @evidence docs/rules.md#refund Returns fees on partial refunds. (satisfied: true) */
+export function checkout(amount: number, fee: number): number {
+  return amount + fee;
+}
+```
+
+```md
+<!-- @evidence docs/rules.md#refund Refunds the fee. (satisfied: true) -->
+```
+
+For H2, H3 and H4 tags in documentation or separate evidence files, put `- satisfied: true` or `- satisfied: false` on the last nonblank line of the explanation.
+
+```md
+# src/checkout.ts#checkout
+
+## @evidence docs/rules.md#receipt
+
+The receipt still omits the fee. Include the fee in the receipt total.
+
+- satisfied: false
+```
+
+Use exactly one marker and keep a nonempty reason. With `requireSatisfied` enabled, a missing marker, a malformed or repeated marker, and a false answer produce distinct diagnostics at the reference's severity. A false answer still counts as an acknowledgement. Another true answer or a current review cannot clear its finding. Exclusions and reviews need no marker. Use `noEvidenceExclude: true` to require positive answers throughout a checklist.
+
+The checker records the author's assessment even when enforcement is off. In `inspect` and `graph` JSON, `declaration.satisfied` is a boolean for a valid marker, `null` for an invalid marker and absent when omitted. The checker cannot verify the truth of the assessment.
 
 ### 5.2. Evidence in separate files
 
