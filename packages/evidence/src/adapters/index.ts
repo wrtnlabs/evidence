@@ -7,6 +7,7 @@
  * package registry by artifact type instead.
  */
 export * from "./bigquery/EvidenceBigQueryAdapter";
+export * from "./blood/EvidenceBloodAdapter";
 export * from "./c/EvidenceCAdapter";
 export * from "./cpp/EvidenceCppAdapter";
 export * from "./csharp/EvidenceCSharpAdapter";

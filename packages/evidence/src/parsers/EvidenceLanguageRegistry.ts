@@ -387,6 +387,24 @@ export namespace EvidenceLanguageRegistry {
       },
     },
     {
+      type: "blood",
+      name: "Blood",
+      grammars: [{ id: "blood", extensions: [".blood"], filenames: [] }],
+      adapter: {
+        entry: "EvidenceBloodAdapter",
+        symbols: ["type", "function", "property"],
+        publicSurface:
+          "Explicit public and default-visible declarations, fields, variants and members in Blood source.",
+        addressing:
+          "File-qualified namespace and member paths with a separate impl segment for each trait.",
+        comments: ["adjacent /// documentation"],
+        unsupported: [
+          "non-nominal implementation targets",
+          "generated declarations and compile-time execution",
+        ],
+      },
+    },
+    {
       type: "zig",
       name: "Zig",
       grammars: [{ id: "zig", extensions: [".zig"], filenames: [] }],

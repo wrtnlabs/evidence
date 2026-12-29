@@ -15,6 +15,7 @@
  * @evidenceExclude contracts/performance.md#bound-retention-and-release-resources A type declaration acquires and holds no runtime resource.
  */
 export type EvidenceProgrammingType =
+  | "blood"
   | "c"
   | "cpp"
   | "csharp"

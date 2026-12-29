@@ -1,5 +1,6 @@
 import {
   EvidenceAccessor,
+  EvidenceBloodAdapter,
   EvidenceCAdapter,
   EvidenceCSharpAdapter,
   EvidenceCppAdapter,
@@ -52,6 +53,7 @@ export namespace EvidenceAdapterCertificationFixtures {
       dart(),
       gdscript(),
       gdshader(),
+      blood(),
       zig(),
       scala(),
       matlab(),
@@ -1595,6 +1597,79 @@ export namespace EvidenceAdapterCertificationFixtures {
         key("function", ["Contract", "run"]),
         "def run(): Int = { return 1 }",
         "def run(): Int = { return 2 }",
+      ),
+    };
+  }
+
+  function blood(): IEvidenceAdapterCertification {
+    const file: string = "src/contract.blood";
+    const type: string = key("type", ["Contract"]);
+    const callable: string = key("function", ["Contract", "run"]);
+    const property: string = key("property", ["Contract", "value"]);
+    return {
+      type: "blood",
+      adapter: new EvidenceBloodAdapter(),
+      sources: [
+        {
+          file,
+          content: dedent`
+          /// Contract 📝
+          /// @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
+          pub struct Contract {
+            /// @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
+            value: i32,
+            priv hidden: i32,
+            /// @internal Retired member.
+            legacy: i32,
+          }
+          /// @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
+          fn Contract.run() -> i32 { 1 }
+        `,
+        },
+      ],
+      units: [
+        unit(file, "type", ["Contract"]),
+        unit(file, "function", ["Contract", "run"], ["Contract"]),
+        unit(file, "property", ["Contract", "value"], ["Contract"]),
+        unit(
+          file,
+          "property",
+          ["Contract", "legacy"],
+          ["Contract"],
+          [],
+          ["internal"],
+        ),
+      ],
+      hosts: hosts(type, callable, property),
+      requirements: requirements(type, callable, property),
+      excludedUnits: [key("property", ["Contract", "hidden"])],
+      annotationRanges: 4,
+      incomplete: {
+        sources: [{ file, content: "impl<T> Show for [T] { fn show() {} }" }],
+        diagnosticCodes: ["blood-declaration-name"],
+      },
+      malformed: {
+        sources: [{ file, content: "pub fn broken( {" }],
+        diagnosticCodes: ["blood-parse-incomplete"],
+      },
+      falsePositive: {
+        source: {
+          file,
+          content: dedent`
+          /// @evidence docs/requirements.md#attached Attached documentation.
+          fn run() -> str {
+            // @evidence docs/requirements.md#comment Ordinary comment.
+            "@evidence docs/requirements.md#literal Inert text."
+          }
+        `,
+        },
+        attachedTarget: "docs/requirements.md#attached",
+        unsupportedAnnotations: 1,
+      },
+      mutation: mutation(
+        callable,
+        "fn Contract.run() -> i32 { 1 }",
+        "fn Contract.run() -> i32 { 2 }",
       ),
     };
   }

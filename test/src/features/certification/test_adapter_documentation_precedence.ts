@@ -39,6 +39,7 @@ const HTML_DOCUMENTATION_TYPES: ReadonlySet<string> = new Set<string>([
   "dart",
   "gdscript",
   "gdshader",
+  "blood",
   "zig",
   "scala",
   "matlab",
@@ -72,11 +73,11 @@ const NATIVE_DOCUMENTATION_TYPES: ReadonlySet<string> = new Set<string>([
  * 1. Inject separate fenced `<pre>` and `</pre>` literals around the first real
  *    evidence statement in every programming certification fixture, together
  *    with inline literals and a fenced fake statement.
- * 2. Require all 21 programming inventories to retain their exact certified units,
+ * 2. Require all programming inventories to retain their exact certified units,
  *    hosts, declarations, source ranges, and completeness.
- * 3. For the 15 programming adapters that support example-element masking, insert
- *    fake statements inside ordinary `pre` regions. For the 14 HTML readers,
- *    repeat the check with slash-closed non-void openings.
+ * 3. For programming adapters that support example-element masking, insert fake
+ *    statements inside ordinary `pre` regions. For HTML readers, repeat the
+ *    check with slash-closed non-void openings.
  * 4. Leave an HTML example open after the real statement and require every
  *    rendered statement through the host end to remain inert.
  * 5. Put indented HTML openings and closes around real or rendered statements;

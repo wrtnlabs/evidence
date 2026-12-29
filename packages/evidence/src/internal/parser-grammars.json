@@ -484,5 +484,23 @@
       "sha256": "f8030448dcba6e50b46f8723eba2194a8aae030f984860071e16821b11148084",
       "size": 1069
     }
+  },
+  {
+    "id": "blood",
+    "repository": "https://github.com/anomalyco/tree-sitter-blood",
+    "version": "grammar-blood-6d71f9c34cacf458aa856d374bc3d01e05096367c03c7c8f57a9a990128e29c9",
+    "commit": "53868306130cb4039580b2d12bf9d57684f93ab8",
+    "wasm": {
+      "file": "blood/tree-sitter-blood.wasm",
+      "url": "https://github.com/wrtnlabs/evidence/releases/download/grammar-blood-6d71f9c34cacf458aa856d374bc3d01e05096367c03c7c8f57a9a990128e29c9/tree-sitter-blood.wasm",
+      "sha256": "6d71f9c34cacf458aa856d374bc3d01e05096367c03c7c8f57a9a990128e29c9",
+      "size": 2492335
+    },
+    "license": {
+      "file": "blood/LICENSE",
+      "url": "https://raw.githubusercontent.com/anomalyco/tree-sitter-blood/53868306130cb4039580b2d12bf9d57684f93ab8/LICENSE",
+      "sha256": "b1fe69afe2f6fe0884efc8936dab69bbdf3a319b3828a965ee1304fbd6a60021",
+      "size": 1064
+    }
   }
 ]
