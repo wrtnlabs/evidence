@@ -132,6 +132,19 @@
         "query": "(function_definition declarator: (identifier) @name)",
         "capture": "evidence_shade"
       }
+    },
+    {
+      "id": "blood",
+      "repository": "https://github.com/anomalyco/tree-sitter-blood",
+      "commit": "53868306130cb4039580b2d12bf9d57684f93ab8",
+      "directory": ".",
+      "license": "LICENSE",
+      "abi": 15,
+      "smoke": {
+        "source": "pub fn evidence_run() -> i32 { 1 }\n",
+        "query": "(fn_item name: (identifier) @name)",
+        "capture": "evidence_run"
+      }
     }
   ]
 }

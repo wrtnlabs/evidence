@@ -29,6 +29,14 @@ import type { IEvidenceParserFixture } from "../../internal/IEvidenceParserFixtu
 export async function test_parser_grammars(): Promise<void> {
   const fixtures: IEvidenceParserFixture[] = [
     {
+      type: "blood",
+      grammar: "blood",
+      file: "contract.blood",
+      name: "run",
+      content: 'pub fn run() -> str { r#"a raw string"# }',
+      query: "(fn_item name: (identifier) @name)",
+    },
+    {
       type: "gdscript",
       grammar: "gdscript",
       file: "contract.gd",

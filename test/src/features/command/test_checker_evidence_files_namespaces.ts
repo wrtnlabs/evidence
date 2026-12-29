@@ -17,7 +17,7 @@ import { EvidenceTestFileSystem } from "../../internal/EvidenceTestFileSystem";
  * Names namespace members as separate-evidence owners in every language with a
  * namespace-like container.
  *
- * 1. For each of fourteen languages, declare types, functions, properties,
+ * 1. For each of fifteen languages, declare types, functions, properties,
  *    constants and nested members inside its namespace, module, package,
  *    object, extension, category, module table or package folder.
  * 2. Answer one checklist item for every selected host from a separate document
@@ -32,7 +32,7 @@ import { EvidenceTestFileSystem } from "../../internal/EvidenceTestFileSystem";
  * 4. Select only TypeScript functions and require exactly the type and property
  *    H1s to be reported with a status meaning nothing selected owns them.
  *
- * @evidence contracts/testing.md#behavioral-verification Runs EvidenceChecker on real configurations for fourteen languages and asserts empty diagnostics, one accepted edge per selected host, and owner diagnostics with their statuses for scope and unselected owners; it catches qualified member addresses that fail to bind, bind to the wrong host, or let a scope or unselected unit own evidence.
+ * @evidence contracts/testing.md#behavioral-verification Runs EvidenceChecker on real configurations for fifteen languages and asserts empty diagnostics, one accepted edge per selected host, and owner diagnostics with their statuses for scope and unselected owners; it catches qualified member addresses that fail to bind, bind to the wrong host, or let a scope or unselected unit own evidence.
  * @evidence contracts/testing.md#independent-expectations Every owner address is written from the README's per-language address rules, such as Class.prototype.member in TypeScript, Shop.Orders.SomeType.$value in PHP, demo["object Something"] in Scala and ["Value(Numbers)"]["-run"] in Objective-C; the README states that namespaces, modules, extensions and categories are address-only scopes that host no evidence, while objects, Ruby modules and Zig containers remain types, and its outcome table gives missing-member and out-of-population as the statuses for an address nothing selected owns.
  * @evidence contracts/testing.md#distinguishing-cases Covers namespace, nested namespace, module, package, object, extension, category, module table and package-folder containers, each with members of every extracted kind, scope owners beside type containers that are hosts, and selected beside unselected TypeScript owners; positive detached policies belong to test_checker_evidence_files_policies and exclusion policies to test_checker_evidence_files_exclusions.
  * @evidence contracts/testing.md#execution-ownership DynamicExecutor discovers this exported test, which calls EvidenceChecker in-process on configurations written by EvidenceTestFileSystem.
@@ -78,6 +78,25 @@ export async function test_checker_evidence_files_namespaces(): Promise<void> {
           "Something.Inner.deep",
         ],
         ["Something", "Something.Inner"],
+      ],
+    ],
+    [
+      "blood",
+      [
+        "src/contract.blood",
+        dedent`
+          namespace shop.cart
+          pub struct Order { amount: i32 }
+          fn Order.total(order: Order) -> i32 { order.amount }
+          const Limit: i32 = 5
+        `,
+        [
+          "shop.cart.Order",
+          "shop.cart.Order.amount",
+          "shop.cart.Order.total",
+          "shop.cart.Limit",
+        ],
+        ["shop.cart"],
       ],
     ],
     [

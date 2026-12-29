@@ -1,5 +1,6 @@
 import { EvidenceObjcAdapter } from "../adapters/objc/EvidenceObjcAdapter";
 import { EvidenceDartAdapter } from "../adapters/dart/EvidenceDartAdapter";
+import { EvidenceBloodAdapter } from "../adapters/blood/EvidenceBloodAdapter";
 import { EvidenceCAdapter } from "../adapters/c/EvidenceCAdapter";
 import { EvidenceBigQueryAdapter } from "../adapters/bigquery/EvidenceBigQueryAdapter";
 import { EvidenceCppAdapter } from "../adapters/cpp/EvidenceCppAdapter";
@@ -80,6 +81,7 @@ export namespace EvidenceAdapterFactory {
     }
     if (type === "objc") return new EvidenceObjcAdapter();
     if (type === "dart") return new EvidenceDartAdapter();
+    if (type === "blood") return new EvidenceBloodAdapter();
     if (type === "c") return new EvidenceCAdapter();
     if (type === "bigquery") return new EvidenceBigQueryAdapter();
     if (type === "cpp") return new EvidenceCppAdapter();

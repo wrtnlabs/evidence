@@ -591,13 +591,14 @@ Static foreign re-exports contribute no locally owned declarations and need no d
 | `lua` | `.lua` | Explicit globals and one returned literal module table | `---` LuaDoc or long comments |
 | `matlab` | `.m` | `classdef` types, primary functions, public members, `@Class` folders | Percent help |
 | `objc` | `.m`, `.h` | Interfaces, protocols, categories, methods, properties, `@public` ivars | Doxygen, `///`, `//!` |
+| `blood` | `.blood` | Public and default-visible declarations, fields, variants and members | Adjacent `///` |
 | `zig` | `.zig` | `pub` declarations, exposed container fields, direct aliases | Adjacent `///` |
 | `gdscript` | `.gd` | Non-underscore script classes, inner classes, enums, functions, variables, constants, signals | Adjacent `##` |
 | `gdshader` | `.gdshader`, `.gdshaderinc` | Top-level structs, fields, functions, uniforms, constants; include guards accepted | Attached `/** */` or `///` |
 
 Every adapter maps its language onto `type`, `function`, and `property`, keeps undocumented public declarations in the population, and ignores tags inside code examples, strings, and ordinary comments.
 
-TypeScript and C++ namespaces, Rust modules, Dart ordinary named extensions, and Objective-C named categories are address-only `scope` records. They preserve qualified paths, aggregate citations, aliases, and inherited `@internal`, `@hidden`, or `@ignore` directives, but create no evidence obligations or claim hosts. Put evidence on their actual declarations; evidence tags on a scope report an unsupported host.
+Blood, TypeScript and C++ namespaces, Rust modules, Dart ordinary named extensions, and Objective-C named categories are address-only `scope` records. They preserve qualified paths, aggregate citations, aliases, and inherited `@internal`, `@hidden`, or `@ignore` directives, but create no evidence obligations or claim hosts. Put evidence on their actual declarations; evidence tags on a scope report an unsupported host.
 
 A TypeScript namespace merged with a real type, a Swift extension, or an Objective-C anonymous class extension contributes source content and visibility directives without adding an evidence host. The actual type and its declared members retain their obligations. Namespace selection differs from `@ttsc/evidence`, which classifies TypeScript namespaces as types.
 
@@ -624,6 +625,7 @@ Runtime mixin types such as Ruby modules, singleton types such as Kotlin and Sca
 - **Lua.** `contract.lua#module.run`; dot and colon methods share one address; no `type` units. Metatables and `require` are incomplete.
 - **MATLAB.** `+pkg/@Widget/Widget.m#pkg.Widget.run`; percent help after signatures or before members. `eval`, `dynamicprops`, and missing class folders are incomplete.
 - **Objective-C.** `Widget["-send:to:"]`, `["Widget(Extras)"]["-extra"]`, `["protocol(Widget)"]["-run"]`; configure `type: "objc"` explicitly. Non-guard preprocessing and Objective-C++ are incomplete.
+- **Blood.** `cart.blood#shop.cart.Line.total` names `fn Line.total` under `namespace shop.cart`. Each namespace lasts until the next directive or end of file. Trait methods use an address-only segment such as `Line["impl Show"].show`. Paths omit type arguments. Conflicting addresses and public implementations on non-nominal targets make extraction incomplete. Tests, private declarations, layer state and generated code are outside the declared surface.
 - **Zig.** `contract.zig#Contract.run`; quoted identifiers are literal segments. Literal named-package imports forward foreign owners without enrolling dependency declarations. Local `usingnamespace`, comptime namespaces, and build options are incomplete.
 - **GDScript.** `player.gd#Player.move` when `class_name Player` is declared, or `utils.gd#clamp_hp` in unnamed scripts; underscore-prefixed declarations and lifecycle callbacks stay private. Autoloads, cross-file `class_name` lookup, scene-tree bindings, `preload`/`load` evaluation, and inherited members are outside the surface; duplicate `class_name` statements and class-level executable code are incomplete.
 - **GDShader.** `flash.gdshader#Surface.albedo`, `flash.gdshader#flash_color`, `flash.gdshader#fragment`; overloaded functions share one unit and `varying` stays stage-internal. Whole-file `#ifndef` include guards are accepted; includes are not traversed, and conditional preprocessing outside a guard, `#undef`, `#pragma`, and non-function identity conflicts are incomplete.
