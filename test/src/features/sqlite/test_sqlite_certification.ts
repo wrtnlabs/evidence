@@ -29,11 +29,11 @@ export async function test_sqlite_certification(): Promise<void> {
         file: "schema.sql",
         content: dedent`
       -- SQLite 계약 😀
-      -- @evidence docs/requirements.md#model Describes the table.
+      -- @evidence docs/requirements.md#model Describes the table. (satisfied: true)
       CREATE TABLE Account (
-        -- @evidence docs/requirements.md#column Describes the owner.
+        -- @evidence docs/requirements.md#column Describes the owner. (satisfied: true)
         owner INTEGER DEFAULT 1,
-        -- @evidence docs/requirements.md#relation Describes the foreign key.
+        -- @evidence docs/requirements.md#relation Describes the foreign key. (satisfied: true)
         CONSTRAINT owner_link FOREIGN KEY (owner) REFERENCES Owners(id)
       );
     `,
