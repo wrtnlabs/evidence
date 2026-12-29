@@ -5,7 +5,7 @@ description: Defines the @evidence checklists every maintained evidence declarat
 
 # Contracts
 
-Each checklist H2 is a question that every selected declaration answers in its doc comment. Each workspace's `lint.config.ts` selects the checklists through the `@ttsc/evidence` rule `evidence/graph`; `ttsc` reports every unanswered item as a compile error, and [review](../review/SKILL.md) checks that the answers are true and complete.
+Each checklist H2 is a question that every selected declaration answers in its doc comment. Each workspace's `lint.config.ts` selects the checklists through the `@ttsc/evidence` rule `evidence/graph`; `ttsc` reports every unanswered item as a compile error.
 
 | Checklist | Asks about |
 | --- | --- |
@@ -27,7 +27,7 @@ Each checklist H2 is a question that every selected declaration answers in its d
 - For a declaration the adapter cannot address, keep its native doc comment and place its checklist answers and tags on the nearest supported owner the diagnostics name.
 - Exclude only generated, copied, or dependency material with verified provenance, and omit a pure re-export barrel whose targets span disjoint claims.
 - Never narrow a selector or lower a severity to pass the check.
-- Record entries the adapter cannot address, such as anonymous callbacks or dynamic registrations, for [review](../review/SKILL.md).
+- Record entries the adapter cannot address, such as anonymous callbacks or dynamic registrations, for review.
 
 ## Editing The Checklists
 

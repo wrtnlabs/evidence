@@ -1,31 +1,38 @@
 ---
 name: issue-campaign
-description: Runs evidence's issue campaign, repeating full discovery rounds until one finds nothing new, publishing the issues, and landing them in one pull request per cycle. Use for a broad audit or repeated issue-to-pull-request work, not for one defined issue.
+description: Runs discovery rounds and resolves their issues in one pull request per cycle.
 ---
 
-# Issue Campaign
+# Issue campaign
 
-A cycle audits the target branch until a discovery round finds nothing new, then lands every accepted issue in one pull request whose merge starts the next cycle. Stay within the phases the user authorized; an audit-only request publishes and pushes nothing. Discover and fix only within the campaign's named topic, and say so at once if the work must reach beyond it.
+Stay within the authorized phases and topic. For audits alone, publish and push nothing. Report necessary work beyond the topic immediately.
+
+Finish when the latest baseline has no findings, every accepted issue is closed, the campaign's branches are deleted and its pull requests are closed.
 
 ## Discovery
 
-1. Run a complete round under the [review law](../review/SKILL.md) over the declared scope, including real workflows, related issues and pull requests, and the [contracts](../contracts/SKILL.md) even where tests pass.
-2. Check each candidate's owner, history, and duplicates, then accept, merge, split, or reject it.
-3. Repeat complete rounds on the same baseline until one finds nothing meaningful. That freezes the accepted set; a target-branch change restarts discovery.
+Run inspection-only [review rounds](../review/SKILL.md#review-rules) over the full scope. Check behavior against the documented API and its callers even when tests pass. Check for duplicates before accepting findings.
 
-## Issues
+Repeat on one baseline until a round accepts no findings. Accept no more that cycle. Restart discovery if the target branch changes.
 
-With publication authority, write each accepted issue so a fresh agent can start from it alone: the problem, reproduction and root cause, consequence surface and case matrix, the invariant to restore, acceptance cases with commands, and dependencies.
+When authorized, [publish](../pull-request/published-text.md) each accepted issue so a new agent can start from it alone. Include reproduction, root cause, affected and required behavior, acceptance cases with commands, and dependencies.
 
-## Pull Request
+Drop an issue only as a duplicate, invalid, out of scope or externally blocked, and say so on the issue.
 
-1. Branch from the baseline, push an empty commit (`git commit --allow-empty`), and open one draft pull request listing every cycle issue, with no closing keywords.
-2. Implement every issue in dependency order with its tests. Drop an issue only as a duplicate, invalid, out of scope, or externally blocked, and say so on the issue.
-3. End each resolving commit with `Close #n: <title>` per issue. A revert must drop that line, and a squash still carries the reverted commit's line.
-4. After each pushed commit, run [Individual Self-Review](../review/SKILL.md#individual-self-review) and record it as a `COMMENT` review.
-5. On the integrated head, run [Overall Self-Review](../review/SKILL.md#overall-self-review) while CI runs. Fix every failed check, pre-existing ones included, and repeat on the new head.
-6. Read the [development validation guide](../development/validation.md) and format, then [merge](../pull-request/SKILL.md) with authority once one head is green and review-clean. First read `git log origin/master..HEAD` to confirm each closed issue keeps its fix, and reopen any that does not.
-7. After merge and any release authorized for the delivery, comment on each resolved issue with a brief description of its fix and, when applicable, the released version.
-8. Then `git pull --ff-only` on `master`, delete the topic branch, remove only the temporary paths the campaign created, and start the next cycle.
+## Pull request
 
-The campaign is complete when a round on the latest baseline finds nothing, no accepted issue is open, and no campaign branch, pull request, or temporary asset remains.
+1. Push an empty commit and open a draft pull request whose body lists every cycle issue without closing keywords.
+2. Implement every issue of the cycle in dependency order, with its tests.
+3. After each pushed commit, run an [individual self-review](../review/SKILL.md#individual-self-review). On the integrated head, run an [overall self-review](../review/SKILL.md#overall-self-review) while CI runs.
+4. Fix the failed checks and review findings under the [workflow](../development/workflow.md#rounds), pre-existing failures included. Repeat on the new head.
+5. [Close](../pull-request/published-text.md#closing-issues) each resolved issue.
+6. Once one head passes every check and review, [merge](../pull-request/pull-requests.md#merging), comment on each resolved issue with its fix and any authorized release version, delete the topic branch and start the next cycle.
+
+## Handoff
+
+When the user ends a campaign, hand off unfinished work and current checks.
+
+1. Relay the end order to every subagent, which then [ends its work](../multi-agent/worker.md#final-report).
+2. With publication authority, publish one handoff issue locating code, tools and tests. Include baseline results and each open item in order with its verified cause, measurements excluding other causes and next action.
+3. Comment on each open issue with its progress and the handoff.
+4. State met and unmet criteria in the pull request body. Merge as the user directs.
