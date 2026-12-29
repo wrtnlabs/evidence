@@ -40,11 +40,11 @@ export async function test_php_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/Claims.ts",
       dedent`
-    /** @evidence ./Contract.php#Contract Verifies the type. */
+    /** @evidence ./Contract.php#Contract Verifies the type. (satisfied: true) */
     export class TypeClaim {}
-    /** @evidence ./Contract.php#run Verifies the operation. */
+    /** @evidence ./Contract.php#run Verifies the operation. (satisfied: true) */
     export function runClaim() {}
-    /** @evidence ./Contract.php#value Verifies the value. */
+    /** @evidence ./Contract.php#value Verifies the value. (satisfied: true) */
     export const valueClaim = 1;
   `,
     ),

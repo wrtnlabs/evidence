@@ -46,7 +46,7 @@ export async function test_checker_evidence_files_policies(): Promise<void> {
       "evidence.config.ts": "export default {};\n",
       "docs/rules.md": requirement,
       "src/execute.ts": dedent`
-        /** @evidence docs/rules.md#first Implements the first rule. */
+        /** @evidence docs/rules.md#first Implements the first rule. (satisfied: true) */
         export function execute(): void {}
       `,
       "evidence/execute.md": dedent`
@@ -55,6 +55,8 @@ export async function test_checker_evidence_files_policies(): Promise<void> {
         ## @evidence docs/rules.md#second
 
         Implements the second rule.
+
+        - satisfied: true
       `,
     },
     async (directory: string): Promise<void> => {
@@ -132,7 +134,7 @@ export async function test_checker_evidence_files_policies(): Promise<void> {
 
       await EvidenceTestFileSystem.save(directory, {
         "src/execute.ts": dedent`
-          /** @evidence docs/rules.md#second Also implements the second rule. */
+          /** @evidence docs/rules.md#second Also implements the second rule. (satisfied: true) */
           export function execute(): void {}
         `,
       });
@@ -148,7 +150,7 @@ export async function test_checker_evidence_files_policies(): Promise<void> {
       await EvidenceTestFileSystem.save(directory, {
         "src/execute.ts": dedent`
           export function execute(): void {}
-          /** @evidence docs/rules.md#second Another function implements the rule. */
+          /** @evidence docs/rules.md#second Another function implements the rule. (satisfied: true) */
           export function another(): void {}
         `,
       });
@@ -193,6 +195,8 @@ export async function test_checker_evidence_files_policies(): Promise<void> {
           ## @evidence docs/rules.md#second
 
           Implements the second rule.
+
+          - satisfied: true
 
           <!-- @evidenceReview docs/rules.md#second #${fingerprint} Reviewed the answer. -->
         `,

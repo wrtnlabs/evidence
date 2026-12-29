@@ -33,7 +33,7 @@ export async function test_typescript_excluded_barrel_watch(): Promise<void> {
     `,
       "rules.md": "# Rules\n\n## Owner {#owner}\n\nAcknowledge owners.\n",
       "src/owner.ts":
-        "/** @evidence rules.md#owner Owns the implementation. */\nexport function local(): void {}",
+        "/** @evidence rules.md#owner Owns the implementation. (satisfied: true) */\nexport function local(): void {}",
       "src/index.ts": 'export * from "./dependency";',
       "src/dependency.ts": 'export { Original } from "foreign";',
     },

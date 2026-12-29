@@ -28,7 +28,7 @@ export async function test_php_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "php", files: ["contracts/*.php"], symbol: "property" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./contracts/Contract.php#Contract Implements the contract. */
+      /** @evidence ./contracts/Contract.php#Contract Implements the contract. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/Contract.php":

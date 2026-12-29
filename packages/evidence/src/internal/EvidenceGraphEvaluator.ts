@@ -640,7 +640,7 @@ export class EvidenceGraphEvaluator {
       // A reported gap answers the item. Keep the edge for coverage, review
       // pairing and conflicts even when this reference requires satisfaction.
       if (
-        reference.requireSatisfied === true &&
+        reference.requireSatisfied !== false &&
         declaration.kind === "evidence"
       )
         this.checkSatisfaction(context, declaration);

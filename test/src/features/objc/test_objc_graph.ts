@@ -40,11 +40,11 @@ export async function test_objc_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/Claims.ts",
       dedent`
-    /** @evidence ./Contract.h#Contract Verifies the type. */
+    /** @evidence ./Contract.h#Contract Verifies the type. (satisfied: true) */
     export class TypeClaim {}
-    /** @evidence ./Contract.h#run Verifies the operation. */
+    /** @evidence ./Contract.h#run Verifies the operation. (satisfied: true) */
     export function runClaim() {}
-    /** @evidence ./Contract.h#Contract.value Verifies the value. */
+    /** @evidence ./Contract.h#Contract.value Verifies the value. (satisfied: true) */
     export const valueClaim = 1;
   `,
     ),

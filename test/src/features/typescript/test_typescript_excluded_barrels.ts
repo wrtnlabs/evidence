@@ -40,7 +40,7 @@ export async function test_typescript_excluded_barrels(): Promise<void> {
       "rules.md":
         "# Rules\n\n## Ownership {#ownership}\n\nAcknowledge local owners.\n",
       "src/owner.ts":
-        "/** @evidence rules.md#ownership Owns the implementation. */\nexport function local(): void {}",
+        "/** @evidence rules.md#ownership Owns the implementation. (satisfied: true) */\nexport function local(): void {}",
       "src/dependency.ts": 'export { HttpError } from "@typia/utils";',
       "src/index.ts":
         'export * from "./dependency"; export { local } from "./owner";',
@@ -96,7 +96,7 @@ export async function test_typescript_excluded_barrels(): Promise<void> {
 
       await EvidenceTestFileSystem.save(directory, {
         "src/owner.ts":
-          "/** @evidence rules.md#ownership Owns the implementation. */\nexport function local(): void {}",
+          "/** @evidence rules.md#ownership Owns the implementation. (satisfied: true) */\nexport function local(): void {}",
       });
       await EvidenceTestFileSystem.erase(join(directory, "src/dependency.ts"));
       const absent: IEvidenceCheckReport = await EvidenceChecker.check(file);

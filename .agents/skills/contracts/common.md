@@ -31,6 +31,6 @@ State any such special case or compensation present and its basis, or the violat
 
 Document each public declaration and member with its purpose and the non-obvious facts needed to use it, such as ownership, units, failure effects, or optional-state meaning, not a restatement of its name and type.
 
-Write it to the [documentation skill](../documentation/SKILL.md)'s rules, with a blank comment line between prose and tags and a blank line between documented properties.
+Write it to the [documentation skill](../prompting/documentation.md)'s rules, with a blank comment line between prose and tags and a blank line between documented properties.
 
 State which facts the documentation gives.

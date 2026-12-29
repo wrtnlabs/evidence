@@ -28,7 +28,7 @@ export async function test_lua_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "lua", files: ["contracts/*.lua"], symbol: "property" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./contracts/Contract.lua#module Implements the contract. */
+      /** @evidence ./contracts/Contract.lua#module Implements the contract. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/Contract.lua": "return { value = 1, run = function() end }\n",

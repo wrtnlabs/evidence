@@ -44,9 +44,9 @@ export async function test_graph_checklist_claim_isolation(): Promise<void> {
     location,
     {
       "claims.ts": [
-        "/** @evidence rules.md#rule Implements the rule. */",
+        "/** @evidence rules.md#rule Implements the rule. (satisfied: true) */",
         "export function run(): void {}",
-        "/** @evidence rules.md#rule Defines the rule. */",
+        "/** @evidence rules.md#rule Defines the rule. (satisfied: true) */",
         "export interface Shape {}",
         "",
       ].join("\n"),

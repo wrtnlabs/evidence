@@ -237,14 +237,14 @@ function fixtureRecords(): Record<string, string> {
 
       Call the public operation.
 
-      <!-- @evidence POST:/sales Documents the public sale workflow. -->
+      <!-- @evidence POST:/sales Documents the public sale workflow. (satisfied: true) -->
     `,
     "prisma/schema.prisma": dedent`
       datasource db {
         provider = "postgresql"
       }
 
-      /// @evidence docs/persistence.md#persistence Persists the required sale identity.
+      /// @evidence docs/persistence.md#persistence Persists the required sale identity. (satisfied: true)
       model Sale {
         id String @id
       }
@@ -253,7 +253,7 @@ function fixtureRecords(): Record<string, string> {
     "src/sale.ts": implementationSource(true),
     "src/index.ts": 'export { createSale } from "./sale";\n',
     "test/sale.test.ts": dedent`
-      /** @evidence ../src/index.ts#createSale Verifies the public sale function. */
+      /** @evidence ../src/index.ts#createSale Verifies the public sale function. (satisfied: true) */
       export function test_create_sale(): void {}
     `,
   };
@@ -264,9 +264,9 @@ function implementationSource(includeRequirement: boolean): string {
     /**
      *${
        includeRequirement
-         ? " @evidence docs/implementation.md#implementation Implements the documented service entry.\n     *"
+         ? " @evidence docs/implementation.md#implementation Implements the documented service entry. (satisfied: true)\n     *"
          : ""
-     } @evidence prisma:Sale Creates the persisted sale model.
+     } @evidence prisma:Sale Creates the persisted sale model. (satisfied: true)
      */
     export function createSale(): string {
       return "sale";
@@ -285,7 +285,7 @@ function swaggerSource(): string {
         post:
           description: |-
             Creates a sale.
-            @evidence docs/api.md#sales-api Exposes the documented sale operation.
+            @evidence docs/api.md#sales-api Exposes the documented sale operation. (satisfied: true)
           responses:
             "201":
               description: Created

@@ -21,11 +21,11 @@ import { EvidenceTestFileSystem } from "../../internal/EvidenceTestFileSystem";
  */
 export async function test_sql_graph(): Promise<void> {
   const schema = dedent`
-    -- @evidence ./requirement.ts#requirement Verifies the table.
+    -- @evidence ./requirement.ts#requirement Verifies the table. (satisfied: true)
     CREATE TABLE account (
-      -- @evidence ./requirement.ts#requirement Verifies the column.
+      -- @evidence ./requirement.ts#requirement Verifies the column. (satisfied: true)
       id INTEGER,
-      -- @evidence ./requirement.ts#requirement Verifies the relation.
+      -- @evidence ./requirement.ts#requirement Verifies the relation. (satisfied: true)
       FOREIGN KEY (id) REFERENCES parent(id)
     );
   `;
@@ -58,7 +58,7 @@ export async function test_sql_graph(): Promise<void> {
                   : schema.replace(/^.*@evidence.*$/gmu, ""),
               "requirement.ts":
                 role === "reference" && acknowledged
-                  ? `/** @evidence ./schema.sql#${accessor} Verifies the selected database surface. */\nexport const requirement = 1;`
+                  ? `/** @evidence ./schema.sql#${accessor} Verifies the selected database surface. (satisfied: true) */\nexport const requirement = 1;`
                   : "export const requirement = 1;",
               "evidence.config.ts":
                 role === "claim"

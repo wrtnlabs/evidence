@@ -38,15 +38,15 @@ export namespace EvidenceBigQueryCertificationFixture {
           file,
           content: dedent`
         -- 😀 Schema
-        -- @evidence docs/requirements.md#model Implements the certified model.
+        -- @evidence docs/requirements.md#model Implements the certified model. (satisfied: true)
         CREATE TABLE \`project.dataset.child\` (
           -- 😀 Identity
-          -- @evidence docs/requirements.md#column Implements the certified column.
+          -- @evidence docs/requirements.md#column Implements the certified column. (satisfied: true)
           id INT64,
           -- @internal Retired field.
           legacy STRING,
           -- 😀 Relationship
-          -- @evidence docs/requirements.md#relation Implements the certified relation.
+          -- @evidence docs/requirements.md#relation Implements the certified relation. (satisfied: true)
           CONSTRAINT parent_key FOREIGN KEY (id) REFERENCES project.dataset.parent (id) NOT ENFORCED
         );
       `,

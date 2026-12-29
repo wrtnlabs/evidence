@@ -26,7 +26,7 @@ import { EvidenceTestFileSystem } from "../../internal/EvidenceTestFileSystem";
  */
 export async function test_checker_memory(): Promise<void> {
   const implementation: string = dedent`
-    /** @evidence requirements.md#run Implements the required operation. */
+    /** @evidence requirements.md#run Implements the required operation. (satisfied: true) */
     export function run(): void {}
   `;
   await EvidenceTestFileSystem.experiment(

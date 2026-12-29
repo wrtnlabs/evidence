@@ -64,7 +64,7 @@ export async function test_watch_only(): Promise<void> {
       "evidence.config.json": JSON.stringify(config),
       "docs/requirements.md": requirements,
       "src/main.ts": dedent`
-      /** @evidence requirements.md#pricing Implements pricing. */
+      /** @evidence requirements.md#pricing Implements pricing. (satisfied: true) */
       export function main(): void {}
     `,
       "src/other.ts": "export function other(): void {}\n",
@@ -130,7 +130,7 @@ export async function test_watch_only(): Promise<void> {
             } else if (cycle.cycle === 3) {
               await EvidenceTestFileSystem.save(directory, {
                 "src/other.ts": dedent`
-            /** @evidence requirements.md#pricing Also implements pricing. */
+            /** @evidence requirements.md#pricing Also implements pricing. (satisfied: true) */
             export function other(): void {}
           `,
               });

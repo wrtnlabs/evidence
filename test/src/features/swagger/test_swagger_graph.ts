@@ -57,7 +57,7 @@ export async function test_swagger_graph(): Promise<void> {
       swaggerDocument(dedent`
         Creates a member.
 
-        @evidence docs/spec.md#members Implements the member requirement.
+        @evidence docs/spec.md#members Implements the member requirement. (satisfied: true)
         @evidenceReview docs/spec.md#members #${specificationFingerprint} Read the requirement and checked the API contract.
       `),
     ),
@@ -74,7 +74,7 @@ export async function test_swagger_graph(): Promise<void> {
       "src/client.ts",
       dedent`
         /**
-         * @evidence POST:/members Calls the documented API operation.
+         * @evidence POST:/members Calls the documented API operation. (satisfied: true)
          * @evidenceReview POST:/members #${operationFingerprint} Read the normalized operation and request schema.
          */
         export function createMember(): void {}
@@ -151,10 +151,10 @@ export async function test_swagger_graph(): Promise<void> {
         /** @evidence POST /members Contains whitespace instead of a colon. */
         export function spaced(): void {}
 
-        /** @evidence post:/members Uses a lowercase method. */
+        /** @evidence post:/members Uses a lowercase method. (satisfied: true) */
         export function lowercase(): void {}
 
-        /** @evidence POST:/Members Changes the exact path spelling. */
+        /** @evidence POST:/Members Changes the exact path spelling. (satisfied: true) */
         export function missing(): void {}
       `,
     ),

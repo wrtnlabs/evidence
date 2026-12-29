@@ -37,9 +37,9 @@ export async function test_lua_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/Claims.ts",
       dedent`
-    /** @evidence ./Contract.lua#run Verifies the operation. */
+    /** @evidence ./Contract.lua#run Verifies the operation. (satisfied: true) */
     export function runClaim() {}
-    /** @evidence ./Contract.lua#value Verifies the value. */
+    /** @evidence ./Contract.lua#value Verifies the value. (satisfied: true) */
     export const valueClaim = 1;
   `,
     ),

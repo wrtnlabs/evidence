@@ -136,7 +136,7 @@ export async function test_delimited_graph_reference(): Promise<void> {
       "evidence.config.json": JSON.stringify(code),
       "links.csv": "url,title\nhttps://example.com/a,Example\n",
       "src/links.ts": dedent`
-        /** @evidence links.csv#https://example.com/a Renders the registered link. */
+        /** @evidence links.csv#https://example.com/a Renders the registered link. (satisfied: true) */
         export function render(): void {}
       `,
     },
@@ -173,7 +173,7 @@ function decision(targets: string[]): string {
     "<!--",
     ...targets.map(
       (target: string): string =>
-        `@evidence ${target} The decision reallocates this budget.`,
+        `@evidence ${target} The decision reallocates this budget. (satisfied: true)`,
     ),
     "-->",
     "",

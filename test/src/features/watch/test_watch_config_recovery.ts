@@ -161,7 +161,7 @@ function requirement(): string {
 
 function implementation(): string {
   return dedent`
-    /** @evidence docs/requirements.md#pricing Implements pricing. */
+    /** @evidence docs/requirements.md#pricing Implements pricing. (satisfied: true) */
     export function calculate(): number {
       return 1;
     }

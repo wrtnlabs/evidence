@@ -64,7 +64,7 @@ export async function test_graph_review_pairing(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/pairing.ts",
       dedent`
-        /** @evidence docs/spec.md#pricing Implements the pricing rule. */
+        /** @evidence docs/spec.md#pricing Implements the pricing rule. (satisfied: true) */
         export interface Merged {
           price: number;
         }
@@ -84,7 +84,7 @@ export async function test_graph_review_pairing(): Promise<void> {
         export function orphan(): void {}
 
         /**
-         * @evidence docs/spec.md#pricing Implements the pricing rule.
+         * @evidence docs/spec.md#pricing Implements the pricing rule. (satisfied: true)
          * @evidenceReview docs/spec.md#pricing #${pricingFingerprint} Checked the cap once.
          * @evidenceReview docs/spec.md#pricing #${pricingFingerprint} Checked the cap twice.
          */

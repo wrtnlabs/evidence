@@ -120,7 +120,7 @@ export interface IEvidenceGraphReference {
   /**
    * Reports positive acknowledgements without an explicit true status.
    *
-   * Defaults to false. The finding leaves the acknowledgement edge intact.
+   * Defaults to true. The finding leaves the acknowledgement edge intact.
    */
   requireSatisfied?: boolean;
 }

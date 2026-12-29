@@ -45,7 +45,7 @@ export async function test_graph_review_self_reference(): Promise<void> {
       Re-read a cited rule when its content changes.
 
       <!--
-      @evidence ./rules.md#review-discipline Enforces this rule on its own section.
+      @evidence ./rules.md#review-discipline Enforces this rule on its own section. (satisfied: true)
       @evidenceReview ./rules.md#review-discipline #${expected} Read the section and checked the self-reference.
       -->
     `,

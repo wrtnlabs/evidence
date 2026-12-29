@@ -78,9 +78,9 @@ export async function test_command_only_artifacts(): Promise<void> {
                 description: Removed
     `,
       "src/main.ts": dedent`
-      /** @evidence prisma:Account Persists accounts. */
+      /** @evidence prisma:Account Persists accounts. (satisfied: true) */
       export function persist(): void {}
-      /** @evidence GET:/items Lists items. */
+      /** @evidence GET:/items Lists items. (satisfied: true) */
       export function list(): void {}
     `,
     },

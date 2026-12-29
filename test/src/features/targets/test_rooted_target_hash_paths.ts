@@ -82,8 +82,8 @@ export async function test_rooted_target_hash_paths(): Promise<void> {
       "docs/ordinary-guide.md": dedent`
         ## Ordinary notes
 
-        <!-- @evidence ledger/q#1.csv#notes Describes the ordinary notes. -->
-        <!-- @evidence spec/r#1.md#startup Follows the startup rule. -->
+        <!-- @evidence ledger/q#1.csv#notes Describes the ordinary notes. (satisfied: true) -->
+        <!-- @evidence spec/r#1.md#startup Follows the startup rule. (satisfied: true) -->
       `,
       "evidence/guide.md": dedent`
         # docs/c#-guide.md#startup-notes
@@ -92,9 +92,13 @@ export async function test_rooted_target_hash_paths(): Promise<void> {
 
         Records the guide section.
 
+        - satisfied: true
+
         ## @evidence spec/r#1.md
 
         Follows every rule of the specification.
+
+        - satisfied: true
       `,
     },
     async (directory: string): Promise<void> => {

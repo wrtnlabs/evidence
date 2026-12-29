@@ -53,8 +53,8 @@ export async function test_checker_pipeline(): Promise<void> {
       `,
       "src/implementation.ts": dedent`
         /**
-         * @evidence docs/requirements.md#pricing Implements the pricing requirement.
-         * @evidence ../contracts/reference.ts#Contract Implements the public contract.
+         * @evidence docs/requirements.md#pricing Implements the pricing requirement. (satisfied: true)
+         * @evidence ../contracts/reference.ts#Contract Implements the public contract. (satisfied: true)
          */
         export function calculate(): number {
           return 1;

@@ -16,16 +16,16 @@ Evidence makes the agent account for every instruction where the work is done, s
 
 ```tsx
 /**
- * @evidence docs/discount.md#coupon-stacking States the per-issuer stacking limit this section defines, in the buyer's words.
- * @evidence POST:/orders/{orderId}/coupons Explains the rejection this endpoint returns for an over-stacked coupon set.
- * @evidence ../hooks/useCouponStacking.ts#useCouponStacking Renders the limit this hook resolves.
- * @evidence .agents/skills/principles/SKILL.md#no-hard-coding Renders limits from props instead of branching on known issuer names.
+ * @evidence docs/discount.md#coupon-stacking States the per-issuer stacking limit this section defines, in the buyer's words. (satisfied: true)
+ * @evidence POST:/orders/{orderId}/coupons Explains the rejection this endpoint returns for an over-stacked coupon set. (satisfied: true)
+ * @evidence ../hooks/useCouponStacking.ts#useCouponStacking Renders the limit this hook resolves. (satisfied: true)
+ * @evidence .agents/skills/principles/SKILL.md#no-hard-coding Renders limits from props instead of branching on known issuer names. (satisfied: true)
  * @evidenceExclude .agents/skills/principles/SKILL.md#fix-root-causes No failure path exists in a pure renderer.
  */
 export function CouponStackingNotice(props: IProps): JSX.Element;
 ```
 
-`@evidence <target> <reason>` says that the declaration covers the target and explains why. `@evidenceExclude <target> <reason>` records why the target does not apply.
+`@evidence <target> <reason> (satisfied: true)` says that the declaration covers the target and explains why. `@evidenceExclude <target> <reason>` records why the target does not apply.
 
 Leave one obligation unanswered and the check stops:
 
@@ -164,14 +164,14 @@ With `add` and `test_add` still untagged, the first check reports two missing ci
 Add the reasons where the work is done. Markdown targets resolve from the reference root, which defaults to the config directory; programming targets resolve from the citing file:
 
 ```ts
-/** @evidence docs/requirements.md#exact-addition Implements exact addition without intermediate rounding. */
+/** @evidence docs/requirements.md#exact-addition Implements exact addition without intermediate rounding. (satisfied: true) */
 export function add(left: number, right: number): number {
   return left + right;
 }
 ```
 
 ```ts
-/** @evidence ../src/calculator.ts#add Verifies exact addition through the public function. */
+/** @evidence ../src/calculator.ts#add Verifies exact addition through the public function. (satisfied: true) */
 export function test_add(): void {
   if (add(1, 2) !== 3) throw new Error("Unexpected sum.");
 }
@@ -188,7 +188,7 @@ One layer up, Markdown cites Markdown in HTML comments, so the rendered document
 ```md
 ## Coupon stacking {#coupon-stacking}
 
-<!-- @evidence ideas/2026-03-checkout.md#stacking-limit Turns the note's per-issuer idea into a testable limit. -->
+<!-- @evidence ideas/2026-03-checkout.md#stacking-limit Turns the note's per-issuer idea into a testable limit. (satisfied: true) -->
 
 A buyer may apply at most one coupon per issuer to one order.
 ```
@@ -269,11 +269,11 @@ export default {
 
 ```text
 id	title	evidence
-P3	Paid search	@evidence context/goals.md#growth Paid acquisition is this project's lever on growth.
+P3	Paid search	@evidence context/goals.md#growth Paid acquisition is this project's lever on growth. (satisfied: true)
 ```
 
 ```md
-<!-- @evidence data/projects.tsv#P3 This decision reallocates the creative budget owned by P3. -->
+<!-- @evidence data/projects.tsv#P3 This decision reallocates the creative budget owned by P3. (satisfied: true) -->
 ```
 
 The row's address is its key, so inserting, deleting, or reordering other rows changes no address.
@@ -311,11 +311,11 @@ A **unit** is one declaration, even when several public addresses expose it. A f
 
 ### 3.2. Reviews
 
-A false tag removes the error, not the problem. `requireReview: true` demands a review of the same kind, on the same host, naming the same target, with the current fingerprint:
+Set `requireReview: true` to require a matching review on the same host for the same target and current fingerprint.
 
 ```ts
 /**
- * @evidence .agents/skills/principles/SKILL.md#no-hard-coding Looks the handler up in the registry it was handed and branches on no known name.
+ * @evidence .agents/skills/principles/SKILL.md#no-hard-coding Looks the handler up in the registry it was handed and branches on no known name. (satisfied: true)
  * @evidenceReview .agents/skills/principles/SKILL.md#no-hard-coding #6385235 Searched the body for literal names and fixture values; found none.
  */
 ```
@@ -382,7 +382,7 @@ Commands resolve configuration within the effective `--cwd` directory, preferrin
 | `uniqueEvidence` | `boolean` | `false` | At most one positive host per unit. |
 | `singleEvidencePerSymbol` | `boolean` | `false` | Every host cites exactly one unit. |
 | `requireReview` | `boolean` | `false` | Every acknowledgement needs a current review. |
-| `requireSatisfied` | `boolean` | `false` | Every positive acknowledgement must explicitly report `satisfied: true`. |
+| `requireSatisfied` | `boolean` | `true` | Every positive acknowledgement must explicitly report `satisfied: true`. |
 | `checklist` | `boolean` | `false` | Markdown only. Every host answers every selected heading. |
 
 ### 4.3. Symbols
@@ -402,7 +402,7 @@ Commands resolve configuration within the effective `--cwd` directory, preferrin
 ### 5.1. Annotations
 
 ```text
-@evidence <target> <reason>
+@evidence <target> <reason> (satisfied: true)
 @evidenceExclude <target> <reason>
 @evidenceReview <target> [#fingerprint] <description>
 @evidenceExcludeReview <target> [#fingerprint] <description>
@@ -422,6 +422,7 @@ For longer explanations, use an H2, H3, or H4 heading with the tag and target, f
  *
  * - Checks the signature with the configured key.
  * - Rejects expired tokens.
+ * - satisfied: true
  *
  * ### @evidenceExclude docs/requirements.md#billing
  *
@@ -433,7 +434,9 @@ In Markdown, write the same headings and body without the comment wrapper. Every
 
 #### Recording satisfaction
 
-Set `requireSatisfied: true` on a reference in `evidence.config.ts` to check each positive answer independently. Use `true` only after verifying the whole requirement. For an unmet or unverified requirement, explain the gap and what would resolve it, then record `false`.
+Evidence checks each positive answer by default. Set `requireSatisfied: false` on a reference to skip this check.
+
+Record `satisfied: true` only after verifying the whole requirement. Otherwise, explain the gap and what would resolve it, then record `satisfied: false`.
 
 End an inline tag with `(satisfied: true)` or `(satisfied: false)`. This works in code documentation, Markdown HTML comments and other inline carriers.
 
@@ -488,6 +491,8 @@ export default {
 
 The order is checked before payment is requested.
 
+- satisfied: true
+
 ## @evidenceExclude docs/requirements.md#refund
 
 Refunds are issued by the billing service, not when an order is placed.
@@ -515,6 +520,8 @@ export default {
 ## @evidence docs/requirements.md#pricing
 
 The guide explains how the price is calculated.
+
+- satisfied: true
 ```
 
 For a CSV or TSV claim, the H1 names the row, such as `# data/projects.tsv#P3`; this suits ledgers written by batch jobs, where adding a prose column is impractical.

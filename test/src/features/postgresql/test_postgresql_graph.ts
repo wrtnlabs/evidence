@@ -26,11 +26,11 @@ export async function test_postgresql_graph(): Promise<void> {
     "postgresql-graph",
     {
       "claim.sql": dedent`
-      -- @evidence ./reference.ts#contract Covers the model.
+      -- @evidence ./reference.ts#contract Covers the model. (satisfied: true)
       CREATE TABLE app.Item (
-        -- @evidence ./reference.ts#contract Covers the column.
+        -- @evidence ./reference.ts#contract Covers the column. (satisfied: true)
         id integer,
-        -- @evidence ./reference.ts#contract Covers the relation.
+        -- @evidence ./reference.ts#contract Covers the relation. (satisfied: true)
         FOREIGN KEY (id) REFERENCES app.Other (id)
       );
     `,
@@ -38,7 +38,7 @@ export async function test_postgresql_graph(): Promise<void> {
       "reference.sql":
         "CREATE TABLE app.Other (id integer, FOREIGN KEY (id) REFERENCES app.Parent (id));\n",
       "claim.ts":
-        "/** @evidence ./reference.sql#app.other Covers the table subtree. */\nexport function claim() {}\n",
+        "/** @evidence ./reference.sql#app.other Covers the table subtree. (satisfied: true) */\nexport function claim() {}\n",
     },
     async (directory) => {
       for (const symbol of ["model", "column", "relation"] as const)
@@ -51,7 +51,7 @@ export async function test_postgresql_graph(): Promise<void> {
           const original =
             direction === "claim"
               ? claimSource(symbol)
-              : "/** @evidence ./reference.sql#app.other Covers the table subtree. */\nexport function claim() {}\n";
+              : "/** @evidence ./reference.sql#app.other Covers the table subtree. (satisfied: true) */\nexport function claim() {}\n";
           await EvidenceTestFileSystem.save(directory, {
             "evidence.config.ts": configuration,
             [filename]: original,
@@ -90,11 +90,11 @@ export async function test_postgresql_graph(): Promise<void> {
  */
 function claimSource(symbol: EvidenceDatabaseSymbol): string {
   return dedent`
-    -- ${symbol === "model" ? "@evidence ./reference.ts#contract Covers the model." : "Table declaration."}
+    -- ${symbol === "model" ? "@evidence ./reference.ts#contract Covers the model. (satisfied: true)" : "Table declaration."}
     CREATE TABLE app.Item (
-      -- ${symbol === "column" ? "@evidence ./reference.ts#contract Covers the column." : "Column declaration."}
+      -- ${symbol === "column" ? "@evidence ./reference.ts#contract Covers the column. (satisfied: true)" : "Column declaration."}
       id integer,
-      -- ${symbol === "relation" ? "@evidence ./reference.ts#contract Covers the relation." : "Relation declaration."}
+      -- ${symbol === "relation" ? "@evidence ./reference.ts#contract Covers the relation. (satisfied: true)" : "Relation declaration."}
       FOREIGN KEY (id) REFERENCES app.Other (id)
     );
   `;

@@ -47,11 +47,11 @@ export async function test_matlab_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/Claims.ts",
       dedent`
-    /** @evidence ./Contract.m#Contract Verifies the type. */
+    /** @evidence ./Contract.m#Contract Verifies the type. (satisfied: true) */
     export class TypeClaim {}
-    /** @evidence ./Contract.m#Contract.run Verifies the operation. */
+    /** @evidence ./Contract.m#Contract.run Verifies the operation. (satisfied: true) */
     export function runClaim() {}
-    /** @evidence ./Contract.m#Contract.value Verifies the value. */
+    /** @evidence ./Contract.m#Contract.value Verifies the value. (satisfied: true) */
     export const valueClaim = 1;
   `.concat("\n"),
     ),

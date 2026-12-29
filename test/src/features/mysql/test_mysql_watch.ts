@@ -30,7 +30,7 @@ export async function test_mysql_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claim.ts"], reference: { type: "mysql", files: ["schemas/*.sql"], symbol: "column" } }] };
     `,
       "claim.ts":
-        "/** @evidence ./schemas/contract.sql#Contract Verifies the schema. */\nexport function claim() {}",
+        "/** @evidence ./schemas/contract.sql#Contract Verifies the schema. (satisfied: true) */\nexport function claim() {}",
       "schemas/contract.sql": "CREATE TABLE Contract (id INT);",
     },
     async (directory) => {

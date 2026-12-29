@@ -69,9 +69,9 @@ export async function test_performance_delimited_rows(): Promise<void> {
       "data/projects.csv": csv,
       "decisions/all.md": [
         "<!--",
-        "@evidence data/projects.csv Every project is in scope.",
-        "@evidence data/projects.csv#R0 The first project leads.",
-        `@evidence data/projects.csv#R${count - 1} The last project closes.`,
+        "@evidence data/projects.csv Every project is in scope. (satisfied: true)",
+        "@evidence data/projects.csv#R0 The first project leads. (satisfied: true)",
+        `@evidence data/projects.csv#R${count - 1} The last project closes. (satisfied: true)`,
         "-->",
         "",
       ].join("\n"),

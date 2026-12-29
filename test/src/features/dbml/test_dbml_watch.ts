@@ -32,7 +32,7 @@ export async function test_dbml_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "dbml", files: ["schema/*.dbml"], symbol: "relation" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./schema/posts.dbml#posts Covers declared post relations. */
+      /** @evidence ./schema/posts.dbml#posts Covers declared post relations. (satisfied: true) */
       export function verify() {}
     `,
       "schema/posts.dbml":

@@ -234,7 +234,7 @@ function declaration(): string {
  */
 function implementation(covered: boolean): string {
   const documentation: string = covered
-    ? `/** @evidence docs/requirements.md#package-entry Implements the selected package contract. */\n`
+    ? `/** @evidence docs/requirements.md#package-entry Implements the selected package contract. (satisfied: true) */\n`
     : "";
   return `${documentation}export function selected(): number { return 1; }\n`;
 }

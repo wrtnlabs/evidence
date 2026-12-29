@@ -19,13 +19,13 @@ export namespace EvidenceLuaCertificationFixture {
           file,
           content: dedent`
       --- 계약 📘
-      --- @evidence docs/requirements.md#module Implements the module.
+      --- @evidence docs/requirements.md#module Implements the module. (satisfied: true)
       local M = {
         --- 실행
-        --- @evidence docs/requirements.md#function Implements the certified function.
+        --- @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
         run = function() return 1 end,
         --- 값
-        --- @evidence docs/requirements.md#property Implements the property.
+        --- @evidence docs/requirements.md#property Implements the property. (satisfied: true)
         value = 1,
         --- @internal Retired public contract.
         legacy = 0,

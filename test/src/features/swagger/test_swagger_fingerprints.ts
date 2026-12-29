@@ -70,7 +70,7 @@ export async function test_swagger_fingerprints(): Promise<void> {
       dedent`
         Creates a member.
 
-        @evidence docs/requirements.md#members Implements member creation.
+        @evidence docs/requirements.md#members Implements member creation. (satisfied: true)
         @evidenceReview docs/requirements.md#members #abcdef0 Read the requirement.
       `,
       "string",
@@ -319,7 +319,7 @@ export async function test_swagger_fingerprints(): Promise<void> {
         "src/client.ts",
         dedent`
           /**
-           * @evidence GET:/inherited Calls the inherited endpoint.
+           * @evidence GET:/inherited Calls the inherited endpoint. (satisfied: true)
            * @evidenceReview GET:/inherited #${inherited} Reviewed its effective server.
            */
           export function request(): void {}

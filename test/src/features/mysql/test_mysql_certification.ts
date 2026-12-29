@@ -33,11 +33,11 @@ export async function test_mysql_certification(): Promise<void> {
       /* 계약 😀 */
 
       CREATE TABLE Parent (id INT PRIMARY KEY);
-      /** @evidence ./docs/requirements.md#model Verifies the child model. */
+      /** @evidence ./docs/requirements.md#model Verifies the child model. (satisfied: true) */
       CREATE TABLE Child (
-        /** @evidence ./docs/requirements.md#column Verifies the parent identifier. */
+        /** @evidence ./docs/requirements.md#column Verifies the parent identifier. (satisfied: true) */
         parent_id INT,
-        /** @evidence ./docs/requirements.md#relation Verifies the foreign key. */
+        /** @evidence ./docs/requirements.md#relation Verifies the foreign key. (satisfied: true) */
         FOREIGN KEY (parent_id) REFERENCES Parent (id)
       );
     `,

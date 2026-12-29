@@ -44,7 +44,7 @@ export async function test_go_literal_graph(): Promise<void> {
     ],
   };
   const data: string = dedent`
-    @evidence contract.md#required Literal evidence.
+    @evidence contract.md#required Literal evidence. (satisfied: true)
     @link contract.md#required Literal link.
     @evidenceExclude contract.md#required Literal exclusion.
     @evidenceReview contract.md#required #1234567 Literal review.
@@ -56,7 +56,7 @@ export async function test_go_literal_graph(): Promise<void> {
   const source: string = `package sample\n\nconst Value = \`${data}\`\n`;
   const documented: string = source.replace(
     "const Value",
-    "// @evidence contract.md#required The value is literal text.\nconst Value",
+    "// @evidence contract.md#required The value is literal text. (satisfied: true)\nconst Value",
   );
   await EvidenceTestFileSystem.experiment(
     "go-literal-graph",
@@ -156,7 +156,7 @@ export async function test_go_literal_graph(): Promise<void> {
         "evidence.config.json": JSON.stringify(config),
         "subject.go":
           source +
-          "\n// @evidence contract.md#required This real comment is detached.\n",
+          "\n// @evidence contract.md#required This real comment is detached. (satisfied: true)\n",
       });
       const detached: IEvidenceCheckReport = await EvidenceChecker.check(file);
       TestValidator.equals(

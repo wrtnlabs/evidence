@@ -43,7 +43,7 @@ export async function test_checker_context(): Promise<void> {
       `,
       "spec.md": "## Feature {#feature}\n\nRequired behavior.\n",
       "implementation.ts": dedent`
-        /** @evidence spec.md#feature Implements the required behavior. */
+        /** @evidence spec.md#feature Implements the required behavior. (satisfied: true) */
         export function implementation(): void {}
       `,
     },

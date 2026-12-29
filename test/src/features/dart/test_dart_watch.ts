@@ -31,7 +31,7 @@ export async function test_dart_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "dart", files: ["contracts/*.dart"], symbol: "property" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./contracts/Contract.dart#Contract Implements the contract. */
+      /** @evidence ./contracts/Contract.dart#Contract Implements the contract. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/Contract.dart": "class Contract { final value = 1; }\n",

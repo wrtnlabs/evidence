@@ -57,7 +57,7 @@ export async function test_markdown_literal_pre_graph(): Promise<void> {
           },
         ],
       }),
-      "claim.ts": `/** @evidence rules.md#first Implements the first rule. */\nexport function run(): void {}\n`,
+      "claim.ts": `/** @evidence rules.md#first Implements the first rule. (satisfied: true) */\nexport function run(): void {}\n`,
       "rules.md": literalRules(),
     },
     async (directory: string): Promise<void> => {
@@ -185,7 +185,7 @@ function orderedClaim(): string {
     "<!-- @evidence rules.md#second Fake rendered acknowledgement. -->",
     "</pre>",
     "",
-    "<!-- @evidence rules.md#first Real acknowledgement. -->",
+    "<!-- @evidence rules.md#first Real acknowledgement. (satisfied: true) -->",
     "",
   ].join("\n");
 }

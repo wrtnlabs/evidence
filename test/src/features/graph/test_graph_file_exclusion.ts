@@ -104,7 +104,7 @@ export async function test_graph_file_exclusion(): Promise<void> {
           `{ type: "typescript", files: ["lib/a.ts"], symbol: ["type", "function", "property"] }`,
         ),
         "src/impl.ts": claim(
-          "@evidence ../lib/a.ts Implements the whole library.",
+          "@evidence ../lib/a.ts Implements the whole library. (satisfied: true)",
         ),
       });
       TestValidator.equals(

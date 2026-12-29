@@ -16,7 +16,7 @@ import type { IEvidenceTargetStatement } from "./IEvidenceTargetStatement";
  * it.
  *
  * @example
- *   // @evidence ../api.ts#send Exercises successful delivery.
+ *   // @evidence ../api.ts#send Exercises successful delivery. (satisfied: true)
  *   // @evidenceReview ../api.ts#send #<current-fingerprint> Checked delivery errors.
  *   // The review supplements the evidence statement instead of replacing it.
  *

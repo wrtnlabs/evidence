@@ -48,7 +48,7 @@ export async function test_config_discovery_entries(): Promise<void> {
       "project/evidence.config.json": config,
       "physical/evidence.config.json": config,
       "physical/source.md":
-        "# Source\n<!-- @evidence target.md#target Implements the target. -->\n",
+        "# Source\n<!-- @evidence target.md#target Implements the target. (satisfied: true) -->\n",
       "physical/target.md": "# Target\n",
       "physical/config.yaml": config,
     },

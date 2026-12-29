@@ -52,14 +52,14 @@ export async function test_cpp_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/contracts.cpp",
       dedent`
-        /** @evidence docs/requirements.md#sale Implements the sale type. */
+        /** @evidence docs/requirements.md#sale Implements the sale type. (satisfied: true) */
         class Sale {
         public:
-            /** @evidence docs/requirements.md#total Implements the total. */
+            /** @evidence docs/requirements.md#total Implements the total. (satisfied: true) */
             int total;
         };
 
-        /** @evidence docs/requirements.md#run Implements the operation. */
+        /** @evidence docs/requirements.md#run Implements the operation. (satisfied: true) */
         int run() { return 1; }
       `,
     ),

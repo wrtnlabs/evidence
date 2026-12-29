@@ -37,12 +37,12 @@ export async function test_command_scope_checklists(): Promise<void> {
       dedent`
       export namespace Empty {}
       export namespace api {
-        /** @evidence checklist.md#rule Implements the type. */
+        /** @evidence checklist.md#rule Implements the type. (satisfied: true) */
         export interface Value {
-          /** @evidence checklist.md#rule Implements the property. */
+          /** @evidence checklist.md#rule Implements the property. (satisfied: true) */
           value: number;
         }
-        /** @evidence checklist.md#rule Implements the function. */
+        /** @evidence checklist.md#rule Implements the function. (satisfied: true) */
         export function run(): void {}
       }
     `,
@@ -52,12 +52,12 @@ export async function test_command_scope_checklists(): Promise<void> {
       dedent`
       namespace Empty {}
       namespace api {
-        /** @evidence checklist.md#rule Implements the type. */
+        /** @evidence checklist.md#rule Implements the type. (satisfied: true) */
         struct Value {
-          /** @evidence checklist.md#rule Implements the property. */
+          /** @evidence checklist.md#rule Implements the property. (satisfied: true) */
           int value;
         };
-        /** @evidence checklist.md#rule Implements the function. */
+        /** @evidence checklist.md#rule Implements the function. (satisfied: true) */
         void run();
       }
     `,
@@ -67,12 +67,12 @@ export async function test_command_scope_checklists(): Promise<void> {
       dedent`
       pub mod Empty {}
       pub mod api {
-        /// @evidence checklist.md#rule Implements the type.
+        /// @evidence checklist.md#rule Implements the type. (satisfied: true)
         pub struct Value {
-          /// @evidence checklist.md#rule Implements the property.
+          /// @evidence checklist.md#rule Implements the property. (satisfied: true)
           pub value: usize,
         }
-        /// @evidence checklist.md#rule Implements the function.
+        /// @evidence checklist.md#rule Implements the function. (satisfied: true)
         pub fn run() {}
       }
     `,
@@ -80,13 +80,13 @@ export async function test_command_scope_checklists(): Promise<void> {
     [
       "dart",
       dedent`
-      /// @evidence checklist.md#rule Implements the type.
+      /// @evidence checklist.md#rule Implements the type. (satisfied: true)
       class Value {
-        /// @evidence checklist.md#rule Implements the property.
+        /// @evidence checklist.md#rule Implements the property. (satisfied: true)
         int value = 0;
       }
       extension Numbers on int {
-        /// @evidence checklist.md#rule Implements the function.
+        /// @evidence checklist.md#rule Implements the function. (satisfied: true)
         int run() => this;
       }
     `,
@@ -94,13 +94,13 @@ export async function test_command_scope_checklists(): Promise<void> {
     [
       "objc",
       dedent`
-      /// @evidence checklist.md#rule Implements the type.
+      /// @evidence checklist.md#rule Implements the type. (satisfied: true)
       @interface Value
-      /// @evidence checklist.md#rule Implements the property.
+      /// @evidence checklist.md#rule Implements the property. (satisfied: true)
       @property int value;
       @end
       @interface Value (Numbers)
-      /// @evidence checklist.md#rule Implements the function.
+      /// @evidence checklist.md#rule Implements the function. (satisfied: true)
       - (int)run;
       @end
       @interface Value ()
@@ -110,13 +110,13 @@ export async function test_command_scope_checklists(): Promise<void> {
     [
       "swift",
       dedent`
-      /// @evidence checklist.md#rule Implements the type.
+      /// @evidence checklist.md#rule Implements the type. (satisfied: true)
       public struct Value {
-        /// @evidence checklist.md#rule Implements the property.
+        /// @evidence checklist.md#rule Implements the property. (satisfied: true)
         public var value = 0
       }
       public extension Value {
-        /// @evidence checklist.md#rule Implements the function.
+        /// @evidence checklist.md#rule Implements the function. (satisfied: true)
         func run() {}
       }
     `,
@@ -140,7 +140,7 @@ export async function test_command_scope_checklists(): Promise<void> {
       async (directory: string): Promise<void> => {
         for (const symbol of symbols) {
           const selectedSource: string = source.replace(
-            /@evidence checklist\.md#rule Implements the (type|function|property)\./gu,
+            /@evidence checklist\.md#rule Implements the (type|function|property)\. \(satisfied: true\)/gu,
             (tag: string, kind: string): string =>
               symbol === undefined || symbol === kind
                 ? tag

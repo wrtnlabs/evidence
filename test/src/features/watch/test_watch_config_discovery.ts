@@ -41,7 +41,7 @@ export async function test_watch_config_discovery(): Promise<void> {
     "watch-discovery",
     {
       "project/source.md":
-        "# Source\n<!-- @evidence target.md#target Implements the target. -->\n",
+        "# Source\n<!-- @evidence target.md#target Implements the target. (satisfied: true) -->\n",
       "project/target.md": "# Target\n",
       "evidence.config.ts": "throw new Error('Wrong cwd');",
     },

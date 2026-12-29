@@ -45,7 +45,7 @@ export async function test_delimited_fingerprints(): Promise<void> {
   for (const [label, content] of [
     [
       "evidence cell edit",
-      "id,owner,evidence,goal\nP1,ann,@evidence goals.md#growth Reason.,growth\nP2,bob,,reach\n",
+      "id,owner,evidence,goal\nP1,ann,@evidence goals.md#growth Reason. (satisfied: true),growth\nP2,bob,,reach\n",
     ],
     [
       "quoting style",
@@ -103,7 +103,7 @@ export async function test_delimited_fingerprints(): Promise<void> {
     reviewDiagnostics(
       await review(
         baseline,
-        "id,owner,evidence,goal\nP1,ann,@evidence x.md#y Note.,growth\nP2,bob,,reach\n",
+        "id,owner,evidence,goal\nP1,ann,@evidence x.md#y Note. (satisfied: true),growth\nP2,bob,,reach\n",
       ),
     ),
     [],
@@ -162,7 +162,7 @@ async function review(
       "docs/decision.md",
       dedent`
         <!--
-        @evidence data/projects.csv#P1 The decision reallocates P1's budget.
+        @evidence data/projects.csv#P1 The decision reallocates P1's budget. (satisfied: true)
         @evidenceReview data/projects.csv#P1 #${recorded} Read the row before deciding.
         -->
       `,

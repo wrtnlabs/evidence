@@ -503,6 +503,7 @@ function statements(file: string, owners: string[]): string {
         `## ${index % 2 === 0 ? "@evidence" : "@evidenceExclude"} rules.md#rule`,
         "",
         `Answers the rule for ${owner}.`,
+        ...(index % 2 === 0 ? ["", "- satisfied: true"] : []),
         "",
       ].join("\n"),
     )

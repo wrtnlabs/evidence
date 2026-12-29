@@ -60,7 +60,7 @@ export async function test_typescript_foreign_reexports(): Promise<void> {
     export { Imported, ImportedNamespace };
   `;
   const acknowledged: string = dedent`
-    /** @evidence docs/rules.md#ownership Owns the local implementation. */
+    /** @evidence docs/rules.md#ownership Owns the local implementation. (satisfied: true) */
     export function local(): void {}
   `;
 
@@ -162,7 +162,7 @@ export async function test_typescript_foreign_reexports(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/citation.ts",
       dedent`
-      /** @evidence ./foreign-barrel.ts#tags Requires an explicit target. */
+      /** @evidence ./foreign-barrel.ts#tags Requires an explicit target. (satisfied: true) */
       export function cite(): void {}
     `,
     ),

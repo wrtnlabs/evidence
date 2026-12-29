@@ -62,7 +62,7 @@ export async function test_report_window_keys(): Promise<void> {
       `,
       "src/implementation.ts": dedent`
         /**
-         * @evidence docs/requirements.md#missing-heading Cites a heading that does not exist.
+         * @evidence docs/requirements.md#missing-heading Cites a heading that does not exist. (satisfied: true)
          */
         export function calculate(): number {
           return 1;

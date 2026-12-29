@@ -64,6 +64,8 @@ export async function test_graph_heading_annotations(): Promise<void> {
 
     Follow the signature and expiry checks.
 
+    - satisfied: true
+
     ### @evidenceExclude docs/spec.md#billing {#billing}
 
     <!-- @evidenceExcludeReview docs/spec.md#billing #${billing} Confirmed external ownership. -->
@@ -78,6 +80,7 @@ export async function test_graph_heading_annotations(): Promise<void> {
      *
      * ### Validation steps
      * - Verifies the token before accepting it.
+     * - satisfied: true
      *
      * ### @evidenceExclude docs/spec.md#billing
      *

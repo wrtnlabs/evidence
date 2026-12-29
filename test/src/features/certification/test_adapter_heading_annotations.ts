@@ -56,9 +56,10 @@ export async function test_adapter_heading_annotations(): Promise<void> {
             source: IEvidenceAdapterCertificationSource,
           ): IEvidenceAdapterCertificationSource => ({
             ...source,
-            content: source.content.replaceAll(
-              "@evidence ",
-              prefix + "@evidence ",
+            // Repeat the carrier prefix on the final status line.
+            content: source.content.replace(
+              /^([^\n@]*)(@evidence .+) \(satisfied: true\)$/gmu,
+              `$1${prefix}$2\n$1- satisfied: true`,
             ),
           }),
         );

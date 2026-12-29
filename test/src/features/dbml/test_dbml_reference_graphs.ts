@@ -65,11 +65,14 @@ export async function test_dbml_reference_graphs(): Promise<void> {
       "stale",
     ]) {
       const reviewed = kind === "reviewed" || kind === "stale";
-      const documentation = reviewed
-        ? `@evidence ${target} Checks the declared schema contract.\n * @evidenceReview ${target} #${kind === "stale" ? "0000000" : fingerprint} Reviewed the current schema.`
+      const answer: string = `@evidence ${target} Checks the declared schema contract. (satisfied: true)`;
+      const documentation: string = reviewed
+        ? `${answer}\n * @evidenceReview ${target} #${kind === "stale" ? "0000000" : fingerprint} Reviewed the current schema.`
         : kind === "absent"
           ? "No acknowledgement."
-          : `@${kind} ${target} ${kind === "evidenceReview" ? `#${fingerprint} ` : ""}Checks the declared schema contract.`;
+          : kind === "evidenceReview"
+            ? `@evidenceReview ${target} #${fingerprint} Checks the declared schema contract.`
+            : answer;
       const claim = await new EvidenceTypeScriptAdapter().analyze(
         EvidenceTestSourceSnapshot.create(
           "contract.ts",

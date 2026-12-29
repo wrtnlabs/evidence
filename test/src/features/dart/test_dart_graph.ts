@@ -43,11 +43,11 @@ export async function test_dart_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/Claims.ts",
       dedent`
-    /** @evidence ./Contract.dart#Contract Verifies the type. */
+    /** @evidence ./Contract.dart#Contract Verifies the type. (satisfied: true) */
     export class TypeClaim {}
-    /** @evidence ./Contract.dart#run Verifies the operation. */
+    /** @evidence ./Contract.dart#run Verifies the operation. (satisfied: true) */
     export function runClaim() {}
-    /** @evidence ./Contract.dart#value Verifies the value. */
+    /** @evidence ./Contract.dart#value Verifies the value. (satisfied: true) */
     export const valueClaim = 1;
   `,
     ),

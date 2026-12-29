@@ -108,7 +108,7 @@ export async function test_watch_reexport(): Promise<void> {
 
 function implementation(): string {
   return dedent`
-    /** @evidence ../contracts/barrel.ts#Contract Implements the contract. */
+    /** @evidence ../contracts/barrel.ts#Contract Implements the contract. (satisfied: true) */
     export function calculate(): number {
       return 1;
     }

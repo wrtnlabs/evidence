@@ -42,7 +42,7 @@ export async function test_watch_json_config(): Promise<void> {
     {
       "evidence.json": content,
       "source.md":
-        "# Source\n<!-- @evidence target.md#target Implements the target. -->\n",
+        "# Source\n<!-- @evidence target.md#target Implements the target. (satisfied: true) -->\n",
       "target.md": "# Target\n",
     },
     async (directory) => {

@@ -31,7 +31,7 @@ export async function test_scala_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "scala", files: ["contracts/*.scala"], symbol: "property" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./contracts/Contract.scala#Contract Implements the contract. */
+      /** @evidence ./contracts/Contract.scala#Contract Implements the contract. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/Contract.scala": "class Contract { val value = 1; }\n",

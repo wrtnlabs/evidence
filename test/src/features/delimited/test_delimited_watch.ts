@@ -39,7 +39,7 @@ export async function test_delimited_watch(): Promise<void> {
       "evidence.config.json": JSON.stringify(config),
       "data/projects.tsv": "id\ttitle\nP1\tAlpha\n",
       "decisions/budget.md":
-        "<!-- @evidence data/projects.tsv#P1 Funds the project. -->\n",
+        "<!-- @evidence data/projects.tsv#P1 Funds the project. (satisfied: true) -->\n",
     },
     async (directory: string): Promise<void> => {
       const watcher: EvidenceWatcher = new EvidenceWatcher(undefined, {

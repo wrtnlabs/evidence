@@ -61,7 +61,7 @@ export async function test_watch_parser_recovery(): Promise<void> {
       `,
       "project/api.py": dedent`
       def run():
-          """@evidence requirements.md#execute Execute the requirement."""
+          """@evidence requirements.md#execute Execute the requirement. (satisfied: true)"""
           return 1
     `,
       "project/requirements.md": "## Execute\nRun the operation.\n",

@@ -31,7 +31,7 @@ export async function test_dart_part_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claim.ts"], reference: { type: "dart", files: ["contracts/*.dart"], symbol: "property" } }] };
     `,
       "claim.ts": dedent`
-      /** @evidence ./contracts/api.dart#Model.value Verifies the public value. */
+      /** @evidence ./contracts/api.dart#Model.value Verifies the public value. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/api.dart": "part 'model.g.dart';",

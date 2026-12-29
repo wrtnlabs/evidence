@@ -12,8 +12,8 @@ import { EvidenceTestFileSystem } from "../../internal/EvidenceTestFileSystem";
  *
  * 1. Require an ambiguous owner when one H1 names distinct functions from the
  *    config directory and claim root.
- * 2. Remove the nested source and cover the remaining function through both
- *    path bases.
+ * 2. Remove the nested source and cover the remaining function through both path
+ *    bases.
  * 3. Change the H1 to an absent source and then remove it; require incomplete
  *    results with owner and unowned-statement diagnostics respectively.
  * 4. Put an exclusion heading and its exclusion-review comment before the first H1
@@ -44,6 +44,8 @@ export async function test_checker_evidence_files_boundaries(): Promise<void> {
         ## @evidence rules.md#rule
 
         Implements the rule.
+
+        - satisfied: true
       `,
     },
     async (directory: string): Promise<void> => {
@@ -104,6 +106,8 @@ export async function test_checker_evidence_files_boundaries(): Promise<void> {
           ## @evidence rules.md#rule
 
           Implements the rule.
+
+          - satisfied: true
         `,
       });
       TestValidator.equals(
@@ -119,6 +123,8 @@ export async function test_checker_evidence_files_boundaries(): Promise<void> {
           ## @evidence rules.md#rule
 
           Implements the rule.
+
+          - satisfied: true
         `,
       });
       const missingOwner = await EvidenceChecker.evaluate(plan);
@@ -141,6 +147,8 @@ export async function test_checker_evidence_files_boundaries(): Promise<void> {
           ## @evidence rules.md#rule
 
           Implements the rule.
+
+          - satisfied: true
         `,
       });
       const noOwner = await EvidenceChecker.evaluate(plan);
@@ -166,6 +174,8 @@ export async function test_checker_evidence_files_boundaries(): Promise<void> {
           ## @evidence rules.md#rule
 
           Implements the rule.
+
+          - satisfied: true
         `,
       });
       const leading = await EvidenceChecker.evaluate(plan);

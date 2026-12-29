@@ -37,11 +37,11 @@ export async function test_swift_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/Claims.ts",
       dedent`
-    /** @evidence ./Contract.swift#Contract Verifies the type. */
+    /** @evidence ./Contract.swift#Contract Verifies the type. (satisfied: true) */
     export class TypeClaim {}
-    /** @evidence ./Contract.swift#run Verifies the operation. */
+    /** @evidence ./Contract.swift#run Verifies the operation. (satisfied: true) */
     export function runClaim() {}
-    /** @evidence ./Contract.swift#value Verifies the value. */
+    /** @evidence ./Contract.swift#value Verifies the value. (satisfied: true) */
     export const valueClaim = 1;
   `,
     ),

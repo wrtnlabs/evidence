@@ -144,8 +144,8 @@ function requirement(title: string, anchor: string): string {
 function implementation(refund: boolean): string {
   return dedent`
     /**
-     * @evidence docs/pricing.md#pricing Implements pricing.
-     ${refund ? "* @evidence docs/refund.md#refund Implements refunds." : ""}
+     * @evidence docs/pricing.md#pricing Implements pricing. (satisfied: true)
+     ${refund ? "* @evidence docs/refund.md#refund Implements refunds. (satisfied: true)" : ""}
      */
     export function calculate(): number {
       return 1;

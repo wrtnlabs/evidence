@@ -1,21 +1,25 @@
 ---
 name: review
-description: Runs evidence's Overall Self-Review of a complete change, which any unqualified review request means, and an issue campaign's per-commit Individual Self-Review. Use for every review or self-review.
+description: Reviews Evidence changes, including self-reviews.
 ---
 
 # Review
 
-## Review Law
+## Review rules
 
-- Read the whole declared surface in the current checkout, without splitting it by file, package, or concern, and follow it into consumers, tests, package contents, CI, and platforms.
-- Collect a round's findings, fix them together, then run a fresh complete round. Stop only after a complete round finds nothing.
-- For maintained code, check that each acknowledgment is true and complete for its declaration under [contracts](../contracts/SKILL.md). A passing test or renamed wrapper does not prove a cause was fixed.
-- For graph, adapter, or diagnostic changes, also answer the [evidence-graph review questions](../evidence-graph/SKILL.md#review-questions).
+Each round, read the entire declared scope in the current checkout, including completed features. Trace consumers, tests and generated output. For document- or skill-only changes, review only the diff.
 
-## Overall Self-Review
+- Trace [demand](../optimization/work.md#demand) and [judge each optimization](../optimization/measurement.md#judge-the-change).
+- Check public entry points, package contents, determinism and failure paths under [conventions](../development/convention.md) and [implementation](../development/implementation.md).
+- Verify each [checklist answer](../contracts/SKILL.md) against its declaration. Apply the [graph questions](../evidence-graph/SKILL.md#review-questions) to graph, adapter and diagnostic changes.
+- For a finding based on the [writing rules](../prompting/documentation.md), name the misreading it causes. Discard unsupported preferences.
 
-The review law over the whole change: the base-to-head diff and any uncommitted work. Report the clean round, every check that could not run, and every claim fixed in code but not yet proven on a real host. It grants no authority to push or merge.
+Include pre-existing defects in scope. Report those outside it. Fix findings under the [workflow](../development/workflow.md#rounds) until a round finds none. Give reviewers the decisions settled in prior rounds.
 
-## Individual Self-Review
+## Overall self-review
 
-In an [issue campaign](../issue-campaign/SKILL.md), the review of one pushed commit's diff. It never replaces Overall Self-Review.
+Review the base-to-head diff and uncommitted work. Report the final round's open findings, every check that could not run and every claim not yet proven on a real host.
+
+## Individual self-review
+
+Review one pushed commit's diff as the declared scope.

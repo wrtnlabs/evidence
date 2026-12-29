@@ -34,11 +34,11 @@ export async function test_postgresql_certification(): Promise<void> {
         file: "schema.sql",
         content: dedent`
       -- PostgreSQL 🐘
-      -- @evidence docs/requirements.md#model Describes the table.
+      -- @evidence docs/requirements.md#model Describes the table. (satisfied: true)
       CREATE TABLE app.Item (
-        -- @evidence docs/requirements.md#column Describes the identifier.
+        -- @evidence docs/requirements.md#column Describes the identifier. (satisfied: true)
         id integer,
-        -- @evidence docs/requirements.md#relation Describes the foreign key.
+        -- @evidence docs/requirements.md#relation Describes the foreign key. (satisfied: true)
         FOREIGN KEY (id) REFERENCES app.Parent (id)
       );
     `,

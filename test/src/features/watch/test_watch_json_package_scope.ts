@@ -48,7 +48,7 @@ export async function test_watch_json_package_scope(): Promise<void> {
       "evidence.config.json": JSON.stringify(config),
       "package.json": "{",
       "source.md":
-        "# Source\n<!-- @evidence target.md#target Implements the target. -->\n",
+        "# Source\n<!-- @evidence target.md#target Implements the target. (satisfied: true) -->\n",
       "target.md": "# Target\n",
     },
     async (directory: string): Promise<void> => {

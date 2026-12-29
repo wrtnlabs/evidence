@@ -294,14 +294,14 @@ function document(
   extra: string[] = [],
 ): string {
   return [
-    `<!-- @evidence ${file} The file answers its obligation once. -->`,
+    `<!-- @evidence ${file} The file answers its obligation once. (satisfied: true) -->`,
     ...head,
     "",
     "# A",
     "",
     "## Unit {#unit}",
     "",
-    `<!-- @evidence ${h2} This H2 answers its principle. -->`,
+    `<!-- @evidence ${h2} This H2 answers its principle. (satisfied: true) -->`,
     ...extra,
     "",
     "Body.",
