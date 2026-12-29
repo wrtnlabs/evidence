@@ -84,12 +84,12 @@ export async function test_graph_checklist(): Promise<void> {
       "src/checks.ts",
       dedent`
         /**
-         * @evidence docs/rules.md#no-hardcoding Uses injected policy.
-         * @evidence docs/rules.md#no-whack-a-mole Repairs the shared cause.
+         * @evidence docs/rules.md#no-hardcoding Uses injected policy. (satisfied: true)
+         * @evidence docs/rules.md#no-whack-a-mole Repairs the shared cause. (satisfied: true)
          */
         export function thorough(): void {}
 
-        /** @evidence docs/rules.md#no-hardcoding Uses injected policy. */
+        /** @evidence docs/rules.md#no-hardcoding Uses injected policy. (satisfied: true) */
         export function partial(): void {}
 
         export function empty(): void {}
@@ -153,7 +153,7 @@ export async function test_graph_checklist(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/file-check.ts",
       dedent`
-        /** @evidence docs/rules.md Answers only the document item. */
+        /** @evidence docs/rules.md Answers only the document item. (satisfied: true) */
         export function checksFile(): void {}
       `,
     ),
@@ -245,7 +245,7 @@ export async function test_graph_checklist(): Promise<void> {
         /** @evidenceExclude docs/rules.md No checklist rule applies here. */
         export function excluded(): void {}
 
-        /** @evidence docs/rules.md#no-hardcoding Uses injected policy. */
+        /** @evidence docs/rules.md#no-hardcoding Uses injected policy. (satisfied: true) */
         export function localEvidence(): void {}
       `,
     ),
@@ -298,7 +298,7 @@ export async function test_graph_checklist(): Promise<void> {
       "src/local-rules.ts",
       dedent`
         /**
-         * @evidence docs/rules.md#no-hardcoding Applies here.
+         * @evidence docs/rules.md#no-hardcoding Applies here. (satisfied: true)
          * @evidenceExclude docs/rules.md#no-hardcoding Does not apply here.
          */
         export function conflict(): void {}
@@ -548,7 +548,7 @@ export async function test_graph_checklist(): Promise<void> {
       dedent`
         export function owesAggregate(): void {}
 
-        /** @evidence docs/rules.md Answers every rule at once. */
+        /** @evidence docs/rules.md Answers every rule at once. (satisfied: true) */
         export const aggregateCarrier = true;
       `,
     ),

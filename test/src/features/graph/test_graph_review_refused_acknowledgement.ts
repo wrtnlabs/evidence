@@ -47,7 +47,7 @@ export async function test_graph_review_refused_acknowledgement(): Promise<void>
       "src/pricing.ts",
       dedent`
         /**
-         * @evidence docs/rules.md Implements all rules.
+         * @evidence docs/rules.md Implements all rules. (satisfied: true)
          * @evidenceReview docs/rules.md Reviewed the aggregate statement.
          */
         export function priceSale(): void {}

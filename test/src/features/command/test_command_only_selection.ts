@@ -64,7 +64,7 @@ export async function test_command_only_selection(): Promise<void> {
       "project/docs/other.md": "## Shipping {#shipping}\nShip goods.\n",
       "project/outside.md": "## Outside {#outside}\nOutside selection.\n",
       "project/src/calculator.ts": dedent`
-      /** @evidence requirements.md#tax Calculates tax. */
+      /** @evidence requirements.md#tax Calculates tax. (satisfied: true) */
       export function calculate(): number { return 1; }
     `,
     },

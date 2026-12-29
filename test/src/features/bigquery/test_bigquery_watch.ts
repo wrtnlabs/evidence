@@ -29,7 +29,7 @@ export async function test_bigquery_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claim.ts"], reference: { type: "bigquery", files: ["schema/*.sql"], symbol: "column" } }] };
     `,
       "claim.ts": dedent`
-      /** @evidence ./schema/orders.sql#ds.orders Implements the table. */
+      /** @evidence ./schema/orders.sql#ds.orders Implements the table. (satisfied: true) */
       export function claim() {}
     `,
       "schema/orders.sql": "CREATE TABLE ds.orders (id INT64);",

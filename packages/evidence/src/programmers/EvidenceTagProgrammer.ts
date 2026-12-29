@@ -292,7 +292,7 @@ export namespace EvidenceTagProgrammer {
         context,
         "unsupported-inline-link",
         "Compiler import-scoped inline links are unavailable in standalone Evidence.",
-        "Use an explicit target such as @evidence ../calculator.ts#add Implements the arithmetic contract.",
+        "Use an explicit target such as @evidence ../calculator.ts#add Implements the arithmetic contract. (satisfied: true)",
         where,
       );
       return;

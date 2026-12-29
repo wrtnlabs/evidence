@@ -28,7 +28,7 @@ export async function test_kotlin_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "kotlin", files: ["contracts/*.kt"], symbol: "property" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./contracts/Contract.kt#Contract Implements the contract. */
+      /** @evidence ./contracts/Contract.kt#Contract Implements the contract. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/Contract.kt": "class Contract { val value = 1; }\n",

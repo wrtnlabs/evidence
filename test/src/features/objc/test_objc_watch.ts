@@ -29,7 +29,7 @@ export async function test_objc_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "objc", files: ["contracts/*.h", "contracts/*.m"], symbol: "property" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./contracts/Contract.h#Contract Implements the contract. */
+      /** @evidence ./contracts/Contract.h#Contract Implements the contract. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/Contract.h":

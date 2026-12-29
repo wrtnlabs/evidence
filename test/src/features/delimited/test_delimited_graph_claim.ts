@@ -62,8 +62,8 @@ export async function test_delimited_graph_claim(): Promise<void> {
       "evidence.config.json": JSON.stringify(config),
       "context/goals.md": goalsDocument(),
       "data/projects.tsv": ledger(
-        "@evidence context/goals.md#growth Buys growth.",
-        "@evidence context/goals.md#cost Cuts cost.",
+        "@evidence context/goals.md#growth Buys growth. (satisfied: true)",
+        "@evidence context/goals.md#cost Cuts cost. (satisfied: true)",
       ),
     },
     async (directory: string): Promise<void> => {
@@ -76,8 +76,8 @@ export async function test_delimited_graph_claim(): Promise<void> {
 
       await EvidenceTestFileSystem.save(directory, {
         "data/projects.tsv": ledger(
-          "@evidence context/goals.md#growth Buys growth.",
-          "@evidence context/goals.md#cost Cuts cost. @evidence context/goals.md#growth Also grows.",
+          "@evidence context/goals.md#growth Buys growth. (satisfied: true)",
+          "@evidence context/goals.md#cost Cuts cost. (satisfied: true) @evidence context/goals.md#growth Also grows. (satisfied: true)",
         ),
       });
       TestValidator.equals(
@@ -88,7 +88,7 @@ export async function test_delimited_graph_claim(): Promise<void> {
 
       await EvidenceTestFileSystem.save(directory, {
         "data/projects.tsv": ledger(
-          "@evidence context/goals.md#growth Buys growth.",
+          "@evidence context/goals.md#growth Buys growth. (satisfied: true)",
           "@evidenceExclude context/goals.md#cost Cost is owned by finance.",
         ),
       });
@@ -127,19 +127,28 @@ export async function test_delimited_graph_claim(): Promise<void> {
       "## @evidence context/goals.md#growth",
       "",
       "Buys growth.",
+      "- satisfied: true",
       "",
       "## @evidence context/goals.md#cost",
       "",
       "Keeps spend flat.",
+      "- satisfied: true",
       "",
       "# data/projects.tsv#P2",
       "",
       "## @evidence context/goals.md#growth",
       "",
       "Grows retention.",
+      "- satisfied: true",
       "",
       ...(withSecondCost
-        ? ["## @evidence context/goals.md#cost", "", "Cuts cost.", ""]
+        ? [
+            "## @evidence context/goals.md#cost",
+            "",
+            "Cuts cost.",
+            "- satisfied: true",
+            "",
+          ]
         : []),
     ].join("\n");
   await EvidenceTestFileSystem.experiment(
@@ -254,8 +263,8 @@ function goalsDocument(): string {
 function cite(key: string, fingerprint: string | undefined): string {
   const target: string = `data/projects.tsv#${key}`;
   return fingerprint === undefined
-    ? `@evidence ${target} Depends on ${key}.`
-    : `@evidence ${target} Depends on ${key}. @evidenceReview ${target} #${fingerprint} Read ${key}.`;
+    ? `@evidence ${target} Depends on ${key}. (satisfied: true)`
+    : `@evidence ${target} Depends on ${key}. (satisfied: true) @evidenceReview ${target} #${fingerprint} Read ${key}.`;
 }
 
 /** A two-row ledger with the given evidence cells. */

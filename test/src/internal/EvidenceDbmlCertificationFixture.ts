@@ -27,19 +27,19 @@ export namespace EvidenceDbmlCertificationFixture {
           file,
           content: dedent`
         /* 😀 @evidence is inert mid-line prose.
-         * @evidence docs/requirements.md#model Persists the account identity.
+         * @evidence docs/requirements.md#model Persists the account identity. (satisfied: true)
          */
         Table users {
           id int [pk]
         }
         Table posts {
           /* 😀
-           * @evidence docs/requirements.md#column Stores the account foreign key.
+           * @evidence docs/requirements.md#column Stores the account foreign key. (satisfied: true)
            */
           user_id int
         }
         /* 😀
-         * @evidence docs/requirements.md#relation Connects each post to its account.
+         * @evidence docs/requirements.md#relation Connects each post to its account. (satisfied: true)
          */
         Ref owner: posts.user_id > users.id
         Table hidden {

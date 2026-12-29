@@ -74,6 +74,8 @@ export async function test_checker_evidence_files_exclusions(): Promise<void> {
 
     Implements the first rule.
 
+    - satisfied: true
+
     ## @evidenceExclude docs/rules.md#second
 
     The second rule governs refunds, which this function never issues.
@@ -92,6 +94,8 @@ export async function test_checker_evidence_files_exclusions(): Promise<void> {
         ## @evidence docs/rules.md#first
 
         Explains the first rule.
+
+        - satisfied: true
 
         ## @evidenceExclude docs/rules.md#second
 
@@ -218,7 +222,7 @@ export async function test_checker_evidence_files_exclusions(): Promise<void> {
       // 4. Native evidence and a detached exclusion conflict.
       await EvidenceTestFileSystem.save(directory, {
         "src/execute.ts": dedent`
-          /** @evidence docs/rules.md#second Also implements the second rule. */
+          /** @evidence docs/rules.md#second Also implements the second rule. (satisfied: true) */
           export function execute(): void {}
         `,
       });
@@ -295,6 +299,8 @@ export async function test_checker_evidence_files_exclusions(): Promise<void> {
           <!-- @evidenceExcludeReview docs/rules.md#second #${second} Reviewed an exclusion that is absent. -->
 
           Implements the first rule.
+
+          - satisfied: true
         `,
       });
       const reviewOnly: IEvidenceCheckAnalysis =

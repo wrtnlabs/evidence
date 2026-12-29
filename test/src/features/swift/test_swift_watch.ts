@@ -27,7 +27,7 @@ export async function test_swift_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "swift", files: ["contracts/*.swift"], symbol: "property" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./contracts/Contract.swift#Contract Implements the contract. */
+      /** @evidence ./contracts/Contract.swift#Contract Implements the contract. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/Contract.swift":

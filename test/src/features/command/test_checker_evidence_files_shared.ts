@@ -42,7 +42,7 @@ export async function test_checker_evidence_files_shared(): Promise<void> {
 
         Explains pricing.
 
-        <!-- @evidence rules/prose.md#native Provides the native explanation. -->
+        <!-- @evidence rules/prose.md#native Provides the native explanation. (satisfied: true) -->
       `,
       "rules/code.md": "## Code {#code}\n\nCode rule.\n",
       "rules/prose.md":
@@ -54,11 +54,15 @@ export async function test_checker_evidence_files_shared(): Promise<void> {
 
         Implements the code rule.
 
+        - satisfied: true
+
         # docs/guide.md#pricing
 
         ## @evidence rules/prose.md#prose
 
         Explains the prose rule.
+
+        - satisfied: true
       `,
     },
     async (directory: string): Promise<void> => {
@@ -155,11 +159,15 @@ export async function test_checker_evidence_files_shared(): Promise<void> {
 
           Implements the code rule.
 
+          - satisfied: true
+
           # docs-link/guide.md#pricing
 
           ## @evidence rules/prose.md#prose
 
           Explains the prose rule.
+
+          - satisfied: true
         `,
       });
       const throughLink = await EvidenceChecker.evaluate(linked);
@@ -172,11 +180,15 @@ export async function test_checker_evidence_files_shared(): Promise<void> {
 
           Implements the code rule.
 
+          - satisfied: true
+
           # docs/guide.md#pricing
 
           ## @evidence rules/prose.md#prose
 
           Explains the prose rule.
+
+          - satisfied: true
         `,
       });
 
@@ -202,11 +214,15 @@ export async function test_checker_evidence_files_shared(): Promise<void> {
 
           Implements the code rule.
 
+          - satisfied: true
+
           # docs/missing.md#pricing
 
           ## @evidence rules/prose.md#prose
 
           Explains the prose rule.
+
+          - satisfied: true
         `,
       });
       const orphan = await EvidenceChecker.evaluate(plan);

@@ -32,7 +32,7 @@ export async function test_scala_export_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "scala", files: ["contracts/*.scala"], symbol: "property" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./contracts/Forward.scala#["object Forward"].value Verifies the exported property. */
+      /** @evidence ./contracts/Forward.scala#["object Forward"].value Verifies the exported property. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/Forward.scala": "object Forward { export Origin.value }",

@@ -52,13 +52,13 @@ export async function test_ruby_graph(): Promise<void> {
       "lib/contracts.rb",
       dedent`
         module Contracts
-          # @evidence docs/requirements.md#service Implements the public type.
+          # @evidence docs/requirements.md#service Implements the public type. (satisfied: true)
           class Service; end
 
-          # @evidence docs/requirements.md#run Implements the operation.
+          # @evidence docs/requirements.md#run Implements the operation. (satisfied: true)
           def self.run; 1; end
 
-          # @evidence docs/requirements.md#value Implements the public value.
+          # @evidence docs/requirements.md#value Implements the public value. (satisfied: true)
           VALUE = 1
         end
       `,

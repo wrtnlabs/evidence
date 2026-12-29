@@ -31,7 +31,7 @@ export async function test_gdscript_watch(): Promise<void> {
         export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "gdscript", files: ["scripts/*.gd"], symbol: "property" } }] };
       `,
       "claims.ts": dedent`
-        /** @evidence ./scripts/player.gd#Player Covers the player script class and properties. */
+        /** @evidence ./scripts/player.gd#Player Covers the player script class and properties. (satisfied: true) */
         export function claim() {}
       `,
       "scripts/player.gd": "class_name Player\nvar hp: int = 100\n",

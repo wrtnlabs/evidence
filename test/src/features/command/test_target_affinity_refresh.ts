@@ -40,7 +40,7 @@ export async function test_target_affinity_refresh(): Promise<void> {
       "claim.md":
         dedent`
         ## Work
-        <!-- @evidence rules.md#rule Implements the rule. -->
+        <!-- @evidence rules.md#rule Implements the rule. (satisfied: true) -->
       ` + "\n",
       "first/rules.md":
         dedent`

@@ -54,15 +54,15 @@ export async function test_python_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/contracts.py",
       dedent`
-        # @evidence docs/requirements.md#service Implements the public type.
+        # @evidence docs/requirements.md#service Implements the public type. (satisfied: true)
         class Service:
             pass
 
         def run():
-            """@evidence docs/requirements.md#run Implements the operation."""
+            """@evidence docs/requirements.md#run Implements the operation. (satisfied: true)"""
             return 1
 
-        # @evidence docs/requirements.md#value Implements the public value.
+        # @evidence docs/requirements.md#value Implements the public value. (satisfied: true)
         value = 1
       `,
     ),

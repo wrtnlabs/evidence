@@ -52,13 +52,13 @@ export async function test_go_graph(): Promise<void> {
       dedent`
         package contracts
 
-        // @evidence docs/requirements.md#service Implements the public type.
+        // @evidence docs/requirements.md#service Implements the public type. (satisfied: true)
         type Service struct{}
 
-        // @evidence docs/requirements.md#run Implements the operation.
+        // @evidence docs/requirements.md#run Implements the operation. (satisfied: true)
         func Run() {}
 
-        // @evidence docs/requirements.md#value Implements the public value.
+        // @evidence docs/requirements.md#value Implements the public value. (satisfied: true)
         var Value = 1
       ` + "\n",
     ),

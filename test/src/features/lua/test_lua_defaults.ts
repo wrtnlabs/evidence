@@ -41,8 +41,8 @@ export async function test_lua_defaults(): Promise<void> {
       await EvidenceTestFileSystem.save(directory, {
         "claim.ts": dedent`
       /**
-       * @evidence ./contract.lua#run Covers the function.
-       * @evidence ./contract.lua#value Covers the property.
+       * @evidence ./contract.lua#run Covers the function. (satisfied: true)
+       * @evidence ./contract.lua#value Covers the property. (satisfied: true)
        */
       export function claim() {}
     `,

@@ -39,7 +39,7 @@ export async function test_bigquery_graph(): Promise<void> {
           : "ds.orders.parent_key";
     for (const acknowledged of [true, false]) {
       const annotation = acknowledged
-        ? "@evidence ./contract.ts#contract Matches the declared contract."
+        ? "@evidence ./contract.ts#contract Matches the declared contract. (satisfied: true)"
         : "No acknowledgement.";
       const inventory = await adapter.analyze(
         EvidenceTestSourceSnapshot.create(
@@ -59,7 +59,7 @@ export async function test_bigquery_graph(): Promise<void> {
         EvidenceTestSourceSnapshot.create(
           "contract.ts",
           dedent`
-        /** ${acknowledged ? `@evidence ./schema.sql#${target} Implements the schema declaration.` : "No acknowledgement."} */
+        /** ${acknowledged ? `@evidence ./schema.sql#${target} Implements the schema declaration. (satisfied: true)` : "No acknowledgement."} */
         export function contract() {}
       `,
         ),

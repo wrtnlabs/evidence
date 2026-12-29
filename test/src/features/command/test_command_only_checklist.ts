@@ -60,11 +60,11 @@ export async function test_command_only_checklist(): Promise<void> {
   };
   const source: string = dedent`
     /**
-     * @evidence checklist.md#parent Answers the parent item.
-     * @evidence checklist.md#child Answers the child item.
+     * @evidence checklist.md#parent Answers the parent item. (satisfied: true)
+     * @evidence checklist.md#child Answers the child item. (satisfied: true)
      */
     export function first(): void {}
-    /** @evidence checklist.md#parent Answers the parent item. */
+    /** @evidence checklist.md#parent Answers the parent item. (satisfied: true) */
     export function second(): void {}
   `;
   await EvidenceTestFileSystem.experiment(
@@ -114,8 +114,8 @@ export async function test_command_only_checklist(): Promise<void> {
       );
       await EvidenceTestFileSystem.save(directory, {
         "src/main.ts": source.replace(
-          "/** @evidence checklist.md#parent Answers the parent item. */",
-          "/**\n * @evidence checklist.md#parent Answers the parent item.\n * @evidence checklist.md#child Answers the child item.\n */",
+          "/** @evidence checklist.md#parent Answers the parent item. (satisfied: true) */",
+          "/**\n * @evidence checklist.md#parent Answers the parent item. (satisfied: true)\n * @evidence checklist.md#child Answers the child item. (satisfied: true)\n */",
         ),
       });
       TestValidator.equals(
@@ -164,14 +164,14 @@ export async function test_command_only_checklist(): Promise<void> {
       await EvidenceTestFileSystem.save(directory, {
         "src/main.ts": dedent`
         /**
-         * @evidence checklist.md#parent Answers the parent item.
-         * @evidence checklist.md#child Answers the child item.
+         * @evidence checklist.md#parent Answers the parent item. (satisfied: true)
+         * @evidence checklist.md#child Answers the child item. (satisfied: true)
          * @evidenceReview checklist.md#child #${fingerprint} Checked the child answer.
          */
         export function first(): void {}
         /**
-         * @evidence checklist.md#parent Answers the parent item.
-         * @evidence checklist.md#child Answers the child item.
+         * @evidence checklist.md#parent Answers the parent item. (satisfied: true)
+         * @evidence checklist.md#child Answers the child item. (satisfied: true)
          * @evidenceReview checklist.md#child #${fingerprint} Checked the child answer.
          */
         export function second(): void {}

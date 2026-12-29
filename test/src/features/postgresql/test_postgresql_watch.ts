@@ -28,7 +28,7 @@ export async function test_postgresql_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claim.ts"], reference: { type: "postgresql", files: ["schema/*.sql"], symbol: "column" } }] };
     `,
       "claim.ts":
-        "/** @evidence ./schema/base.sql#app.item Covers the table. */\nexport function claim() {}\n",
+        "/** @evidence ./schema/base.sql#app.item Covers the table. (satisfied: true) */\nexport function claim() {}\n",
       "schema/base.sql": "CREATE TABLE app.Item (id integer);\n",
     },
     async (directory) => {

@@ -29,7 +29,7 @@ export async function test_sqlite_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claim.ts"], reference: { type: "sqlite", files: ["schema/*.sql"], symbol: "column" } }] };
     `,
       "claim.ts": dedent`
-      /** @evidence ./schema/account.sql#Account Implements the account. */
+      /** @evidence ./schema/account.sql#Account Implements the account. (satisfied: true) */
       export function verify() {}
     `,
       "schema/account.sql": "CREATE TABLE Account (id INTEGER);\n",

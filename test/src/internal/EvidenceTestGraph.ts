@@ -33,6 +33,7 @@ export namespace EvidenceTestGraph {
       id,
       hostId: host.id,
       kind,
+      ...(kind === "evidence" ? { satisfied: true } : {}),
       target,
       reason: "The fixture host answers this target.",
       location: {

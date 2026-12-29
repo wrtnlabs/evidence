@@ -36,7 +36,7 @@ export async function test_checker_participation(): Promise<void> {
       "evidence.config.ts": "export default {};\n",
       "docs/spec.md": "## Requirement {#requirement}\n",
       "src/implementation.ts": dedent`
-        /** @evidence prisma:Sale Implements a population this claim does not reference. */
+        /** @evidence prisma:Sale Implements a population this claim does not reference. (satisfied: true) */
         export function implementation(): void {}
       `,
     },

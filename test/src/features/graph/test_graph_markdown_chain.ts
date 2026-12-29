@@ -56,7 +56,7 @@ export async function test_graph_markdown_chain(): Promise<void> {
         Calculate the final price.
 
         <!--
-        @evidence ../src/calculator.ts#calculatePrice Names the public implementation.
+        @evidence ../src/calculator.ts#calculatePrice Names the public implementation. (satisfied: true)
         @evidenceReview ../src/calculator.ts#calculatePrice #${implementationFingerprint} Read the function and checked the return contract.
         -->
       `,
@@ -78,7 +78,7 @@ export async function test_graph_markdown_chain(): Promise<void> {
         Apply the configured pricing rule.
 
         <!--
-        @evidence docs/requirements.md#pricing Explains the pricing requirement.
+        @evidence docs/requirements.md#pricing Explains the pricing requirement. (satisfied: true)
         @evidenceReview docs/requirements.md#pricing #${requirementFingerprint} Read the requirement and checked the guide steps.
         -->
       `,

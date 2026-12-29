@@ -48,7 +48,7 @@ export namespace EvidenceTestQueryAnalysis {
       `,
       "src/implementation.ts": dedent`
         /**
-         * @evidence ../contracts/shared.ts#Contract["member.with.dots"] Implements the shared contract.
+         * @evidence ../contracts/shared.ts#Contract["member.with.dots"] Implements the shared contract. (satisfied: true)
          * @evidenceExclude ../contracts/other.ts#Contract["member.with.dots"] The numeric variant is intentionally separate.
          * @evidenceReview ../contracts/shared.ts#Contract["member.with.dots"] #0000000 Reviewed the previous contract.
          */

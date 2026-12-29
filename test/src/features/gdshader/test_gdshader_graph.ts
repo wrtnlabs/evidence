@@ -50,16 +50,16 @@ export async function test_gdshader_graph(): Promise<void> {
         dedent`
           class_name HitFlash
 
-          ## @evidence ../shaders/flash.gdshader#Surface Maps the shader surface payload.
+          ## @evidence ../shaders/flash.gdshader#Surface Maps the shader surface payload. (satisfied: true)
           class SurfaceBinding:
           	pass
 
-          ## @evidence ../shaders/flash.gdshader#fragment Triggers the fragment pass.
+          ## @evidence ../shaders/flash.gdshader#fragment Triggers the fragment pass. (satisfied: true)
           func play() -> void:
           	pass
 
-          ## @evidence ../shaders/flash.gdshader#strength Drives the strength uniform.
-          ## @evidence ../shaders/flash.gdshader#Surface.alpha Configures alpha.
+          ## @evidence ../shaders/flash.gdshader#strength Drives the strength uniform. (satisfied: true)
+          ## @evidence ../shaders/flash.gdshader#Surface.alpha Configures alpha. (satisfied: true)
           var strength: float = 0.0
         `,
       ),

@@ -50,13 +50,13 @@ export async function test_rust_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/contracts.rs",
       dedent`
-        /// @evidence docs/requirements.md#service Implements the public type.
+        /// @evidence docs/requirements.md#service Implements the public type. (satisfied: true)
         pub struct Service;
 
-        /// @evidence docs/requirements.md#run Implements the operation.
+        /// @evidence docs/requirements.md#run Implements the operation. (satisfied: true)
         pub fn run() {}
 
-        /// @evidence docs/requirements.md#value Implements the public value.
+        /// @evidence docs/requirements.md#value Implements the public value. (satisfied: true)
         pub static VALUE: i32 = 1;
       ` + "\n",
     ),

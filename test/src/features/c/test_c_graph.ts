@@ -50,13 +50,13 @@ export async function test_c_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/contracts.c",
       dedent`
-        /** @evidence docs/requirements.md#record Implements the record. */
+        /** @evidence docs/requirements.md#record Implements the record. (satisfied: true) */
         struct Record {
-            /** @evidence docs/requirements.md#value Implements the value. */
+            /** @evidence docs/requirements.md#value Implements the value. (satisfied: true) */
             int value;
         };
 
-        /** @evidence docs/requirements.md#run Implements the operation. */
+        /** @evidence docs/requirements.md#run Implements the operation. (satisfied: true) */
         int run(void) { return 1; }
       `,
     ),

@@ -79,11 +79,11 @@ export async function test_command_only_policies(): Promise<void> {
       "docs/requirements.md": requirements,
       "src/main.ts": dedent`
       /**
-       * @evidence requirements.md#pricing Implements pricing.
-       * @evidence requirements.md#refund Implements refunds.
+       * @evidence requirements.md#pricing Implements pricing. (satisfied: true)
+       * @evidence requirements.md#refund Implements refunds. (satisfied: true)
        */
       export function first(): void {}
-      /** @evidence requirements.md#pricing Also implements pricing. */
+      /** @evidence requirements.md#pricing Also implements pricing. (satisfied: true) */
       export function second(): void {}
       export function unrelated(): void {}
     `,
@@ -173,7 +173,7 @@ export async function test_command_only_policies(): Promise<void> {
           config([{ ...permissive, requireReview: true }]),
         ),
         "src/main.ts":
-          "/** @evidence requirements.md#pricing Implements pricing. */\nexport function reviewed(): void {}\n",
+          "/** @evidence requirements.md#pricing Implements pricing. (satisfied: true) */\nexport function reviewed(): void {}\n",
       });
       const missing: IEvidenceCheckReport = await run("requirements.md#tax");
       TestValidator.predicate(
@@ -204,7 +204,7 @@ export async function test_command_only_policies(): Promise<void> {
       await EvidenceTestFileSystem.save(directory, {
         "src/main.ts": dedent`
         /**
-         * @evidence requirements.md#pricing Implements pricing.
+         * @evidence requirements.md#pricing Implements pricing. (satisfied: true)
          * @evidenceReview requirements.md#pricing #${fingerprint} Checked all pricing requirements.
          */
         export function reviewed(): void {}

@@ -51,16 +51,16 @@ export async function test_csharp_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/Contracts.cs",
       dedent`
-        /// @evidence docs/requirements.md#service Implements the public type.
+        /// @evidence docs/requirements.md#service Implements the public type. (satisfied: true)
         public partial class Contracts
         {
-            /// @evidence docs/requirements.md#run Implements the operation.
+            /// @evidence docs/requirements.md#run Implements the operation. (satisfied: true)
             public void Run() { }
         }
 
         partial class Contracts
         {
-            /// @evidence docs/requirements.md#value Implements the public value.
+            /// @evidence docs/requirements.md#value Implements the public value. (satisfied: true)
             public int Value { get; set; }
         }
       `,

@@ -17,10 +17,10 @@ import type { EvidenceSeverity } from "../typings/EvidenceSeverity";
  * 4. `requireReview` validates a paired review against current target content.
  * 5. `requireSatisfied` requires each positive answer to report satisfaction.
  *
- * Defaults are permissive. A strict reference and a permissive reference can
- * judge the same annotation differently without changing the shared inventory.
- * Artifact-specific interfaces add file selection and, for Markdown, checklist
- * semantics that require every host to answer every item.
+ * References can judge the same annotation differently without changing the
+ * shared inventory. Only `requireSatisfied` defaults to true. Artifact-specific
+ * interfaces add file selection and, for Markdown, checklist semantics that
+ * require every host to answer every item.
  *
  * @evidence contracts/common.md#principled-implementation Generic type and symbol parameters plus shared policy flags define one referenced population and its coverage rules.
  * @evidence contracts/common.md#clear-and-simple-design Shared policy lives here once; families add only their file fields.
@@ -141,7 +141,7 @@ export interface IEvidenceReferenceBase<
    * reference's severity. An explained answer still counts toward coverage.
    * Exclusions and reviews need no status.
    *
-   * @default false
+   * @default true
    */
   requireSatisfied?: boolean;
 }

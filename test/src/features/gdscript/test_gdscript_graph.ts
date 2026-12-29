@@ -48,11 +48,11 @@ export async function test_gdscript_graph(): Promise<void> {
       EvidenceTestSourceSnapshot.create(
         "src/claims.ts",
         dedent`
-          /** @evidence ./contract.gd#Contract Verifies the script class. */
+          /** @evidence ./contract.gd#Contract Verifies the script class. (satisfied: true) */
           export class TypeClaim {}
-          /** @evidence ./contract.gd#Contract.run Verifies the method. */
+          /** @evidence ./contract.gd#Contract.run Verifies the method. (satisfied: true) */
           export function runClaim() {}
-          /** @evidence ./contract.gd#Contract.value Verifies the property. */
+          /** @evidence ./contract.gd#Contract.value Verifies the property. (satisfied: true) */
           export const valueClaim = 1;
         `,
       ),

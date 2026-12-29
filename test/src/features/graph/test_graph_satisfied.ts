@@ -24,8 +24,8 @@ import { EvidenceTestSourceSnapshot } from "../../internal/EvidenceTestSourceSna
  *
  * 1. Cite a file with two selected children from two Markdown hosts. Give the
  *    false answer a current review and leave the true one unreviewed.
- * 2. Require one gap, one missing review and both children covered. Disable both
- *    policies and require no findings.
+ * 2. By default, require one gap, one missing review and both children covered.
+ *    Disable both policies and require no findings.
  * 3. Enforce uniqueness and require both duplicate owners to remain visible.
  *
  * @evidence contracts/testing.md#behavioral-verification Evaluates real resolved comments and checks diagnostic counts and attribution, aggregate coverage and uniqueness when policies change.
@@ -79,7 +79,6 @@ export async function test_graph_satisfied(): Promise<void> {
       unitIds,
     ),
     requireReview: true,
-    requireSatisfied: true,
   };
   const claim: IEvidenceGraphClaim = {
     severity: "error",

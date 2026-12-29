@@ -31,7 +31,7 @@ export async function test_matlab_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "matlab", files: ["contracts/*.m"], symbol: "property" } }] };
     `.concat("\n"),
       "claims.ts": dedent`
-      /** @evidence ./contracts/Contract.m#Contract Implements the contract. */
+      /** @evidence ./contracts/Contract.m#Contract Implements the contract. (satisfied: true) */
       export function claim() {}
     `.concat("\n"),
       "contracts/Contract.m":

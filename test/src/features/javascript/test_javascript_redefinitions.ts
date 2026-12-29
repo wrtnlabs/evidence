@@ -53,20 +53,20 @@ export async function test_javascript_redefinitions(): Promise<void> {
       EvidenceTestSourceSnapshot.create(
         "src/redefinitions.cjs",
         [
-          "/** @evidence rules.md#rule Replaced function. */",
+          "/** @evidence rules.md#rule Replaced function. (satisfied: true) */",
           "function run() { return 1; }",
           "function run() { return 2; }",
           "",
           "class Service {",
-          "  /** @evidence rules.md#rule Replaced method. */",
+          "  /** @evidence rules.md#rule Replaced method. (satisfied: true) */",
           "  call() { return 1; }",
           "  call() { return 2; }",
           "",
-          "  /** @evidence rules.md#rule Replaced field. */",
+          "  /** @evidence rules.md#rule Replaced field. (satisfied: true) */",
           "  value = 1;",
           "  value = 2;",
           "",
-          "  /** @evidence rules.md#rule Replaced static method. */",
+          "  /** @evidence rules.md#rule Replaced static method. (satisfied: true) */",
           "  static create() { return 1; }",
           "  static create() { return 2; }",
           "}",
@@ -153,12 +153,12 @@ export async function test_javascript_redefinitions(): Promise<void> {
       EvidenceTestSourceSnapshot.create(
         "src/hoisting.cjs",
         [
-          "/** @evidence rules.md#rule Replaced before initializer. */",
+          "/** @evidence rules.md#rule Replaced before initializer. (satisfied: true) */",
           "function before() { return 'function'; }",
           "var before = () => 'variable';",
           "",
           "var after = () => 'variable';",
-          "/** @evidence rules.md#rule Replaced after initializer. */",
+          "/** @evidence rules.md#rule Replaced after initializer. (satisfied: true) */",
           "function after() { return 'function'; }",
           "",
           "var retainedBefore;",
@@ -208,11 +208,11 @@ export async function test_javascript_redefinitions(): Promise<void> {
       EvidenceTestSourceSnapshot.create(
         "src/initialized.cjs",
         [
-          "/** @evidence rules.md#rule Replaced initializer. */",
+          "/** @evidence rules.md#rule Replaced initializer. (satisfied: true) */",
           "var repeated = 1;",
           "var repeated = 2;",
           "var repeated;",
-          "/** @evidence rules.md#rule Replaced same-statement initializer. */",
+          "/** @evidence rules.md#rule Replaced same-statement initializer. (satisfied: true) */",
           "var combined = 1, combined = 2;",
           "module.exports = { repeated, combined };",
           "",
@@ -240,13 +240,13 @@ export async function test_javascript_redefinitions(): Promise<void> {
         "src/member-kinds.cjs",
         [
           "class Mixed {",
-          "  /** @evidence rules.md#rule Replaced static function field. */",
+          "  /** @evidence rules.md#rule Replaced static function field. (satisfied: true) */",
           "  static value = () => 1;",
           "  static value = 2;",
-          "  /** @evidence rules.md#rule Replaced static property field. */",
+          "  /** @evidence rules.md#rule Replaced static property field. (satisfied: true) */",
           "  static execute = 1;",
           "  static execute() {}",
-          "  /** @evidence rules.md#rule Replaced instance function field. */",
+          "  /** @evidence rules.md#rule Replaced instance function field. (satisfied: true) */",
           "  handler = () => 1;",
           "  handler = 2;",
           "  invoke() {}",
@@ -294,10 +294,10 @@ export async function test_javascript_redefinitions(): Promise<void> {
         "src/accessor-slots.cjs",
         [
           "class Accessors {",
-          "  /** @evidence rules.md#rule Replaced static method. */",
+          "  /** @evidence rules.md#rule Replaced static method. (satisfied: true) */",
           "  static hidden() {}",
           "  static get hidden() { return 1; }",
-          "  /** @evidence rules.md#rule Replaced instance method. */",
+          "  /** @evidence rules.md#rule Replaced instance method. (satisfied: true) */",
           "  visible() {}",
           "  get visible() { return 1; }",
           "  static get restored() { return 1; }",
@@ -351,7 +351,7 @@ export async function test_javascript_redefinitions(): Promise<void> {
           },
         ],
       }),
-      "contract.cjs": `/** @evidence rules.md#rule Replaced implementation. */\nfunction run() { return 1; }\n${survivor}`,
+      "contract.cjs": `/** @evidence rules.md#rule Replaced implementation. (satisfied: true) */\nfunction run() { return 1; }\n${survivor}`,
       "rules.md": "# Rule {#rule}\n\nDo the work.\n",
     },
     async (directory: string): Promise<void> => {
@@ -386,7 +386,7 @@ export async function test_javascript_redefinitions(): Promise<void> {
       );
 
       await EvidenceTestFileSystem.save(directory, {
-        "contract.cjs": `/** @evidence rules.md#rule Current implementation. */\n${survivor}`,
+        "contract.cjs": `/** @evidence rules.md#rule Current implementation. (satisfied: true) */\n${survivor}`,
       });
       const recovered: IEvidenceCheckReport =
         await EvidenceChecker.check(config);

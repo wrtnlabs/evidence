@@ -28,7 +28,7 @@ export async function test_zig_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "zig", files: ["contracts/*.zig"], symbol: "property" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./contracts/Contract.zig#Contract Implements the contract. */
+      /** @evidence ./contracts/Contract.zig#Contract Implements the contract. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/Contract.zig":

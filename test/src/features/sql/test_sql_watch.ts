@@ -28,7 +28,7 @@ export async function test_sql_watch(): Promise<void> {
       export default { claims: [{ type: "typescript", files: ["claims.ts"], reference: { type: "sql", files: ["contracts/*.sql"], symbol: "column" } }] };
     `,
       "claims.ts": dedent`
-      /** @evidence ./contracts/Contract.sql#CONTRACT Implements the contract. */
+      /** @evidence ./contracts/Contract.sql#CONTRACT Implements the contract. (satisfied: true) */
       export function claim() {}
     `,
       "contracts/Contract.sql": "CREATE TABLE contract (value INTEGER);\n",

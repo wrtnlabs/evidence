@@ -46,7 +46,8 @@ export async function test_graph_adapter_comment_boundaries(): Promise<void> {
       "## Value {#value}\n\nRequires a value.\n",
     ),
   );
-  const tag = "@evidence docs/spec.md#value Implements the value.";
+  const tag: string =
+    "@evidence docs/spec.md#value Implements the value. (satisfied: true)";
   const cases = [
     {
       adapter: new EvidenceRubyAdapter(),

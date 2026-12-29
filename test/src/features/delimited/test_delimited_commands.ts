@@ -53,7 +53,7 @@ export async function test_delimited_commands(): Promise<void> {
       "evidence.config.json": JSON.stringify(config),
       "data/links.csv": "system,dashboard,owner\ncrm,sales,ann\ncrm,ops,bob\n",
       "decisions/sales.md":
-        "<!-- @evidence links.csv#crm:sales The sales dashboard funds this decision. -->\n",
+        "<!-- @evidence links.csv#crm:sales The sales dashboard funds this decision. (satisfied: true) -->\n",
     },
     async (directory: string): Promise<void> => {
       const listing: IEvidenceListReport =

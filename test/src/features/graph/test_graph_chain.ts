@@ -58,7 +58,7 @@ export async function test_graph_chain(): Promise<void> {
       "src/calculator.ts",
       dedent`
         export class Calculator {
-          /** @evidence docs/requirements.md#rounding Implements exact addition. */
+          /** @evidence docs/requirements.md#rounding Implements exact addition. (satisfied: true) */
           public add(x: number, y: number): number {
             return x + y;
           }
@@ -70,7 +70,7 @@ export async function test_graph_chain(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/calculator.test.ts",
       dedent`
-        /** @evidence ./calculator.ts#Calculator.prototype.add Verifies exact addition. */
+        /** @evidence ./calculator.ts#Calculator.prototype.add Verifies exact addition. (satisfied: true) */
         export function test_add(): void {
           if (1 + 2 !== 3) throw new Error("Unexpected sum.");
         }

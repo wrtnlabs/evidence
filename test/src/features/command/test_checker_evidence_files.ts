@@ -43,7 +43,7 @@ export async function test_checker_evidence_files(): Promise<void> {
         The second behavior.
       `,
       "src/operations.ts": dedent`
-        /** @evidence docs/requirements.md#first Implements the first behavior. */
+        /** @evidence docs/requirements.md#first Implements the first behavior. (satisfied: true) */
         export function first(): number { return 1; }
 
         export function second(): number { return 2; }
@@ -54,6 +54,8 @@ export async function test_checker_evidence_files(): Promise<void> {
         ## @evidence docs/requirements.md#second
 
         Implements the second behavior.
+
+        - satisfied: true
       `,
     },
     async (directory: string): Promise<void> => {

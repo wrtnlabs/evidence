@@ -69,7 +69,7 @@ export async function test_prisma_graph(): Promise<void> {
             provider = "postgresql"
           }
 
-          /// @evidence docs/spec.md#pricing The model persists the requested price.
+          /// @evidence docs/spec.md#pricing The model persists the requested price. (satisfied: true)
           /// @evidenceReview docs/spec.md#pricing #${pricingFingerprint} Read the pricing requirement and checked the stored fields.
           model Sale {
             id    String @id
@@ -107,9 +107,9 @@ export async function test_prisma_graph(): Promise<void> {
       "src/contracts.ts",
       dedent`
         /**
-         * @evidence prisma:Sale Exposes the persisted sale model.
+         * @evidence prisma:Sale Exposes the persisted sale model. (satisfied: true)
          * @evidenceReview prisma:Sale #${saleFingerprint} Read the model and its stored fields.
-         * @evidence prisma:Seller Exposes the persisted seller model.
+         * @evidence prisma:Seller Exposes the persisted seller model. (satisfied: true)
          * @evidenceReview prisma:Seller #${sellerFingerprint} Read the seller identity contract.
          */
         export interface ISaleContract {}
@@ -184,10 +184,10 @@ export async function test_prisma_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/failures.ts",
       dedent`
-        /** @evidence prisma:Sale..price Contains an empty member segment. */
+        /** @evidence prisma:Sale..price Contains an empty member segment. (satisfied: true) */
         export function malformed(): void {}
 
-        /** @evidence prisma:Sale.absent Names no parsed member. */
+        /** @evidence prisma:Sale.absent Names no parsed member. (satisfied: true) */
         export function missing(): void {}
       `,
     ),

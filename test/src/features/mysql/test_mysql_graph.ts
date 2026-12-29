@@ -30,16 +30,16 @@ export async function test_mysql_graph(): Promise<void> {
             ? `export default { claims: [{ type: "mysql", files: ["schema.sql"], symbol: "${symbol}", reference: { type: "typescript", files: ["contract.ts"], symbol: "function" } }] };`
             : `export default { claims: [{ type: "typescript", files: ["contract.ts"], symbol: "function", reference: { type: "mysql", files: ["schema.sql"], symbol: "${symbol}" } }] };`,
           "schema.sql": dedent`
-            ${mysqlClaims && symbol === "model" ? "/** @evidence ./contract.ts#run Verifies the model. */" : ""}
+            ${mysqlClaims && symbol === "model" ? "/** @evidence ./contract.ts#run Verifies the model. (satisfied: true) */" : ""}
             CREATE TABLE Child (
-              ${mysqlClaims && symbol === "column" ? "/** @evidence ./contract.ts#run Verifies the column. */" : ""}
+              ${mysqlClaims && symbol === "column" ? "/** @evidence ./contract.ts#run Verifies the column. (satisfied: true) */" : ""}
               parent_id INT,
-              ${mysqlClaims && symbol === "relation" ? "/** @evidence ./contract.ts#run Verifies the relation. */" : ""}
+              ${mysqlClaims && symbol === "relation" ? "/** @evidence ./contract.ts#run Verifies the relation. (satisfied: true) */" : ""}
               FOREIGN KEY parent_fk (parent_id) REFERENCES Parent (id)
             );
           `,
           "contract.ts": dedent`
-            /** @evidence ./schema.sql#Child Verifies the schema. */
+            /** @evidence ./schema.sql#Child Verifies the schema. (satisfied: true) */
             export function run() {}
           `,
         },

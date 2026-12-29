@@ -74,16 +74,16 @@ export namespace EvidenceAdapterCertificationFixtures {
           file,
           content: dedent`
             ## 계약 😀
-            ## @evidence docs/requirements.md#type Implements the certified type.
+            ## @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
             class_name Contract extends Node
 
             ## 실행
-            ## @evidence docs/requirements.md#function Implements the certified function.
+            ## @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
             func run() -> int:
             	return 1
 
             ## 값
-            ## @evidence docs/requirements.md#property Implements the certified property.
+            ## @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
             @export
             var value: int = 1
 
@@ -176,19 +176,19 @@ export namespace EvidenceAdapterCertificationFixtures {
 
             /**
              * 계약 😀
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             struct Contract {
                 /**
                  * 값
-                 * @evidence docs/requirements.md#property Implements the certified property.
+                 * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                  */
                 float value;
             };
 
             /**
              * 실행
-             * @evidence docs/requirements.md#function Implements the certified function.
+             * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
              */
             float run(float x) {
                 return x + 1.0;
@@ -277,19 +277,19 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
         /**
          * 계약 😀
-         * @evidence docs/requirements.md#type Implements the certified type.
+         * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
          */
         @interface Contract {
           @private int hidden;
         }
         /**
          * 실행
-         * @evidence docs/requirements.md#function Implements the certified function.
+         * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
          */
         - (int)run;
         /**
          * 값
-         * @evidence docs/requirements.md#property Implements the certified property.
+         * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
          */
         @property int value;
         /** @internal Retired public contract. */
@@ -374,18 +374,18 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
             /**
              * 계약 한글
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             export class Contract {
               /**
                * 실행 한글
-               * @evidence docs/requirements.md#function Implements the certified function.
+               * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                */
               public run(): number { return 1; }
 
               /**
                * 값 한글
-               * @evidence docs/requirements.md#property Implements the certified property.
+               * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                */
               public value = 1;
 
@@ -484,18 +484,18 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
             /**
              * 계약 한글
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             export class Contract {
               /**
                * 실행 한글
-               * @evidence docs/requirements.md#function Implements the certified function.
+               * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                */
               run() { return 1; }
 
               /**
                * 값 한글
-               * @evidence docs/requirements.md#property Implements the certified property.
+               * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                */
               value = 1;
 
@@ -588,17 +588,17 @@ export namespace EvidenceAdapterCertificationFixtures {
           file,
           content: dedent`
             # 계약 한글
-            # @evidence docs/requirements.md#type Implements the certified type.
+            # @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
             class Contract:
                 def run(self):
                     """
                     실행 한글
-                    @evidence docs/requirements.md#function Implements the certified function.
+                    @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                     """
                     return 1
 
                 # 값 한글
-                # @evidence docs/requirements.md#property Implements the certified property.
+                # @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                 value = 1
 
                 _hidden = 0
@@ -686,16 +686,16 @@ export namespace EvidenceAdapterCertificationFixtures {
             package certification
 
             // 계약 한글
-            // @evidence docs/requirements.md#type Implements the certified type.
+            // @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
             type Contract struct {
                 // 값 한글
-                // @evidence docs/requirements.md#property Implements the certified property.
+                // @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                 Value int
                 hidden int
             }
 
             // 실행 한글
-            // @evidence docs/requirements.md#function Implements the certified function.
+            // @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
             func (Contract) Run() int { return 1 }
 
             // @internal Retired public contract.
@@ -773,17 +773,17 @@ export namespace EvidenceAdapterCertificationFixtures {
           file,
           content: dedent`
             /// 계약 한글
-            /// @evidence docs/requirements.md#type Implements the certified type.
+            /// @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
             pub struct Contract {
                 /// 값 한글
-                /// @evidence docs/requirements.md#property Implements the certified property.
+                /// @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                 pub value: i32,
                 hidden: i32,
             }
 
             impl Contract {
                 /// 실행 한글
-                /// @evidence docs/requirements.md#function Implements the certified function.
+                /// @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                 pub fn run(&self) -> i32 { 1 }
 
                 /// @internal Retired public contract.
@@ -867,18 +867,18 @@ export namespace EvidenceAdapterCertificationFixtures {
             <?php
             /**
              * 계약 한글
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             class Contract {
                 /**
                  * 실행 한글
-                 * @evidence docs/requirements.md#function Implements the certified function.
+                 * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                  */
                 public function run() { return 1; }
 
                 /**
                  * 값 한글
-                 * @evidence docs/requirements.md#property Implements the certified property.
+                 * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                  */
                 public int $value = 1;
 
@@ -973,18 +973,18 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
             /**
              * 계약 한글
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             public class Contract {
                 /**
                  * 실행 한글
-                 * @evidence docs/requirements.md#function Implements the certified function.
+                 * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                  */
                 public int run() { return 1; }
 
                 /**
                  * 값 한글
-                 * @evidence docs/requirements.md#property Implements the certified property.
+                 * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                  */
                 public int value = 1;
 
@@ -1082,18 +1082,18 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
             /**
              * 계약 한글
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             class Contract {
                 /**
                  * 실행 한글
-                 * @evidence docs/requirements.md#function Implements the certified function.
+                 * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                  */
                 int run() { return 1; }
 
                 /**
                  * 값 한글
-                 * @evidence docs/requirements.md#property Implements the certified property.
+                 * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                  */
                 final value = 1;
 
@@ -1191,18 +1191,18 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
             /**
              * 계약 한글
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             class Contract {
                 /**
                  * 실행 한글
-                 * @evidence docs/requirements.md#function Implements the certified function.
+                 * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                  */
                 fun run(): Int { return 1 }
 
                 /**
                  * 값 한글
-                 * @evidence docs/requirements.md#property Implements the certified property.
+                 * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                  */
                 val value = 1
 
@@ -1296,18 +1296,18 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
             /**
              * 계약 한글
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             public struct Contract {
                 /**
                  * 실행 한글
-                 * @evidence docs/requirements.md#function Implements the certified function.
+                 * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                  */
                 public func run() -> Int { return 1 }
 
                 /**
                  * 값 한글
-                 * @evidence docs/requirements.md#property Implements the certified property.
+                 * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                  */
                 public let value = 1
 
@@ -1405,15 +1405,15 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
             classdef Contract
               % 계약 한글
-              % @evidence docs/requirements.md#type Implements the certified type.
+              % @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
               methods
                 function value = run(obj)
-                  % @evidence docs/requirements.md#function Implements the certified function.
+                  % @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                   value = 1;
                 end
               end
               properties
-                % @evidence docs/requirements.md#property Implements the certified property.
+                % @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                 value = 1
                 % @internal Retired public contract.
                 LEGACY = 1
@@ -1505,18 +1505,18 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
             /**
              * 계약 한글
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             class Contract {
                 /**
                  * 실행 한글
-                 * @evidence docs/requirements.md#function Implements the certified function.
+                 * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                  */
                 def run(): Int = { return 1 }
 
                 /**
                  * 값 한글
-                 * @evidence docs/requirements.md#property Implements the certified property.
+                 * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                  */
                 val value = 1
 
@@ -1609,13 +1609,13 @@ export namespace EvidenceAdapterCertificationFixtures {
           file,
           content: dedent`
         /// 계약 🔎
-        /// @evidence docs/requirements.md#type Implements the certified type.
+        /// @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
         pub const Contract = struct {
           /// 계약 🔎
-          /// @evidence docs/requirements.md#function Implements the certified function.
+          /// @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
           pub fn run() i32 { return 1; }
           /// 값 🔎
-          /// @evidence docs/requirements.md#property Implements the certified property.
+          /// @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
           value: i32,
           const hidden = 0;
           /// @internal Retired public contract.
@@ -1694,15 +1694,15 @@ export namespace EvidenceAdapterCertificationFixtures {
           file,
           content: dedent`
             /// 계약 한글
-            /// @evidence docs/requirements.md#type Implements the certified type.
+            /// @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
             public class Contract
             {
                 /// 실행 한글
-                /// @evidence docs/requirements.md#function Implements the certified function.
+                /// @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                 public int Run() { return 1; }
 
                 /// 값 한글
-                /// @evidence docs/requirements.md#property Implements the certified property.
+                /// @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                 public int Value { get; set; } = 1;
 
                 private int Hidden { get; set; }
@@ -1799,19 +1799,19 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
             /**
              * 계약 한글
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             struct Contract {
                 /**
                  * 값 한글
-                 * @evidence docs/requirements.md#property Implements the certified property.
+                 * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                  */
                 int value;
             };
 
             /**
              * 실행 한글
-             * @evidence docs/requirements.md#function Implements the certified function.
+             * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
              */
             int run(void) { return 1; }
 
@@ -1900,19 +1900,19 @@ export namespace EvidenceAdapterCertificationFixtures {
           content: dedent`
             /**
              * 계약 한글
-             * @evidence docs/requirements.md#type Implements the certified type.
+             * @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
              */
             class Contract {
             public:
                 /**
                  * 실행 한글
-                 * @evidence docs/requirements.md#function Implements the certified function.
+                 * @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
                  */
                 int run() const { return 1; }
 
                 /**
                  * 값 한글
-                 * @evidence docs/requirements.md#property Implements the certified property.
+                 * @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
                  */
                 int value;
 
@@ -2006,14 +2006,14 @@ export namespace EvidenceAdapterCertificationFixtures {
           file,
           content: dedent`
             # 계약 한글
-            # @evidence docs/requirements.md#type Implements the certified type.
+            # @evidence docs/requirements.md#type Implements the certified type. (satisfied: true)
             class Contract
               # 실행 한글
-              # @evidence docs/requirements.md#function Implements the certified function.
+              # @evidence docs/requirements.md#function Implements the certified function. (satisfied: true)
               def run; 1; end
 
               # 값 한글
-              # @evidence docs/requirements.md#property Implements the certified property.
+              # @evidence docs/requirements.md#property Implements the certified property. (satisfied: true)
               attr_reader :value
 
               private

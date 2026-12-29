@@ -21,7 +21,8 @@ import { EvidenceTestFileSystem } from "../../internal/EvidenceTestFileSystem";
 /**
  * Applies satisfaction policy to each answer in a mixed checklist.
  *
- * Two references read the same statements. Only one requires satisfaction.
+ * Two references read the same statements. Only the first opts out of the
+ * default.
  *
  * 1. Combine a true native answer, a false separate answer and an exclusion.
  *    Require one finding with its reason and full coverage in both references.
@@ -33,7 +34,7 @@ import { EvidenceTestFileSystem } from "../../internal/EvidenceTestFileSystem";
  *
  * @evidence contracts/testing.md#behavioral-verification The checker reads a TypeScript configuration and both carriers. Assertions detect lost false values, incorrect coverage, policy leaks and wrong severity.
  * @evidence contracts/testing.md#independent-expectations Three rules in two references give six answered items. Only the second reference reports the false answer as a failure.
- * @evidence contracts/testing.md#distinguishing-cases Tests a satisfied answer alongside a gap, a permitted exclusion, focused results, corrected prose, missing and invalid markers, a nonboolean option and independent defaults. Adapter tests cover empty reasons.
+ * @evidence contracts/testing.md#distinguishing-cases Tests a satisfied answer alongside a gap, a permitted exclusion, focused results, corrected prose, missing and invalid markers, a nonboolean option and an explicit opt-out. Adapter tests cover empty reasons.
  * @evidence contracts/testing.md#execution-ownership DynamicExecutor discovers this test. It calls the checker, queries and reporters directly within a disposable fixture.
  */
 export async function test_checker_satisfied(): Promise<void> {
@@ -46,7 +47,7 @@ export async function test_checker_satisfied(): Promise<void> {
       claims: [{
         type: "typescript", files: ["src/*.ts"], symbol: "function",
         evidenceFiles: ["predicate/*.md"],
-        reference: [rules, { ...rules, requireSatisfied: true, severity: "error" }],
+        reference: [{ ...rules, requireSatisfied: false }, { ...rules, severity: "error" }],
       }],
     } satisfies IEvidenceConfig;
   `;
@@ -100,12 +101,12 @@ export async function test_checker_satisfied(): Promise<void> {
         directory,
       );
       TestValidator.equals(
-        "default off",
+        "explicit opt-out",
         graph.boundaries[0]?.policy.requireSatisfied,
         false,
       );
       TestValidator.equals(
-        "opt in",
+        "default on",
         graph.boundaries[1]?.policy.requireSatisfied,
         true,
       );
@@ -193,7 +194,7 @@ export async function test_checker_satisfied(): Promise<void> {
       await EvidenceTestFileSystem.save(directory, {
         "evidence.config.ts": config
           .replace(" satisfies IEvidenceConfig", "")
-          .replace("requireSatisfied: true", 'requireSatisfied: "true"'),
+          .replace("requireSatisfied: false", 'requireSatisfied: "true"'),
       });
       let failure: string = "";
       try {

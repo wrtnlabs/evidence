@@ -92,7 +92,7 @@ export async function test_fingerprint_scope(): Promise<void> {
   const prefix: string = `${dedent`
     Unrelated file introduction.
 
-    <!-- @evidence other.md Explains the file aggregate. -->
+    <!-- @evidence other.md Explains the file aggregate. (satisfied: true) -->
   `}\n\n`;
   const prefixed: IEvidenceInventory = await markdownInventory(
     prefix + markdown,
@@ -117,7 +117,7 @@ export async function test_fingerprint_scope(): Promise<void> {
         "src/review.ts",
         dedent`
           /**
-           * @evidence docs/rules.md#pricing Implements pricing.
+           * @evidence docs/rules.md#pricing Implements pricing. (satisfied: true)
            * @evidenceReview docs/rules.md#pricing #${pricingFingerprint.fingerprint} Rechecked the unchanged rule.
            */
           export function price(): number {
@@ -160,7 +160,7 @@ export async function test_fingerprint_scope(): Promise<void> {
   const commentSuffix: string = dedent`
     ## Pricing {#pricing}
 
-    <!-- @evidence other.md Explains the rule. --> First semantic suffix.
+    <!-- @evidence other.md Explains the rule. (satisfied: true) --> First semantic suffix.
   `;
   const commentSuffixInventory: IEvidenceInventory =
     await markdownInventory(commentSuffix);
@@ -183,7 +183,7 @@ export async function test_fingerprint_scope(): Promise<void> {
     ## Pricing {#pricing}
 
     <!--
-    @evidence other.md Explains the rule.
+    @evidence other.md Explains the rule. (satisfied: true)
     --> First multiline suffix.
   `;
   const multilineSuffixInventory: IEvidenceInventory =
@@ -212,7 +212,7 @@ export async function test_fingerprint_scope(): Promise<void> {
   `);
   const annotatedSection: IEvidenceInventory = await markdownInventory(dedent`
     ## Pricing {#pricing}
-    <!-- @evidence other.md Explains the rule. -->
+    <!-- @evidence other.md Explains the rule. (satisfied: true) -->
     Stable semantic prose.
   `);
   TestValidator.equals(
@@ -228,11 +228,11 @@ export async function test_fingerprint_scope(): Promise<void> {
   );
 
   const inlineHeadingComment: IEvidenceInventory = await markdownInventory(
-    "# Rule <!-- @evidence other.md First explanation. -->\n",
+    "# Rule <!-- @evidence other.md First explanation. (satisfied: true) -->\n",
   );
   const changedInlineHeadingComment: IEvidenceInventory =
     await markdownInventory(
-      "# Rule <!-- @evidence other.md Second explanation. -->\n",
+      "# Rule <!-- @evidence other.md Second explanation. (satisfied: true) -->\n",
     );
   const inlineRule: IEvidenceUnit = requireUnit(inlineHeadingComment, "rule");
   const changedInlineRule: IEvidenceUnit = requireUnit(

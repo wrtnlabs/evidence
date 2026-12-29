@@ -39,11 +39,11 @@ export async function test_kotlin_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/Claims.ts",
       dedent`
-    /** @evidence ./Contract.kt#Contract Verifies the type. */
+    /** @evidence ./Contract.kt#Contract Verifies the type. (satisfied: true) */
     export class TypeClaim {}
-    /** @evidence ./Contract.kt#run Verifies the operation. */
+    /** @evidence ./Contract.kt#run Verifies the operation. (satisfied: true) */
     export function runClaim() {}
-    /** @evidence ./Contract.kt#value Verifies the value. */
+    /** @evidence ./Contract.kt#value Verifies the value. (satisfied: true) */
     export const valueClaim = 1;
   `,
     ),

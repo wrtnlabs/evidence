@@ -37,15 +37,15 @@ export namespace EvidenceSqlCertificationFixture {
           file,
           content: dedent`
         -- 검증 🧪
-        -- @evidence docs/requirements.md#model Implements the certified model.
+        -- @evidence docs/requirements.md#model Implements the certified model. (satisfied: true)
         CREATE TABLE child (
           -- 값 🧪
-          -- @evidence docs/requirements.md#column Implements the certified column.
+          -- @evidence docs/requirements.md#column Implements the certified column. (satisfied: true)
           id INTEGER,
           -- @internal Retired column.
           legacy INTEGER,
           -- 검증 🧪
-          -- @evidence docs/requirements.md#relation Implements the certified relation.
+          -- @evidence docs/requirements.md#relation Implements the certified relation. (satisfied: true)
           FOREIGN KEY (id) REFERENCES parent(id)
         );
       `,

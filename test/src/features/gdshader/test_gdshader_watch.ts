@@ -32,7 +32,7 @@ export async function test_gdshader_watch(): Promise<void> {
       `,
       "scripts/flash.gd": dedent`
         class_name Flash
-        ## @evidence ../shaders/flash.gdshader#Surface Covers Surface and its fields.
+        ## @evidence ../shaders/flash.gdshader#Surface Covers Surface and its fields. (satisfied: true)
         func apply() -> void:
         	pass
       `,

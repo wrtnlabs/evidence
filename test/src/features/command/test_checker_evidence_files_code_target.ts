@@ -36,7 +36,7 @@ export async function test_checker_evidence_files_code_target(): Promise<void> {
       "src/실행.ts": "export function execute(): void {}\n",
       "src/규칙.ts": "export function rule(): void {}\n",
       "evidence/진술.md":
-        "# src/실행.ts#execute {#execute}\r\n\r\n## @evidence ../src/규칙.ts#rule\r\n\r\nCalls the rule.\r\n",
+        "# src/실행.ts#execute {#execute}\r\n\r\n## @evidence ../src/규칙.ts#rule\r\n\r\nCalls the rule.\r\n\r\n- satisfied: true\r\n",
     },
     async (directory: string): Promise<void> => {
       const plan: IEvidenceConfigPlan = {
@@ -87,7 +87,7 @@ export async function test_checker_evidence_files_code_target(): Promise<void> {
       await rm(join(directory, "evidence/진술.md"));
       await EvidenceTestFileSystem.save(directory, {
         "evidence/nested/진술.md":
-          "# src/실행.ts#execute\r\n\r\n## @evidence ../../src/규칙.ts#rule\r\n\r\nCalls the rule.\r\n",
+          "# src/실행.ts#execute\r\n\r\n## @evidence ../../src/규칙.ts#rule\r\n\r\nCalls the rule.\r\n\r\n- satisfied: true\r\n",
       });
       const moved = await EvidenceChecker.evaluate(plan);
       TestValidator.equals("nested document exit", moved.report.exitCode, 0);

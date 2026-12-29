@@ -31,11 +31,11 @@ export async function test_sqlite_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "schema.sql",
       dedent`
-    -- @evidence docs.md#model Implements the model.
+    -- @evidence docs.md#model Implements the model. (satisfied: true)
     CREATE TABLE Account (
-      -- @evidence docs.md#column Implements the column.
+      -- @evidence docs.md#column Implements the column. (satisfied: true)
       owner INTEGER,
-      -- @evidence docs.md#relation Implements the relation.
+      -- @evidence docs.md#relation Implements the relation. (satisfied: true)
       CONSTRAINT owner_link FOREIGN KEY (owner) REFERENCES Owners(id)
     );
   `,
@@ -59,7 +59,7 @@ export async function test_sqlite_graph(): Promise<void> {
     const claim = await new EvidenceTypeScriptAdapter().analyze(
       EvidenceTestSourceSnapshot.create(
         "claim.ts",
-        `/** @evidence ./schema.sql#${EvidenceAccessor.format(target.segments)} Verifies this database declaration. */\nexport function verify() {}\n`,
+        `/** @evidence ./schema.sql#${EvidenceAccessor.format(target.segments)} Verifies this database declaration. (satisfied: true) */\nexport function verify() {}\n`,
       ),
     );
 

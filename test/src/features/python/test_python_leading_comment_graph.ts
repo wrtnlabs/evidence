@@ -43,7 +43,7 @@ export async function test_python_leading_comment_graph(): Promise<void> {
   const source = dedent`
     class Sale:
         class Create:
-            # @evidence docs/spec.md#title Implements title.
+            # @evidence docs/spec.md#title Implements title. (satisfied: true)
             title = ""
   `;
   const adapter = new EvidencePythonAdapter();

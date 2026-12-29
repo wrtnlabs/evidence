@@ -48,11 +48,11 @@ export async function test_command_only_claims(): Promise<void> {
     ],
   };
   const source: string = dedent`
-    /** @evidence requirements.md#pricing Implements pricing. */
+    /** @evidence requirements.md#pricing Implements pricing. (satisfied: true) */
     export function good(): void {}
     export { good as alias };
     export namespace Group {
-      /** @evidence requirements.md#missing Names a missing requirement. */
+      /** @evidence requirements.md#missing Names a missing requirement. (satisfied: true) */
       export function bad(): void {}
       export function untagged(): void {}
     }
@@ -122,7 +122,7 @@ export async function test_command_only_claims(): Promise<void> {
       );
       await EvidenceTestFileSystem.save(directory, {
         "src/main.ts": source.replace(
-          "/** @evidence requirements.md#pricing Implements pricing. */",
+          "/** @evidence requirements.md#pricing Implements pricing. (satisfied: true) */",
           "/** @internal */",
         ),
       });

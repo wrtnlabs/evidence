@@ -49,13 +49,13 @@ export async function test_javascript_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/contracts.mjs",
       dedent`
-        /** @evidence docs/requirements.md#service Implements the public type. */
+        /** @evidence docs/requirements.md#service Implements the public type. (satisfied: true) */
         export class Service {}
 
-        /** @evidence docs/requirements.md#run Implements the operation. */
+        /** @evidence docs/requirements.md#run Implements the operation. (satisfied: true) */
         export function run() { return 1; }
 
-        /** @evidence docs/requirements.md#value Implements the exported value. */
+        /** @evidence docs/requirements.md#value Implements the exported value. (satisfied: true) */
         export const value = 1;
       `,
     ),

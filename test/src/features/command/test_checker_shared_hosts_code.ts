@@ -174,10 +174,10 @@ function prismaConfiguration(): string {
 /** Writes two hosts whose tags cite the given targets of either family. */
 function hosts(first: string, second: string): string {
   return dedent`
-    /** @evidence ${first} The first host covers its function. */
+    /** @evidence ${first} The first host covers its function. (satisfied: true) */
     export function hostA(): void {}
 
-    /** @evidence ${second} The second host covers its function. */
+    /** @evidence ${second} The second host covers its function. (satisfied: true) */
     export function hostB(): void {}
   `;
 }

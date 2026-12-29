@@ -43,11 +43,11 @@ export async function test_scala_graph(): Promise<void> {
     EvidenceTestSourceSnapshot.create(
       "src/Claims.ts",
       dedent`
-    /** @evidence ./Contract.scala#Contract Verifies the type. */
+    /** @evidence ./Contract.scala#Contract Verifies the type. (satisfied: true) */
     export class TypeClaim {}
-    /** @evidence ./Contract.scala#run Verifies the operation. */
+    /** @evidence ./Contract.scala#run Verifies the operation. (satisfied: true) */
     export function runClaim() {}
-    /** @evidence ./Contract.scala#value Verifies the value. */
+    /** @evidence ./Contract.scala#value Verifies the value. (satisfied: true) */
     export const valueClaim = 1;
   `,
     ),
